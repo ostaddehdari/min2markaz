@@ -1,0 +1,527 @@
+[
+  {
+    "index": 1,
+    "trait": "حیاء",
+    "excel_value": 32.0,
+    "source_cell": "کل!N14",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 2,
+    "trait": "پاکدامنی مالی",
+    "excel_value": 30.0,
+    "source_cell": "کل!N15",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 3,
+    "trait": "پاکدامنی",
+    "excel_value": 30.0,
+    "source_cell": "کل!N16",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 4,
+    "trait": "عافیت",
+    "excel_value": 30.0,
+    "source_cell": "کل!N17",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 5,
+    "trait": "شادی و دل خوشی",
+    "excel_value": 25.714285714285715,
+    "source_cell": "کل!N18",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 6,
+    "trait": "حساب شده کار کردن",
+    "excel_value": 24.0,
+    "source_cell": "کل!N19",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 7,
+    "trait": "فهم",
+    "excel_value": 20.0,
+    "source_cell": "کل!N20",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 8,
+    "trait": "چشم پوشی",
+    "excel_value": 20.0,
+    "source_cell": "کل!N21",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 9,
+    "trait": "راز داری",
+    "excel_value": 20.0,
+    "source_cell": "کل!N22",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 10,
+    "trait": "خونگرمی",
+    "excel_value": 20.0,
+    "source_cell": "کل!N23",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 11,
+    "trait": "آسایش",
+    "excel_value": 18.461538461538463,
+    "source_cell": "کل!N24",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 12,
+    "trait": "تواصل",
+    "excel_value": 17.142857142857142,
+    "source_cell": "کل!N25",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 13,
+    "trait": "پوشیدگی",
+    "excel_value": 17.142857142857142,
+    "source_cell": "کل!N26",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 14,
+    "trait": "مهربانی",
+    "excel_value": 15.0,
+    "source_cell": "کل!N27",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 15,
+    "trait": "حج",
+    "excel_value": 15.0,
+    "source_cell": "کل!N28",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 16,
+    "trait": "سهولت",
+    "excel_value": 15.0,
+    "source_cell": "کل!N29",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 17,
+    "trait": "وقار",
+    "excel_value": 15.0,
+    "source_cell": "کل!N30",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 18,
+    "trait": "تمرکز",
+    "excel_value": 13.333333333333332,
+    "source_cell": "کل!N31",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 19,
+    "trait": "عیب پوشی",
+    "excel_value": 13.333333333333332,
+    "source_cell": "کل!N32",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 20,
+    "trait": "قوام",
+    "excel_value": 13.333333333333332,
+    "source_cell": "کل!N33",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 21,
+    "trait": "ایمان",
+    "excel_value": 12.972972972972974,
+    "source_cell": "کل!N34",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 22,
+    "trait": "یقین",
+    "excel_value": 12.631578947368421,
+    "source_cell": "کل!N35",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 23,
+    "trait": "پروا داشتن",
+    "excel_value": 12.0,
+    "source_cell": "کل!N36",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 24,
+    "trait": "زیر بار رفتن",
+    "excel_value": 12.0,
+    "source_cell": "کل!N37",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 25,
+    "trait": "خیر",
+    "excel_value": 11.6129032258065,
+    "source_cell": "کل!N38",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 26,
+    "trait": "زهد",
+    "excel_value": 11.25,
+    "source_cell": "کل!N39",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 27,
+    "trait": "خوشبختی",
+    "excel_value": 10.909090909090908,
+    "source_cell": "کل!N40",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 28,
+    "trait": "امیدواری",
+    "excel_value": 10.0,
+    "source_cell": "کل!N41",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 29,
+    "trait": "عدالت ورزی",
+    "excel_value": 10.0,
+    "source_cell": "کل!N42",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 30,
+    "trait": "دوست داشتن",
+    "excel_value": 10.0,
+    "source_cell": "کل!N43",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 31,
+    "trait": "سخاوت",
+    "excel_value": 10.0,
+    "source_cell": "کل!N44",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 32,
+    "trait": "پرهیزکاری",
+    "excel_value": 9.67741935483871,
+    "source_cell": "کل!N45",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 33,
+    "trait": "خلوص",
+    "excel_value": 9.230769230769232,
+    "source_cell": "کل!N46",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 34,
+    "trait": "برکت",
+    "excel_value": 9.230769230769232,
+    "source_cell": "کل!N47",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 35,
+    "trait": "استحکام",
+    "excel_value": 9.0,
+    "source_cell": "کل!N48",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 36,
+    "trait": "تحمل",
+    "excel_value": 8.571428571428571,
+    "source_cell": "کل!N49",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 37,
+    "trait": "کم حرفی",
+    "excel_value": 8.571428571428571,
+    "source_cell": "کل!N50",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 38,
+    "trait": "سپاسگذاری",
+    "excel_value": 7.5,
+    "source_cell": "کل!N51",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 39,
+    "trait": "اعتماد به خداوند",
+    "excel_value": 7.5,
+    "source_cell": "کل!N52",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 40,
+    "trait": "دارایی",
+    "excel_value": 7.5,
+    "source_cell": "کل!N53",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 41,
+    "trait": "تفکر",
+    "excel_value": 7.5,
+    "source_cell": "کل!N54",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 42,
+    "trait": "دانائی",
+    "excel_value": 7.058823529411765,
+    "source_cell": "کل!N55",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 43,
+    "trait": "قناعت",
+    "excel_value": 6.666666666666666,
+    "source_cell": "کل!N56",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 44,
+    "trait": "راست گوئی",
+    "excel_value": 6.666666666666666,
+    "source_cell": "کل!N57",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 45,
+    "trait": "عذر خواهی",
+    "excel_value": 6.666666666666666,
+    "source_cell": "کل!N58",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 46,
+    "trait": "رضا",
+    "excel_value": 6.0,
+    "source_cell": "کل!N59",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 47,
+    "trait": "پذیرش",
+    "excel_value": 5.454545454545454,
+    "source_cell": "کل!N60",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 48,
+    "trait": "فروتنی",
+    "excel_value": 5.454545454545454,
+    "source_cell": "کل!N61",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 49,
+    "trait": "روزه",
+    "excel_value": 5.0,
+    "source_cell": "کل!N62",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 50,
+    "trait": "مراقبت",
+    "excel_value": 5.0,
+    "source_cell": "کل!N63",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 51,
+    "trait": "نیکی به والدین",
+    "excel_value": 5.0,
+    "source_cell": "کل!N64",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 52,
+    "trait": "نشاط",
+    "excel_value": 4.285714285714286,
+    "source_cell": "کل!N65",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 53,
+    "trait": "توبه و بازگشت",
+    "excel_value": 4.0,
+    "source_cell": "کل!N66",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 54,
+    "trait": "امید به خداوند متعال",
+    "excel_value": 0.0,
+    "source_cell": "کل!N67",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 55,
+    "trait": "نرم دلی",
+    "excel_value": 0.0,
+    "source_cell": "کل!N68",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 56,
+    "trait": "سازگاری",
+    "excel_value": 0.0,
+    "source_cell": "کل!N69",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 57,
+    "trait": "طمئنینه",
+    "excel_value": 0.0,
+    "source_cell": "کل!N70",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 58,
+    "trait": "حافظه",
+    "excel_value": 0.0,
+    "source_cell": "کل!N71",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 59,
+    "trait": "همدردی",
+    "excel_value": 0.0,
+    "source_cell": "کل!N72",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 60,
+    "trait": "دوستی",
+    "excel_value": 0.0,
+    "source_cell": "کل!N73",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 61,
+    "trait": "وفاداری",
+    "excel_value": 0.0,
+    "source_cell": "کل!N74",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 62,
+    "trait": "درستی",
+    "excel_value": 0.0,
+    "source_cell": "کل!N75",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 63,
+    "trait": "درستی",
+    "excel_value": 0.0,
+    "source_cell": "کل!N76",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 64,
+    "trait": "امانتداری",
+    "excel_value": 0.0,
+    "source_cell": "کل!N77",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 65,
+    "trait": "ذکاوت",
+    "excel_value": 0.0,
+    "source_cell": "کل!N78",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 66,
+    "trait": "مدیریت ارتباطات",
+    "excel_value": 0.0,
+    "source_cell": "کل!N79",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 67,
+    "trait": "نماز",
+    "excel_value": 0.0,
+    "source_cell": "کل!N80",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 68,
+    "trait": "مبارزه",
+    "excel_value": 0.0,
+    "source_cell": "کل!N81",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 69,
+    "trait": "حقیقت",
+    "excel_value": 0.0,
+    "source_cell": "کل!N82",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 70,
+    "trait": "انصاف",
+    "excel_value": 0.0,
+    "source_cell": "کل!N83",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 71,
+    "trait": "روابط زناشویی",
+    "excel_value": 0.0,
+    "source_cell": "کل!N84",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 72,
+    "trait": "نظافت",
+    "excel_value": 0.0,
+    "source_cell": "کل!N85",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 73,
+    "trait": "میانه روی در خرج",
+    "excel_value": 0.0,
+    "source_cell": "کل!N86",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 74,
+    "trait": "درخواست از خدا",
+    "excel_value": 0.0,
+    "source_cell": "کل!N87",
+    "status": "cached_example_not_norm"
+  },
+  {
+    "index": 75,
+    "trait": "معروف",
+    "excel_value": 0.0,
+    "source_cell": "کل!N88",
+    "status": "cached_example_not_norm"
+  }
+]

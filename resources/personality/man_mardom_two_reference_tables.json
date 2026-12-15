@@ -1,0 +1,3447 @@
+{
+  "schema_version": "2.0",
+  "source": "man_mardom_external_tables.json / est(4).xlsx",
+  "description": "One consolidated 75-row reference for GF-PERSONALITY-SELF and GF-PERSONALITY-OTHERS, plus a four-row type codebook.",
+  "tables": {
+    "personality_traits_75": [
+      {
+        "trait_number": 1,
+        "weight": 6,
+        "trait_name": "خیر",
+        "display_name": "خیر",
+        "error_check_question_ids": [
+          24,
+          28,
+          30,
+          10,
+          17,
+          31,
+          39,
+          18,
+          19,
+          14,
+          20,
+          21,
+          44,
+          1,
+          2,
+          5,
+          9,
+          40,
+          16,
+          38,
+          23,
+          4,
+          32,
+          55,
+          72,
+          33,
+          35,
+          8,
+          63,
+          57,
+          46
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 25,
+          "report_trait_code_candidates": [
+            25
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 1,
+          "source_question_id": 1,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            25,
+            29,
+            31,
+            11,
+            18,
+            32,
+            40,
+            19,
+            20,
+            15,
+            21,
+            22,
+            45,
+            2,
+            3,
+            6,
+            10,
+            41,
+            17,
+            39,
+            24,
+            5,
+            33,
+            56,
+            73,
+            34,
+            36,
+            9,
+            64,
+            58,
+            47
+          ],
+          "validation_count": 31,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 2,
+        "weight": 10,
+        "trait_name": "ایمان",
+        "display_name": "ایمان",
+        "error_check_question_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          20,
+          22,
+          23,
+          25,
+          32,
+          33,
+          35,
+          36,
+          37,
+          39,
+          40,
+          41,
+          45,
+          46,
+          48,
+          50,
+          51,
+          56,
+          57,
+          71,
+          72
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 21,
+          "report_trait_code_candidates": [
+            21
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 2,
+          "source_question_id": 1,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24,
+            26,
+            33,
+            34,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            46,
+            47,
+            49,
+            51,
+            52,
+            57,
+            58,
+            72,
+            73
+          ],
+          "validation_count": 37,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 3,
+        "weight": 5,
+        "trait_name": "رضا",
+        "display_name": "رضا",
+        "error_check_question_ids": [
+          6,
+          36,
+          1,
+          25,
+          32,
+          56,
+          61,
+          27,
+          70
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 46,
+          "report_trait_code_candidates": [
+            46
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 3,
+          "source_question_id": 2,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            7,
+            37,
+            2,
+            26,
+            33,
+            57,
+            62,
+            28,
+            71
+          ],
+          "validation_count": 9,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 4,
+        "weight": 11,
+        "trait_name": "نشاط",
+        "display_name": "نشاط",
+        "error_check_question_ids": [
+          27,
+          45,
+          37,
+          65,
+          46,
+          47,
+          48,
+          50,
+          55,
+          54,
+          69,
+          52,
+          4,
+          11
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 52,
+          "report_trait_code_candidates": [
+            52
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 4,
+          "source_question_id": 3,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            28,
+            46,
+            38,
+            66,
+            47,
+            48,
+            49,
+            51,
+            56,
+            55,
+            70,
+            53,
+            5,
+            12
+          ],
+          "validation_count": 14,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 5,
+        "weight": 6,
+        "trait_name": "امیدواری",
+        "display_name": "امیدواری",
+        "error_check_question_ids": [
+          29,
+          28,
+          50,
+          17,
+          18,
+          70
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 28,
+          "report_trait_code_candidates": [
+            28
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 5,
+          "source_question_id": 4,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            30,
+            29,
+            51,
+            18,
+            19,
+            71
+          ],
+          "validation_count": 6,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 6,
+        "weight": 10,
+        "trait_name": "تحمل",
+        "display_name": "تحمل",
+        "error_check_question_ids": [
+          1,
+          2,
+          46,
+          16,
+          17,
+          56,
+          3
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 36,
+          "report_trait_code_candidates": [
+            36
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 6,
+          "source_question_id": 5,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            2,
+            3,
+            47,
+            17,
+            18,
+            57,
+            4
+          ],
+          "validation_count": 7,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 7,
+        "weight": 5,
+        "trait_name": "آسایش",
+        "display_name": "آسایش",
+        "error_check_question_ids": [
+          17,
+          10,
+          1,
+          2,
+          11,
+          21,
+          46,
+          24,
+          22,
+          3,
+          25,
+          32,
+          27
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 11,
+          "report_trait_code_candidates": [
+            11
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 7,
+          "source_question_id": 6,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            18,
+            11,
+            2,
+            3,
+            12,
+            22,
+            47,
+            25,
+            23,
+            4,
+            26,
+            33,
+            28
+          ],
+          "validation_count": 13,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 8,
+        "weight": 9,
+        "trait_name": "پذیرش",
+        "display_name": "پذیرش",
+        "error_check_question_ids": [
+          56,
+          2,
+          13,
+          25,
+          8,
+          21,
+          53,
+          58,
+          63,
+          62,
+          36
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 47,
+          "report_trait_code_candidates": [
+            47
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 8,
+          "source_question_id": 7,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            57,
+            3,
+            14,
+            26,
+            9,
+            22,
+            54,
+            59,
+            64,
+            63,
+            37
+          ],
+          "validation_count": 11,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 9,
+        "weight": 9,
+        "trait_name": "عدالت ورزی",
+        "display_name": "عدالت ورزی",
+        "error_check_question_ids": [
+          60,
+          53,
+          58,
+          62,
+          14,
+          15,
+          23,
+          63,
+          35,
+          40,
+          10,
+          56
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 29,
+          "report_trait_code_candidates": [
+            29
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 9,
+          "source_question_id": 8,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            61,
+            54,
+            59,
+            63,
+            15,
+            16,
+            24,
+            64,
+            36,
+            41,
+            11,
+            57
+          ],
+          "validation_count": 12,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 10,
+        "weight": 5,
+        "trait_name": "سپاسگذاری",
+        "display_name": "سپاسگذاری",
+        "error_check_question_ids": [
+          27,
+          36,
+          65,
+          6,
+          26,
+          2,
+          32,
+          33
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 38,
+          "report_trait_code_candidates": [
+            38
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 10,
+          "source_question_id": 9,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            28,
+            37,
+            66,
+            7,
+            27,
+            3,
+            33,
+            34
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 11,
+        "weight": 6,
+        "trait_name": "امید به خداوند متعال",
+        "display_name": "امید به خداوند متعال",
+        "error_check_question_ids": [
+          27,
+          6,
+          17,
+          18
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 54,
+          "report_trait_code_candidates": [
+            54
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 11,
+          "source_question_id": 10,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            28,
+            7,
+            18,
+            19
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 12,
+        "weight": 9,
+        "trait_name": "اعتماد به خداوند",
+        "display_name": "اعتماد به خداوند",
+        "error_check_question_ids": [
+          1,
+          10,
+          63,
+          20,
+          27,
+          6,
+          4,
+          32
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 39,
+          "report_trait_code_candidates": [
+            39
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 12,
+          "source_question_id": 11,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            11,
+            64,
+            21,
+            28,
+            7,
+            5,
+            33
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 13,
+        "weight": 7,
+        "trait_name": "نرم دلی",
+        "display_name": "نرم دلی",
+        "error_check_question_ids": [
+          57,
+          39,
+          31,
+          70
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 55,
+          "report_trait_code_candidates": [
+            55
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 13,
+          "source_question_id": 12,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            58,
+            40,
+            32,
+            71
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 14,
+        "weight": 2,
+        "trait_name": "مهربانی",
+        "display_name": "مهربانی",
+        "error_check_question_ids": [
+          23,
+          24,
+          15,
+          46
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 14,
+          "report_trait_code_candidates": [
+            14
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 14,
+          "source_question_id": 13,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            24,
+            25,
+            16,
+            47
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 15,
+        "weight": 2,
+        "trait_name": "دانائی",
+        "display_name": "دانائی",
+        "error_check_question_ids": [
+          23,
+          24,
+          21,
+          51,
+          56,
+          37,
+          34,
+          40,
+          32,
+          72,
+          20,
+          27,
+          61,
+          71,
+          63,
+          19,
+          15
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 42,
+          "report_trait_code_candidates": [
+            42
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 15,
+          "source_question_id": 14,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            24,
+            25,
+            22,
+            52,
+            57,
+            38,
+            35,
+            41,
+            33,
+            73,
+            21,
+            28,
+            62,
+            72,
+            64,
+            20,
+            16
+          ],
+          "validation_count": 17,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 16,
+        "weight": 6,
+        "trait_name": "فهم",
+        "display_name": "فهم",
+        "error_check_question_ids": [
+          41,
+          14,
+          30,
+          27,
+          61,
+          4
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 7,
+          "report_trait_code_candidates": [
+            7
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 16,
+          "source_question_id": 15,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            42,
+            15,
+            31,
+            28,
+            62,
+            5
+          ],
+          "validation_count": 6,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 17,
+        "weight": 4,
+        "trait_name": "پاکدامنی مالی",
+        "display_name": "پاکدامنی مالی",
+        "error_check_question_ids": [
+          32,
+          2,
+          5,
+          6,
+          61,
+          28,
+          30,
+          21,
+          72,
+          36,
+          56,
+          27
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 2,
+          "report_trait_code_candidates": [
+            2
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 17,
+          "source_question_id": 16,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            33,
+            3,
+            6,
+            7,
+            62,
+            29,
+            31,
+            22,
+            73,
+            37,
+            57,
+            28
+          ],
+          "validation_count": 12,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 18,
+        "weight": 8,
+        "trait_name": "پاکدامنی",
+        "display_name": "پاکدامنی",
+        "error_check_question_ids": [
+          32,
+          2,
+          5,
+          6,
+          61,
+          28,
+          30,
+          21,
+          72,
+          36,
+          56,
+          27
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 3,
+          "report_trait_code_candidates": [
+            3
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 18,
+          "source_question_id": 17,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            33,
+            3,
+            6,
+            7,
+            62,
+            29,
+            31,
+            22,
+            73,
+            37,
+            57,
+            28
+          ],
+          "validation_count": 12,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 19,
+        "weight": 9,
+        "trait_name": "زهد",
+        "display_name": "زهد",
+        "error_check_question_ids": [
+          1,
+          56,
+          9,
+          51,
+          5,
+          14,
+          21,
+          29,
+          65,
+          1,
+          16,
+          17,
+          63,
+          6,
+          27,
+          10
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 26,
+          "report_trait_code_candidates": [
+            26
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 19,
+          "source_question_id": 18,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            1,
+            57,
+            10,
+            52,
+            6,
+            15,
+            22,
+            30,
+            66,
+            2,
+            17,
+            18,
+            64,
+            7,
+            28,
+            11
+          ],
+          "validation_count": 16,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 20,
+        "weight": 2,
+        "trait_name": "سازگاری",
+        "display_name": "سازگاری",
+        "error_check_question_ids": [
+          73,
+          63,
+          64,
+          1,
+          1,
+          42,
+          60
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 56,
+          "report_trait_code_candidates": [
+            56
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 20,
+          "source_question_id": 19,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            74,
+            64,
+            65,
+            1,
+            2,
+            43,
+            61
+          ],
+          "validation_count": 7,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 21,
+        "weight": 3,
+        "trait_name": "پروا داشتن",
+        "display_name": "پروا داشتن",
+        "error_check_question_ids": [
+          14,
+          11,
+          74,
+          63,
+          65
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 23,
+          "report_trait_code_candidates": [
+            23
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 21,
+          "source_question_id": 20,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            15,
+            12,
+            75,
+            64,
+            66
+          ],
+          "validation_count": 5,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 22,
+        "weight": 6,
+        "trait_name": "فروتنی",
+        "display_name": "فروتنی",
+        "error_check_question_ids": [
+          45,
+          46,
+          53,
+          51,
+          26,
+          13,
+          34,
+          23,
+          15,
+          14,
+          61
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 48,
+          "report_trait_code_candidates": [
+            48
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 22,
+          "source_question_id": 21,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            46,
+            47,
+            54,
+            52,
+            27,
+            14,
+            35,
+            24,
+            16,
+            15,
+            62
+          ],
+          "validation_count": 11,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 23,
+        "weight": 7,
+        "trait_name": "طمئنینه",
+        "display_name": "طمئنینه",
+        "error_check_question_ids": [
+          23,
+          19,
+          6,
+          44
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 57,
+          "report_trait_code_candidates": [
+            57
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 23,
+          "source_question_id": 22,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            24,
+            20,
+            7,
+            45
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 24,
+        "weight": 1,
+        "trait_name": "حساب شده کار کردن",
+        "display_name": "حساب شده کار کردن",
+        "error_check_question_ids": [
+          22,
+          64,
+          61,
+          14,
+          13,
+          26,
+          24,
+          5,
+          57,
+          73
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 6,
+          "report_trait_code_candidates": [
+            6
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 24,
+          "source_question_id": 23,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            23,
+            65,
+            62,
+            15,
+            14,
+            27,
+            25,
+            6,
+            58,
+            74
+          ],
+          "validation_count": 10,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 25,
+        "weight": 2,
+        "trait_name": "کم حرفی",
+        "display_name": "کم حرفی",
+        "error_check_question_ids": [
+          63,
+          64,
+          34,
+          61,
+          23,
+          14,
+          30
+        ],
+        "priority_1": 3,
+        "priority_2": 4,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 37,
+          "report_trait_code_candidates": [
+            37
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 25,
+          "source_question_id": 24,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            64,
+            65,
+            35,
+            62,
+            24,
+            15,
+            31
+          ],
+          "validation_count": 7,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 26,
+        "weight": 10,
+        "trait_name": "زیر بار رفتن",
+        "display_name": "زیر بار رفتن",
+        "error_check_question_ids": [
+          2,
+          5,
+          1,
+          36,
+          56
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 24,
+          "report_trait_code_candidates": [
+            24
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 26,
+          "source_question_id": 25,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            3,
+            6,
+            2,
+            37,
+            57
+          ],
+          "validation_count": 5,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 27,
+        "weight": 2,
+        "trait_name": "چشم پوشی",
+        "display_name": "چشم پوشی",
+        "error_check_question_ids": [
+          9,
+          19,
+          72
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 8,
+          "report_trait_code_candidates": [
+            8
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 27,
+          "source_question_id": 26,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            10,
+            20,
+            73
+          ],
+          "validation_count": 3,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 28,
+        "weight": 3,
+        "trait_name": "دارایی",
+        "display_name": "دارایی",
+        "error_check_question_ids": [
+          2,
+          4,
+          32,
+          10,
+          6,
+          16,
+          56,
+          33
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 40,
+          "report_trait_code_candidates": [
+            40
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 28,
+          "source_question_id": 27,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            3,
+            5,
+            33,
+            11,
+            7,
+            17,
+            57,
+            34
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 29,
+        "weight": 5,
+        "trait_name": "حافظه",
+        "display_name": "حافظه",
+        "error_check_question_ids": [
+          46,
+          56
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 58,
+          "report_trait_code_candidates": [
+            58
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 29,
+          "source_question_id": 28,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            47,
+            57
+          ],
+          "validation_count": 2,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 30,
+        "weight": 5,
+        "trait_name": "تمرکز",
+        "display_name": "تمرکز",
+        "error_check_question_ids": [
+          1,
+          45,
+          3,
+          28,
+          50,
+          30,
+          67,
+          69,
+          61
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 18,
+          "report_trait_code_candidates": [
+            18
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 30,
+          "source_question_id": 29,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            1,
+            46,
+            4,
+            29,
+            51,
+            31,
+            68,
+            70,
+            62
+          ],
+          "validation_count": 9,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 31,
+        "weight": 5,
+        "trait_name": "تفکر",
+        "display_name": "تفکر",
+        "error_check_question_ids": [
+          63,
+          61,
+          70,
+          29,
+          16,
+          18,
+          14,
+          15
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 41,
+          "report_trait_code_candidates": [
+            41
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 31,
+          "source_question_id": 30,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            64,
+            62,
+            71,
+            30,
+            17,
+            19,
+            15,
+            16
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 32,
+        "weight": 7,
+        "trait_name": "تواصل",
+        "display_name": "تواصل",
+        "error_check_question_ids": [
+          27,
+          9,
+          19,
+          42,
+          12,
+          34,
+          71
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 12,
+          "report_trait_code_candidates": [
+            12
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 32,
+          "source_question_id": 31,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            28,
+            10,
+            20,
+            43,
+            13,
+            35,
+            72
+          ],
+          "validation_count": 7,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 33,
+        "weight": 5,
+        "trait_name": "قناعت",
+        "display_name": "قناعت",
+        "error_check_question_ids": [
+          9,
+          16,
+          17,
+          27,
+          70,
+          6,
+          11,
+          2,
+          1
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 43,
+          "report_trait_code_candidates": [
+            43
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 33,
+          "source_question_id": 32,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            10,
+            17,
+            18,
+            28,
+            71,
+            7,
+            12,
+            3,
+            1
+          ],
+          "validation_count": 9,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 34,
+        "weight": 6,
+        "trait_name": "همدردی",
+        "display_name": "همدردی",
+        "error_check_question_ids": [
+          1,
+          31,
+          33,
+          71
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 59,
+          "report_trait_code_candidates": [
+            59
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 34,
+          "source_question_id": 33,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            32,
+            34,
+            72
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 35,
+        "weight": 10,
+        "trait_name": "دوستی",
+        "display_name": "دوستی",
+        "error_check_question_ids": [
+          10,
+          19,
+          21,
+          39,
+          35,
+          72,
+          1,
+          73,
+          33,
+          53,
+          63,
+          61
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 60,
+          "report_trait_code_candidates": [
+            60
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 35,
+          "source_question_id": 34,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            11,
+            20,
+            22,
+            40,
+            36,
+            73,
+            2,
+            74,
+            34,
+            54,
+            64,
+            62
+          ],
+          "validation_count": 12,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 36,
+        "weight": 8,
+        "trait_name": "وفاداری",
+        "display_name": "وفاداری",
+        "error_check_question_ids": [
+          1,
+          38,
+          40,
+          71
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 61,
+          "report_trait_code_candidates": [
+            61
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 36,
+          "source_question_id": 35,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            39,
+            41,
+            72
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 37,
+        "weight": 9,
+        "trait_name": "اطاعت",
+        "display_name": "اطاعت",
+        "error_check_question_ids": [
+          65,
+          16,
+          17,
+          18,
+          61,
+          21
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": null,
+          "report_trait_code_candidates": [],
+          "mapping_status": "missing_in_report_catalog",
+          "analysis_slot_id": 37,
+          "source_question_id": 36,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            66,
+            17,
+            18,
+            19,
+            62,
+            22
+          ],
+          "validation_count": 6,
+          "issues": [
+            "missing_in_report_catalog"
+          ]
+        }
+      },
+      {
+        "trait_number": 38,
+        "weight": 9,
+        "trait_name": "درستی",
+        "display_name": "درستی",
+        "error_check_question_ids": [
+          56,
+          63,
+          1
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": null,
+          "report_trait_code_candidates": [
+            62,
+            63
+          ],
+          "mapping_status": "ambiguous_duplicate_title",
+          "analysis_slot_id": 38,
+          "source_question_id": 37,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            57,
+            64,
+            2
+          ],
+          "validation_count": 3,
+          "issues": [
+            "ambiguous_duplicate_title"
+          ]
+        }
+      },
+      {
+        "trait_number": 39,
+        "weight": 8,
+        "trait_name": "امانتداری",
+        "display_name": "امانتداری",
+        "error_check_question_ids": [
+          35,
+          1,
+          27,
+          38
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 64,
+          "report_trait_code_candidates": [
+            64
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 39,
+          "source_question_id": 38,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            36,
+            2,
+            28,
+            39
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 40,
+        "weight": 6,
+        "trait_name": "دوست داشتن",
+        "display_name": "دوست داشتن",
+        "error_check_question_ids": [
+          1,
+          11,
+          12,
+          29,
+          36,
+          23,
+          16,
+          17,
+          57,
+          5,
+          45,
+          8,
+          9,
+          56,
+          38,
+          21,
+          67,
+          24,
+          37,
+          46,
+          47,
+          48,
+          40,
+          2
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 30,
+          "report_trait_code_candidates": [
+            30
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 40,
+          "source_question_id": 39,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            12,
+            13,
+            30,
+            37,
+            24,
+            17,
+            18,
+            58,
+            6,
+            46,
+            9,
+            10,
+            57,
+            39,
+            22,
+            68,
+            25,
+            38,
+            47,
+            48,
+            49,
+            41,
+            3
+          ],
+          "validation_count": 24,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 41,
+        "weight": 8,
+        "trait_name": "راست گوئی",
+        "display_name": "راست گوئی",
+        "error_check_question_ids": [
+          38,
+          1,
+          1,
+          74,
+          44,
+          49,
+          51,
+          27,
+          28
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 44,
+          "report_trait_code_candidates": [
+            44
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 41,
+          "source_question_id": 40,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            39,
+            2,
+            1,
+            75,
+            45,
+            50,
+            52,
+            28,
+            29
+          ],
+          "validation_count": 9,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 42,
+        "weight": 6,
+        "trait_name": "ذکاوت",
+        "display_name": "ذکاوت",
+        "error_check_question_ids": [
+          51,
+          16,
+          17,
+          18,
+          23,
+          57,
+          37,
+          66,
+          67,
+          56,
+          15,
+          19,
+          10
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 65,
+          "report_trait_code_candidates": [
+            65
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 42,
+          "source_question_id": 41,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            52,
+            17,
+            18,
+            19,
+            24,
+            58,
+            38,
+            67,
+            68,
+            57,
+            16,
+            20,
+            11
+          ],
+          "validation_count": 13,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 43,
+        "weight": 1,
+        "trait_name": "مدیریت ارتباطات",
+        "display_name": "مدیریت ارتباطات",
+        "error_check_question_ids": [
+          1,
+          63,
+          61,
+          19
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 66,
+          "report_trait_code_candidates": [
+            66
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 43,
+          "source_question_id": 42,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            64,
+            62,
+            20
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 44,
+        "weight": 7,
+        "trait_name": "یقین",
+        "display_name": "یقین",
+        "error_check_question_ids": [
+          1,
+          30,
+          51,
+          14,
+          27,
+          65,
+          56,
+          18,
+          2,
+          4,
+          21,
+          72,
+          32,
+          10,
+          5,
+          11,
+          15,
+          41,
+          23
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 22,
+          "report_trait_code_candidates": [
+            22
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 44,
+          "source_question_id": 43,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            31,
+            52,
+            15,
+            28,
+            66,
+            57,
+            19,
+            3,
+            5,
+            22,
+            73,
+            33,
+            11,
+            6,
+            12,
+            16,
+            42,
+            24
+          ],
+          "validation_count": 19,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 45,
+        "weight": 5,
+        "trait_name": "عیب پوشی",
+        "display_name": "عیب پوشی",
+        "error_check_question_ids": [
+          65,
+          47,
+          68,
+          49,
+          52,
+          22,
+          51,
+          1
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 19,
+          "report_trait_code_candidates": [
+            19
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 45,
+          "source_question_id": 44,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            66,
+            48,
+            69,
+            50,
+            53,
+            23,
+            52,
+            2
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 46,
+        "weight": 5,
+        "trait_name": "نماز",
+        "display_name": "نماز",
+        "error_check_question_ids": [
+          17,
+          21,
+          51,
+          1,
+          36
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 67,
+          "report_trait_code_candidates": [
+            67
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 46,
+          "source_question_id": 45,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            18,
+            22,
+            52,
+            2,
+            37
+          ],
+          "validation_count": 5,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 47,
+        "weight": 5,
+        "trait_name": "روزه",
+        "display_name": "روزه",
+        "error_check_question_ids": [
+          16,
+          17,
+          51,
+          72,
+          5,
+          13,
+          20,
+          21,
+          29,
+          36,
+          47,
+          63
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 49,
+          "report_trait_code_candidates": [
+            49
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 47,
+          "source_question_id": 46,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            17,
+            18,
+            52,
+            73,
+            6,
+            14,
+            21,
+            22,
+            30,
+            37,
+            48,
+            64
+          ],
+          "validation_count": 12,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 48,
+        "weight": 8,
+        "trait_name": "مبارزه",
+        "display_name": "مبارزه",
+        "error_check_question_ids": [
+          36,
+          46,
+          1,
+          73,
+          72,
+          27
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 68,
+          "report_trait_code_candidates": [
+            68
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 48,
+          "source_question_id": 47,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            37,
+            47,
+            2,
+            74,
+            73,
+            28
+          ],
+          "validation_count": 6,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 49,
+        "weight": 5,
+        "trait_name": "حج",
+        "display_name": "حج",
+        "error_check_question_ids": [
+          36,
+          27,
+          66,
+          5
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 15,
+          "report_trait_code_candidates": [
+            15
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 49,
+          "source_question_id": 48,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            37,
+            28,
+            67,
+            6
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 50,
+        "weight": 9,
+        "trait_name": "راز داری",
+        "display_name": "راز داری",
+        "error_check_question_ids": [
+          24,
+          44,
+          43
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 9,
+          "report_trait_code_candidates": [
+            9
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 50,
+          "source_question_id": 49,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            25,
+            45,
+            44
+          ],
+          "validation_count": 3,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 51,
+        "weight": 10,
+        "trait_name": "حقیقت",
+        "display_name": "حقیقت",
+        "error_check_question_ids": [
+          72,
+          66
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 69,
+          "report_trait_code_candidates": [
+            69
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 51,
+          "source_question_id": 50,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            73,
+            67
+          ],
+          "validation_count": 2,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 52,
+        "weight": 10,
+        "trait_name": "خلوص",
+        "display_name": "خلوص",
+        "error_check_question_ids": [
+          56,
+          10,
+          32,
+          18,
+          72,
+          2,
+          1,
+          46,
+          36,
+          14,
+          63,
+          6,
+          20
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": null,
+        "priority_4": null,
+        "meta": {
+          "report_trait_code": 33,
+          "report_trait_code_candidates": [
+            33
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 52,
+          "source_question_id": 51,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            57,
+            11,
+            33,
+            19,
+            73,
+            3,
+            1,
+            47,
+            37,
+            15,
+            64,
+            7,
+            21
+          ],
+          "validation_count": 13,
+          "issues": [
+            "temperament_rank_conflict"
+          ],
+          "rank_conflict_candidates": [
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "trait_number": 53,
+        "weight": 8,
+        "trait_name": "پوشیدگی",
+        "display_name": "پوشیدگی",
+        "error_check_question_ids": [
+          24,
+          14,
+          56,
+          23,
+          72,
+          73,
+          44
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 13,
+          "report_trait_code_candidates": [
+            13
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 53,
+          "source_question_id": 52,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            25,
+            15,
+            57,
+            24,
+            73,
+            74,
+            45
+          ],
+          "validation_count": 7,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 54,
+        "weight": 11,
+        "trait_name": "انصاف",
+        "display_name": "انصاف",
+        "error_check_question_ids": [
+          53,
+          71,
+          34,
+          6,
+          31,
+          8,
+          37
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 70,
+          "report_trait_code_candidates": [
+            70
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 54,
+          "source_question_id": 53,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            54,
+            72,
+            35,
+            7,
+            32,
+            9,
+            38
+          ],
+          "validation_count": 7,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 55,
+        "weight": 8,
+        "trait_name": "روابط زناشویی",
+        "display_name": "روابط زناشویی",
+        "error_check_question_ids": [
+          38,
+          27,
+          60,
+          17
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 71,
+          "report_trait_code_candidates": [
+            71
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 55,
+          "source_question_id": 54,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            39,
+            28,
+            61,
+            18
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 56,
+        "weight": 9,
+        "trait_name": "نظافت",
+        "display_name": "نظافت",
+        "error_check_question_ids": [
+          27,
+          61,
+          70,
+          45
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 72,
+          "report_trait_code_candidates": [
+            72
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 56,
+          "source_question_id": 55,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            28,
+            62,
+            71,
+            46
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 57,
+        "weight": 4,
+        "trait_name": "پرهیزکاری",
+        "display_name": "پرهیزکاری",
+        "error_check_question_ids": [
+          61,
+          1,
+          60,
+          35,
+          38,
+          40,
+          14,
+          23,
+          51,
+          21,
+          16,
+          17,
+          5,
+          74,
+          3,
+          32,
+          13,
+          29,
+          26,
+          73,
+          72,
+          64,
+          1,
+          9,
+          37,
+          48,
+          18,
+          8,
+          45,
+          46,
+          11
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 32,
+          "report_trait_code_candidates": [
+            32
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 57,
+          "source_question_id": 56,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            62,
+            2,
+            61,
+            36,
+            39,
+            41,
+            15,
+            24,
+            52,
+            22,
+            17,
+            18,
+            6,
+            75,
+            4,
+            33,
+            14,
+            30,
+            27,
+            74,
+            73,
+            65,
+            1,
+            10,
+            38,
+            49,
+            19,
+            9,
+            46,
+            47,
+            12
+          ],
+          "validation_count": 31,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 58,
+        "weight": 6,
+        "trait_name": "حیاء",
+        "display_name": "حیاء",
+        "error_check_question_ids": [
+          1,
+          1,
+          12,
+          4,
+          72,
+          68,
+          61,
+          16,
+          17,
+          27,
+          14,
+          56,
+          18,
+          28,
+          41
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 1,
+          "report_trait_code_candidates": [
+            1
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 58,
+          "source_question_id": 57,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            1,
+            2,
+            13,
+            5,
+            73,
+            69,
+            62,
+            17,
+            18,
+            28,
+            15,
+            57,
+            19,
+            29,
+            42
+          ],
+          "validation_count": 15,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 59,
+        "weight": 4,
+        "trait_name": "میانه روی در خرج",
+        "display_name": "میانه روی در خرج",
+        "error_check_question_ids": [
+          27,
+          37,
+          73,
+          61,
+          72,
+          1
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 73,
+          "report_trait_code_candidates": [
+            73
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 59,
+          "source_question_id": 58,
+          "answer_transform": "reverse_6_minus_answer",
+          "error_check_analysis_slot_ids": [
+            28,
+            38,
+            74,
+            62,
+            73,
+            2
+          ],
+          "validation_count": 6,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 60,
+        "weight": 7,
+        "trait_name": "سهولت",
+        "display_name": "سهولت",
+        "error_check_question_ids": [
+          41,
+          18,
+          71,
+          11,
+          19,
+          56,
+          27,
+          22
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 16,
+          "report_trait_code_candidates": [
+            16
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 60,
+          "source_question_id": 59,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            42,
+            19,
+            72,
+            12,
+            20,
+            57,
+            28,
+            23
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 61,
+        "weight": 10,
+        "trait_name": "برکت",
+        "display_name": "برکت",
+        "error_check_question_ids": [
+          33,
+          56,
+          1,
+          40,
+          19,
+          32,
+          59,
+          31,
+          54,
+          38,
+          8,
+          51,
+          58
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 34,
+          "report_trait_code_candidates": [
+            34
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 61,
+          "source_question_id": 60,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            34,
+            57,
+            2,
+            41,
+            20,
+            33,
+            60,
+            32,
+            55,
+            39,
+            9,
+            52,
+            59
+          ],
+          "validation_count": 13,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 62,
+        "weight": 3,
+        "trait_name": "عافیت",
+        "display_name": "عافیت",
+        "error_check_question_ids": [
+          24,
+          56,
+          2,
+          14
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 4,
+          "report_trait_code_candidates": [
+            4
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 62,
+          "source_question_id": 61,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            25,
+            57,
+            3,
+            15
+          ],
+          "validation_count": 4,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 63,
+        "weight": 9,
+        "trait_name": "قوام",
+        "display_name": "قوام",
+        "error_check_question_ids": [
+          56,
+          73,
+          58,
+          53,
+          72,
+          57,
+          36,
+          8,
+          14
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 20,
+          "report_trait_code_candidates": [
+            20
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 63,
+          "source_question_id": 62,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            57,
+            74,
+            59,
+            54,
+            73,
+            58,
+            37,
+            9,
+            15
+          ],
+          "validation_count": 9,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 64,
+        "weight": 3,
+        "trait_name": "استحکام",
+        "display_name": "استحکام",
+        "error_check_question_ids": [
+          13,
+          14,
+          51,
+          27,
+          64,
+          5,
+          26,
+          73,
+          18,
+          36,
+          20,
+          19,
+          37,
+          24,
+          18,
+          38,
+          40,
+          16,
+          17,
+          30
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 35,
+          "report_trait_code_candidates": [
+            35
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 64,
+          "source_question_id": 63,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            14,
+            15,
+            52,
+            28,
+            65,
+            6,
+            27,
+            74,
+            19,
+            37,
+            21,
+            20,
+            38,
+            25,
+            19,
+            39,
+            41,
+            17,
+            18,
+            31
+          ],
+          "validation_count": 20,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 65,
+        "weight": 10,
+        "trait_name": "وقار",
+        "display_name": "وقار",
+        "error_check_question_ids": [
+          19,
+          14,
+          23,
+          24,
+          38,
+          40,
+          16,
+          17
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 17,
+          "report_trait_code_candidates": [
+            17
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 65,
+          "source_question_id": 64,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            20,
+            15,
+            24,
+            25,
+            39,
+            41,
+            17,
+            18
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 66,
+        "weight": 10,
+        "trait_name": "خوشبختی",
+        "display_name": "خوشبختی",
+        "error_check_question_ids": [
+          36,
+          39,
+          20,
+          51,
+          18,
+          6,
+          50,
+          3,
+          14,
+          37,
+          67,
+          9,
+          1,
+          2,
+          44,
+          72,
+          29,
+          45,
+          46,
+          47,
+          48,
+          32
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 27,
+          "report_trait_code_candidates": [
+            27
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 66,
+          "source_question_id": 65,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            37,
+            40,
+            21,
+            52,
+            19,
+            7,
+            51,
+            4,
+            15,
+            38,
+            68,
+            10,
+            2,
+            3,
+            45,
+            73,
+            30,
+            46,
+            47,
+            48,
+            49,
+            33
+          ],
+          "validation_count": 22,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 67,
+        "weight": 6,
+        "trait_name": "توبه و بازگشت",
+        "display_name": "توبه و بازگشت",
+        "error_check_question_ids": [
+          41,
+          1,
+          1,
+          51,
+          37,
+          62,
+          2,
+          67,
+          45,
+          46,
+          21,
+          16,
+          17,
+          36,
+          7
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 53,
+          "report_trait_code_candidates": [
+            53
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 67,
+          "source_question_id": 66,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            42,
+            1,
+            2,
+            52,
+            38,
+            63,
+            3,
+            68,
+            46,
+            47,
+            22,
+            17,
+            18,
+            37,
+            8
+          ],
+          "validation_count": 15,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 68,
+        "weight": 4,
+        "trait_name": "عذر خواهی",
+        "display_name": "عذر خواهی",
+        "error_check_question_ids": [
+          4,
+          10,
+          36,
+          27,
+          41,
+          61,
+          66,
+          70,
+          69
+        ],
+        "priority_1": 4,
+        "priority_2": 3,
+        "priority_3": 1,
+        "priority_4": 2,
+        "meta": {
+          "report_trait_code": 45,
+          "report_trait_code_candidates": [
+            45
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 68,
+          "source_question_id": 67,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            5,
+            11,
+            37,
+            28,
+            42,
+            62,
+            67,
+            71,
+            70
+          ],
+          "validation_count": 9,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 69,
+        "weight": 10,
+        "trait_name": "مراقبت",
+        "display_name": "مراقبت",
+        "error_check_question_ids": [
+          57,
+          63,
+          2,
+          16,
+          17,
+          56,
+          1,
+          24,
+          36,
+          35,
+          34,
+          33
+        ],
+        "priority_1": 3,
+        "priority_2": 2,
+        "priority_3": 4,
+        "priority_4": 1,
+        "meta": {
+          "report_trait_code": 50,
+          "report_trait_code_candidates": [
+            50
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 69,
+          "source_question_id": 68,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            58,
+            64,
+            3,
+            17,
+            18,
+            57,
+            2,
+            25,
+            37,
+            36,
+            35,
+            34
+          ],
+          "validation_count": 12,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 70,
+        "weight": 4,
+        "trait_name": "درخواست از خدا",
+        "display_name": "درخواست از خدا",
+        "error_check_question_ids": [
+          61,
+          65,
+          67,
+          36,
+          2,
+          21
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 74,
+          "report_trait_code_candidates": [
+            74
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 70,
+          "source_question_id": 69,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            62,
+            66,
+            68,
+            37,
+            3,
+            22
+          ],
+          "validation_count": 6,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 71,
+        "weight": 5,
+        "trait_name": "شادی و دل خوشی",
+        "display_name": "شادی و دل خوشی",
+        "error_check_question_ids": [
+          35,
+          37,
+          56,
+          36,
+          3,
+          5,
+          12
+        ],
+        "priority_1": 2,
+        "priority_2": 1,
+        "priority_3": 3,
+        "priority_4": 4,
+        "meta": {
+          "report_trait_code": 5,
+          "report_trait_code_candidates": [
+            5
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 71,
+          "source_question_id": 70,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            36,
+            38,
+            57,
+            37,
+            4,
+            6,
+            13
+          ],
+          "validation_count": 7,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 72,
+        "weight": 7,
+        "trait_name": "خونگرمی",
+        "display_name": "خونگرمی",
+        "error_check_question_ids": [
+          74,
+          31,
+          14
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 10,
+          "report_trait_code_candidates": [
+            10
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 72,
+          "source_question_id": 71,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            75,
+            32,
+            15
+          ],
+          "validation_count": 3,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 73,
+        "weight": 4,
+        "trait_name": "سخاوت",
+        "display_name": "سخاوت",
+        "error_check_question_ids": [
+          1,
+          41,
+          34,
+          27,
+          31,
+          37
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 31,
+          "report_trait_code_candidates": [
+            31
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 73,
+          "source_question_id": 72,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            2,
+            42,
+            35,
+            28,
+            32,
+            38
+          ],
+          "validation_count": 6,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 74,
+        "weight": 2,
+        "trait_name": "معروف",
+        "display_name": "معروف",
+        "error_check_question_ids": [
+          60,
+          51,
+          74,
+          72,
+          65,
+          55,
+          33,
+          1
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 75,
+          "report_trait_code_candidates": [
+            75
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 74,
+          "source_question_id": 73,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            61,
+            52,
+            75,
+            73,
+            66,
+            56,
+            34,
+            1
+          ],
+          "validation_count": 8,
+          "issues": []
+        }
+      },
+      {
+        "trait_number": 75,
+        "weight": 4,
+        "trait_name": "نیکی به والدین",
+        "display_name": "نیکی به والدین",
+        "error_check_question_ids": [
+          27,
+          44,
+          72,
+          5,
+          1,
+          56,
+          39,
+          2,
+          51,
+          57,
+          20,
+          1
+        ],
+        "priority_1": 1,
+        "priority_2": 4,
+        "priority_3": 2,
+        "priority_4": 3,
+        "meta": {
+          "report_trait_code": 51,
+          "report_trait_code_candidates": [
+            51
+          ],
+          "mapping_status": "exact",
+          "analysis_slot_id": 75,
+          "source_question_id": 74,
+          "answer_transform": "direct",
+          "error_check_analysis_slot_ids": [
+            28,
+            45,
+            73,
+            6,
+            2,
+            57,
+            40,
+            3,
+            52,
+            58,
+            21,
+            1
+          ],
+          "validation_count": 12,
+          "issues": []
+        }
+      }
+    ],
+    "temperament_codes": [
+      {
+        "type_code": 1,
+        "name": "دم"
+      },
+      {
+        "type_code": 2,
+        "name": "صفرا"
+      },
+      {
+        "type_code": 3,
+        "name": "سودا"
+      },
+      {
+        "type_code": 4,
+        "name": "بلغم"
+      }
+    ]
+  },
+  "column_meaning": {
+    "trait_number": "analysis_slot_id, not report_trait_code or raw source question id",
+    "error_check_question_ids": "Raw source question IDs in Excel AVERAGE order. Duplicates must not be deduplicated. For exact calculations use meta.error_check_analysis_slot_ids with the transform specified per analysis slot.",
+    "priority_1..priority_4": "Each priority is normalized temperament TYPE code (1=دم,2=صفرا,3=سودا,4=بلغم). A rank may be an array in anomalous source data; missing priority is null.",
+    "priority_conflict": "For trait 52 rank 3 contains two types and rank 4 is missing; retained as source, not guessed."
+  },
+  "quality_flags": [
+    {
+      "trait_number": 37,
+      "issues": [
+        "missing_in_report_catalog"
+      ]
+    },
+    {
+      "trait_number": 38,
+      "issues": [
+        "ambiguous_duplicate_title"
+      ]
+    },
+    {
+      "trait_number": 52,
+      "issues": [
+        "temperament_rank_conflict"
+      ]
+    }
+  ],
+  "scope": "One table shared across both tests; no duplication of the 75 traits per test."
+}

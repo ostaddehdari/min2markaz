@@ -1,0 +1,100 @@
+{
+  "schema": "ensha-assessment-v2",
+  "state": {
+    "title": "نمونه آموزشی فرم چندصفحه‌ای",
+    "category": "نمونه آموزشی",
+    "description": "این نمونه کلید یا تفسیر بالینی ندارد.",
+    "instructions": "پاسخ‌ها را وارد کنید و به صفحه بعد بروید.",
+    "estimated_minutes": 5,
+    "scoring_method": "manual",
+    "form_settings": {
+      "show_numbers": true,
+      "show_progress": true,
+      "page_mode": "breaks",
+      "next_label": "ادامه",
+      "previous_label": "بازگشت",
+      "save_label": "ذخیره موقت",
+      "submit_label": "ثبت نهایی",
+      "success_message": "پاسخ‌ها ذخیره شدند."
+    },
+    "interpretation_rules": [],
+    "sections": [
+      {
+        "title": "اطلاعات و پرسش‌ها",
+        "instructions": "",
+        "questions": [
+          {
+            "prompt": "نام و نام خانوادگی",
+            "type": "name",
+            "is_required": true,
+            "weight": 1,
+            "settings": {
+              "key": "full_name",
+              "width": "full"
+            },
+            "options": []
+          },
+          {
+            "prompt": "کدام زمینه‌ها را انتخاب می‌کنید؟",
+            "type": "multiple_choice",
+            "is_required": true,
+            "weight": 1,
+            "settings": {
+              "key": "interests",
+              "width": "full"
+            },
+            "options": [
+              {
+                "label": "آموزش",
+                "value": "learning",
+                "score": 0
+              },
+              {
+                "label": "رابطه",
+                "value": "relationship",
+                "score": 0
+              }
+            ]
+          },
+          {
+            "prompt": "صفحه دوم",
+            "type": "page",
+            "is_required": false,
+            "weight": 1,
+            "settings": {
+              "key": "page_two",
+              "width": "full"
+            },
+            "options": []
+          },
+          {
+            "prompt": "درباره انتظارتان بنویسید.",
+            "type": "paragraph",
+            "is_required": true,
+            "weight": 1,
+            "settings": {
+              "key": "description",
+              "width": "full",
+              "max_length": 2000
+            },
+            "options": []
+          },
+          {
+            "prompt": "اگر مایل هستید پاسخ صوتی بارگذاری کنید.",
+            "type": "audio_answer",
+            "is_required": false,
+            "weight": 1,
+            "settings": {
+              "key": "voice",
+              "width": "full",
+              "accept": ".mp3,.wav,.ogg,.m4a,.webm",
+              "max_files": 1,
+              "max_size_mb": 5
+            },
+            "options": []
+          }
+        ]
+      }
+    ]
+  }
+}

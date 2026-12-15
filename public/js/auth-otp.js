@@ -1,0 +1,19 @@
+(() => {
+  'use strict';
+  const root=document.getElementById('otp-login'); if(!root)return;
+  const $=id=>document.getElementById(id), phone=$('otp-phone'), code=$('otp-code'), first=$('otp-phone-form'), second=$('otp-code-form'), password=$('password-login'), notice=$('otp-notice'), resend=$('otp-resend');
+  let sentPhone='', resendAt=0, expiresAt=0, busy=false;
+  const digits=s=>s.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));
+  const say=(message,error=false)=>{notice.textContent=message;notice.hidden=!message;notice.classList.toggle('error',error);};
+  function showPassword(){root.hidden=true;password.hidden=false;const field=password.querySelector('[name=phone]');if(phone.value)field.value=phone.value;field.focus();}
+  function showOtp(){root.hidden=false;password.hidden=true;phone.focus();}
+  function setStep(two){first.hidden=two;second.hidden=!two;$('otp-progress-next').classList.toggle('active',two);if(two)code.focus();else phone.focus();}
+  function tick(){const wait=Math.max(0,Math.ceil((resendAt-Date.now())/1000));const remaining=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));resend.disabled=busy||wait>0;resend.textContent=wait?'ارسال مجدد ('+wait.toLocaleString('fa-IR')+' ثانیه)':'ارسال مجدد';$('otp-expiry').textContent=remaining?'اعتبار کد: '+Math.floor(remaining/60).toLocaleString('fa-IR')+':'+String(remaining%60).padStart(2,'0'):'کد منقضی شده است. کد تازه بگیرید.';}
+  async function post(url,data){const r=await fetch(url,{method:'POST',credentials:'same-origin',headers:{'Accept':'application/json','Content-Type':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name=csrf-token]').content},body:JSON.stringify(data)});let body={};try{body=await r.json();}catch{}if(!r.ok){const err=new Error(r.status>=500?'در حال حاضر انجام درخواست امکان‌پذیر نیست. دوباره تلاش کنید یا با رمز عبور وارد شوید.':r.status===419?'نشست منقضی شد؛ صفحه را تازه کنید.':Object.values(body.errors||{}).flat()[0]||body.message||'ارتباط با سامانه برقرار نشد.');err.retry=Number(body.retry_after||r.headers.get('Retry-After')||0);throw err;}return body;}
+  function lock(value){busy=value;[...root.querySelectorAll('button')].forEach(b=>b.disabled=value);tick();}
+  async function send(){if(busy)return;lock(true);say('');try{const value=digits(phone.value.trim());const data=await post(root.dataset.send,{phone:value,centre_id:$('otp-centre')?.value||null,channel:$('otp-channel')?.value||'sms'});sentPhone=value;$('otp-target').textContent=sentPhone;code.value='';resendAt=Date.now()+1000*data.retry_after;expiresAt=Date.now()+1000*data.expires_in;setStep(true);say(data.message);}catch(e){if(e.retry)resendAt=Date.now()+e.retry*1000;say(e instanceof TypeError?'ارتباط با سامانه برقرار نشد. دوباره تلاش کنید.':e.message,true);}finally{lock(false);}}
+  first.addEventListener('submit',e=>{e.preventDefault();send();});resend.addEventListener('click',()=>{phone.value=sentPhone;send();});$('otp-edit').addEventListener('click',()=>{say('');setStep(false);});
+  code.addEventListener('input',()=>{code.value=digits(code.value).replace(/\D/g,'').slice(0,6);});
+  second.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;if(!/^\d{6}$/.test(code.value)){say('کد شش‌رقمی را وارد کنید.',true);return;}lock(true);say('');try{const data=await post(root.dataset.verify,{code:code.value});if(!data.redirect)throw Error('پاسخ نامعتبر');window.location.assign(data.redirect);}catch(err){say(err instanceof TypeError?'ارتباط با سامانه برقرار نشد. دوباره تلاش کنید.':err.message,true);code.focus();}finally{lock(false);}});
+  $('show-password').addEventListener('click',e=>{e?.preventDefault();showPassword();});$('show-otp').addEventListener('click',e=>{e?.preventDefault();showOtp();});if(root.dataset.passwordFirst==='1')showPassword();else showOtp();setInterval(tick,1000);
+})();

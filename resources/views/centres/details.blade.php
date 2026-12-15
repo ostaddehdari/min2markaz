@@ -1,0 +1,2 @@
+@extends('layouts.app',['title'=>'مشخصات مرکز'])
+@section('content')<h2>{{ $centre->name }}</h2><section class="ensha-card" style="padding:24px">@foreach(['code'=>'کد مرکز','phone'=>'تلفن','email'=>'ایمیل','address'=>'نشانی','description'=>'توضیحات','timezone'=>'منطقه زمانی'] as $key=>$label)<p style="margin:16px 0"><strong>{{ $label }}:</strong> {{ $centre->$key ?: '—' }}</p>@endforeach<p>{{ $centre->is_active?'فعال':'غیرفعال' }}</p><a class="ensha-secondary-btn" href="{{ route('centres.edit',$centre) }}">ویرایش</a></section>@endsection

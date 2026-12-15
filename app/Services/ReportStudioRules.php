@@ -1,0 +1,66 @@
+<?php
+namespace App\Services;
+
+class ReportStudioRules
+{
+    public static function rules(): array
+    {
+        $key='regex:/^[A-Za-z][A-Za-z0-9_]{0,40}$/';
+        $profileKey='regex:/^[A-Za-z][A-Za-z0-9_-]{0,80}$/';
+        return [
+            'definition.blocks'=>'required|array|list|min:1|max:60','definition.sources'=>'array|list|max:100','definition.blocks.*.rows'=>'array|list|max:100','definition.blocks.*.columns'=>'array|list|max:12',
+            'definition.personality_engine'=>'nullable|array',
+            'definition.personality_engine.engine'=>'nullable|in:PersonalityExcelEngine437',
+            'definition.personality_engine.studio'=>'nullable|string|max:30',
+            'definition.personality_engine.format'=>'nullable|in:short,detailed',
+            'definition.personality_formulas'=>'nullable|array|max:9',
+            'definition.personality_formulas.*'=>'string|max:4000',
+            'definition.script'=>'nullable|string|max:30000',
+            'definition.published_variables'=>'array|list|max:100','definition.published_variables.*.key'=>['required',$key,'distinct'],'definition.published_variables.*.title'=>'required|string|max:150','definition.published_variables.*.type'=>'required|in:number,text,boolean,table','definition.published_variables.*.description'=>'nullable|string|max:1000','definition.published_variables.*.auto_emit'=>'boolean',
+            'definition.audience'=>'array','definition.audience.mode'=>'required|in:manual,review,automatic','definition.audience.min_people'=>'required|integer|between:0,50','definition.audience.max_people'=>'required|integer|between:1,50','definition.audience.include_all_profiles'=>'boolean',
+            'definition.audience.profile_fields'=>'array|list|max:50','definition.audience.profile_fields.*'=>['string',$profileKey],
+            'definition.audience.person_count'=>'nullable|integer|between:0,50','definition.audience.person_slots'=>'array|list|max:50','definition.audience.person_slots.*.key'=>['required',$key,'distinct'],'definition.audience.person_slots.*.label'=>'required|string|max:100','definition.audience.person_slots.*.required'=>'boolean','definition.audience.person_slots.*.match'=>'required|in:all,any',
+            'definition.audience.person_slots.*.profile_fields'=>'array|list|max:50','definition.audience.person_slots.*.profile_fields.*'=>['string',$profileKey],
+            'definition.audience.person_slots.*.filters'=>'array|list|max:20','definition.audience.person_slots.*.filters.*.field'=>'required|string|max:100','definition.audience.person_slots.*.filters.*.operator'=>'required|in:eq,neq,gt,gte,lt,lte,contains,in,between,empty,not_empty','definition.audience.person_slots.*.filters.*.value'=>'nullable|string|max:500','definition.audience.person_slots.*.filters.*.value_to'=>'nullable|string|max:500',
+            'definition.audience.slots'=>'array|list|max:20','definition.audience.slots.*.key'=>['required',$key,'distinct'],'definition.audience.slots.*.label'=>'required|string|max:100','definition.audience.slots.*.count'=>'required|integer|between:1,50','definition.audience.slots.*.take_all'=>'boolean','definition.audience.slots.*.match'=>'required|in:all,any',
+            'definition.audience.slots.*.filters'=>'array|list|max:20','definition.audience.slots.*.filters.*.field'=>'required|string|max:100','definition.audience.slots.*.filters.*.operator'=>'required|in:eq,neq,gt,gte,lt,lte,contains,in,between,empty,not_empty','definition.audience.slots.*.filters.*.value'=>'nullable|string|max:500','definition.audience.slots.*.filters.*.value_to'=>'nullable|string|max:500',
+            'definition.audience.assessment_selection'=>'array|list|max:30','definition.audience.assessment_selection.*.assessment_id'=>'required|integer|distinct','definition.audience.assessment_selection.*.strategy'=>'required|in:latest,latest_n,manual','definition.audience.assessment_selection.*.count'=>'required|integer|between:1,20','definition.audience.assessment_selection.*.require_scored'=>'boolean','definition.audience.assessment_selection.*.key'=>['required',$key,'distinct'],'definition.audience.assessment_selection.*.label'=>'required|string|max:100','definition.audience.assessment_selection.*.required'=>'boolean',
+            'definition.scripts'=>'array|list|max:12','definition.scripts.*.key'=>['required',$key],'definition.scripts.*.title'=>'required|string|max:150','definition.scripts.*.code'=>'required|string|max:30000','definition.scripts.*.enabled'=>'boolean','definition.scripts.*.library_id'=>'nullable|uuid','definition.scripts.*.revision'=>'nullable|integer|min:1',
+            'definition.data_tables'=>'array|list|max:20','definition.data_tables.*.name'=>['required',$key],
+            'definition.data_tables.*.title'=>'required|string|max:150','definition.data_tables.*.columns'=>'required|array|list|min:1|max:40',
+            'definition.data_tables.*.library_id'=>'nullable|uuid','definition.data_tables.*.library_revision'=>'nullable|integer|min:1','definition.data_tables.*.description'=>'nullable|string|max:3000',
+            'definition.data_tables.*.columns.*.key'=>['required',$key],'definition.data_tables.*.columns.*.title'=>'required|string|max:100',
+            'definition.data_tables.*.columns.*.type'=>'required|in:text,number,boolean,date,json','definition.data_tables.*.columns.*.required'=>'boolean','definition.data_tables.*.columns.*.unique'=>'boolean',
+            'definition.data_tables.*.rows'=>'present|array|list|max:2000','definition.data_tables.*.rows.*'=>'array|max:40',
+            'definition.relations'=>'array|list|max:20','definition.relations.*.name'=>['required',$key],
+            'definition.relations.*.left'=>['required',$key],'definition.relations.*.right'=>['required',$key],
+            'definition.relations.*.left_key'=>['required',$key],'definition.relations.*.right_key'=>['required',$key],'definition.relations.*.join'=>'required|in:left,inner',
+            'definition.inputs'=>'array|list|max:30','definition.inputs.*.key'=>['required',$key],
+            'definition.inputs.*.label'=>'required|string|max:100','definition.inputs.*.type'=>'required|in:person,people,text,textarea,number,slider,rating,boolean,date,time,date_range,number_range,choice,multi_choice,assessment,assessment_multi,table_select,json,color,email',
+            'definition.inputs.*.person'=>'nullable|integer|between:0,49','definition.inputs.*.required'=>'boolean','definition.inputs.*.default'=>'nullable|max:10000',
+            'definition.inputs.*.options'=>'array|list|max:100','definition.inputs.*.options.*'=>'string|max:200',
+            'definition.inputs.*.min'=>'nullable|numeric|between:-1000000000000,1000000000000','definition.inputs.*.max'=>'nullable|numeric|between:-1000000000000,1000000000000','definition.inputs.*.step'=>'nullable|numeric|min:0.000001',
+            'definition.inputs.*.table'=>['nullable',$key],'definition.inputs.*.value_key'=>['nullable',$key],'definition.inputs.*.label_key'=>['nullable',$key],'definition.inputs.*.filter_key'=>['nullable',$key],'definition.inputs.*.depends_on'=>['nullable',$key],'definition.inputs.*.multiple'=>'boolean',
+            'definition.requirements'=>'array','definition.requirements.min_people'=>'integer|between:0,50',
+            'definition.requirements.assessments'=>'array|list|max:20','definition.requirements.assessments.*'=>'integer|distinct',
+            'definition.requirements.profiles'=>'array|list|max:30','definition.requirements.profiles.*'=>['string',$profileKey],
+            'definition.requirements.block_persist'=>'boolean',
+            'definition.blocks.*.span'=>'nullable|integer|in:1,2','definition.blocks.*.visibility'=>'nullable|string|max:2000',
+            'definition.blocks.*.dataset'=>'nullable|regex:/^[A-Za-z][A-Za-z0-9_.]{0,150}$/',
+            'definition.blocks.*.value_path'=>'nullable|regex:/^[A-Za-z][A-Za-z0-9_.]{0,150}$/',
+            'definition.blocks.*.card_style'=>'nullable|in:stat,bordered,gradient,compact,status,delta','definition.blocks.*.tone'=>'nullable|in:green,blue,gold,rose',
+            'definition.blocks.*.subtitle'=>'nullable|string|max:1000','definition.blocks.*.comparison_path'=>'nullable|regex:/^[A-Za-z][A-Za-z0-9_.]{0,150}$/','definition.blocks.*.target_path'=>'nullable|regex:/^[A-Za-z][A-Za-z0-9_.]{0,150}$/','definition.blocks.*.target'=>'nullable|numeric|between:0.000001,1000000000000',
+            'definition.blocks.*.person_index'=>'nullable|integer|between:0,49','definition.blocks.*.table_style'=>'nullable|in:standard,striped,minimal,heatmap',
+            'definition.blocks.*.matrix_row'=>'nullable|string|max:100','definition.blocks.*.matrix_column'=>'nullable|string|max:100','definition.blocks.*.matrix_value'=>'nullable|string|max:100','definition.blocks.*.matrix_row_title'=>'nullable|string|max:100','definition.blocks.*.aggregate'=>'nullable|in:sum,avg,count,min,max','definition.blocks.*.totals'=>'boolean',
+            'definition.blocks.*.label_key'=>'nullable|string|max:100','definition.blocks.*.value_keys'=>'array|list|max:12','definition.blocks.*.value_keys.*'=>'string|max:100',
+            'definition.blocks.*.data_columns'=>'array|list|max:40','definition.blocks.*.data_columns.*.key'=>'required|string|max:100','definition.blocks.*.data_columns.*.title'=>'required|string|max:150',
+            'definition.blocks.*.format_rules'=>'array|list|max:30','definition.blocks.*.format_rules.*.column'=>['required',$key],
+            'definition.blocks.*.format_rules.*.op'=>'required|in:gt,gte,lt,lte,eq','definition.blocks.*.format_rules.*.value'=>'required|numeric|between:-1000000000000,1000000000000',
+            'definition.blocks.*.format_rules.*.color'=>'required|regex:/^#[a-fA-F0-9]{6}$/',
+            'definition.page.custom_css'=>'nullable|string|max:12000',
+            'definition.layout_rows'=>'array|list|max:30','definition.layout_rows.*.id'=>['required',$key,'distinct'],'definition.layout_rows.*.columns'=>'required|array|list|min:1|max:4','definition.layout_rows.*.columns.*'=>'required|integer|between:1,12','definition.layout_rows.*.custom_css'=>'nullable|string|max:4000',
+            'definition.blocks.*.layout_row_id'=>['nullable',$key],'definition.blocks.*.layout_col'=>'nullable|integer|between:0,3','definition.blocks.*.custom_css'=>'nullable|string|max:4000',
+            'definition.page.watermark'=>'nullable|string|max:100','definition.page.number_pages'=>'boolean',
+        ];
+    }
+}

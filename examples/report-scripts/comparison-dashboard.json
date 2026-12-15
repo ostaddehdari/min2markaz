@@ -1,0 +1,18 @@
+{
+  "schema": "ensha-report-script-v1",
+  "title": "مقایسه آموزشی دو مجموعه",
+  "code": "// داده‌های جدول demo_scores صرفاً آموزشی‌اند.\nlet rows = tbl(\"demo_scores\", []).map(row => {\n  let first = row.first * inputs.factor;\n  let second = row.second * inputs.factor;\n  return {axis:row.axis, first:first, second:second, gap:abs(first-second)};\n});\nemit(\"rows\", rows);\nemit(\"mean\", avg(rows.map(row => row.first)));\nemit(\"meanGap\", avg(rows.map(row => row.gap)));\nemit(\"baseline\", 50);\nemit(\"progress\", 75);\nemit(\"summary\", \"این نمونه فقط برای یادگیری کار با ابزارهاست؛ نتیجه روان‌شناختی نیست.\");\n",
+  "modules": [],
+  "inputs": [
+    {
+      "key": "factor",
+      "label": "ضریب نمایشی",
+      "type": "slider",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1,
+      "required": true
+    }
+  ]
+}

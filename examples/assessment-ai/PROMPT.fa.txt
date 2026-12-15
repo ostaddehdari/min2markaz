@@ -1,0 +1,6 @@
+فایل assessment-ai-contract.json را به عنوان قرارداد سازنده بخوان.
+طبق import_schema و ai_instructions_fa یک طرح JSON برای نیاز زیر بساز:
+[موضوع، تعداد سؤال‌ها، نوع رسانه‌ها و صفحه‌ها را اینجا بنویسید]
+خروجی فقط یک شیء JSON با schema برابر ensha-assessment-v2 و state باشد.
+id یا public_id دیتابیس نساز. کلید فیلدها انگلیسی، یکتا و ثابت باشد.
+اگر کلید علمی تأییدشده و تفسیر معتبر به تو نداده‌ام، scoring_method=manual و امتیاز گزینه‌ها=0 و interpretation_rules=[] باشد.

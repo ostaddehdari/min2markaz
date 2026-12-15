@@ -1,0 +1,7 @@
+{
+  "schema": "ensha-report-script-v1",
+  "title": "توابع محاسباتی عمومی",
+  "code": "function safeRatio(a,b) { return a != null && b != null && b != 0 ? a/b : null; }\nfunction scoreGap(a,b) { return a != null && b != null ? abs(a-b) : null; }\n",
+  "modules": [],
+  "inputs": []
+}

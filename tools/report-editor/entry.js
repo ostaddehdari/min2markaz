@@ -1,0 +1,18 @@
+import * as monaco from 'monaco-editor/editor/editor.api.js';
+import 'monaco-editor/features/register.all.js';
+
+const language='ensha-report';
+monaco.languages.register({id:language});
+monaco.languages.setLanguageConfiguration(language,{comments:{lineComment:'//',blockComment:['/*','*/']},brackets:[['{','}'],['[',']'],['(',')']],autoClosingPairs:[{open:'{',close:'}'},{open:'[',close:']'},{open:'(',close:')'},{open:'"',close:'"'},{open:"'",close:"'"}],surroundingPairs:[{open:'{',close:'}'},{open:'[',close:']'},{open:'(',close:')'}],folding:{markers:{start:/^\s*\/\/\s*region\b/,end:/^\s*\/\/\s*endregion\b/}}});
+monaco.languages.setMonarchTokensProvider(language,{keywords:['let','const','function','return','if','else','for','of','true','false','null'],tokenizer:{root:[[/\/\*/, 'comment','@comment'],[/\/\/.*$/,'comment'],[/[a-zA-Z_$][\w$]*/,{cases:{'@keywords':'keyword','@default':'identifier'}}],[/\d+(?:\.\d+)?/,'number'],[/"(?:[^"\\]|\\.)*"/,'string'],[/'(?:[^'\\]|\\.)*'/,'string'],[/[{}()[\]]/,'@brackets'],[/[=><!~?:&|+*/%-]+/,'operator'],[/[;,.]/,'delimiter']],comment:[[/[^/*]+/,'comment'],[/\*\//,'comment','@pop'],[/[/*]/,'comment']]}});
+window.EnshaCodeEditor={
+ create(host,{value,onChange,suggestions,onRun,workerUrl}){
+  self.MonacoEnvironment={getWorker:()=>new Worker(workerUrl)};
+  const editor=monaco.editor.create(host,{value,language,theme:'vs-dark',fontFamily:'Consolas, monospace',fontSize:12,lineHeight:24,automaticLayout:true,editContext:false,minimap:{enabled:innerWidth>1200},scrollBeyondLastLine:false,tabSize:2,insertSpaces:true,wordWrap:'off',bracketPairColorization:{enabled:true},padding:{top:18,bottom:18},accessibilitySupport:'on',ariaLabel:'ویرایشگر اسکریپت گزارش',renderValidationDecorations:'on',fixedOverflowWidgets:true});
+  const provider=monaco.languages.registerCompletionItemProvider(language,{triggerCharacters:['.','"'],provideCompletionItems(model,position){const word=model.getWordUntilPosition(position),range={startLineNumber:position.lineNumber,endLineNumber:position.lineNumber,startColumn:word.startColumn,endColumn:word.endColumn};const before=model.getLineContent(position.lineNumber).slice(0,position.column-1),match=before.match(/(?:[A-Za-z_$][\w$]*\.)+[\w$]*$/),prefix=match?match[0].slice(0,match[0].lastIndexOf('.')+1):'';return {suggestions:suggestions().filter(s=>!prefix||s.label.startsWith(prefix)).map(s=>({label:s.label,kind:s.kind==='function'?monaco.languages.CompletionItemKind.Function:monaco.languages.CompletionItemKind.Variable,insertText:prefix?s.insertText.slice(prefix.length):s.insertText,documentation:s.description,detail:s.description,range}))};}});
+  editor.onDidChangeModelContent(()=>onChange(editor.getValue()));
+  editor.addAction({id:'ensha-run',label:'اجرای گزارش',keybindings:[monaco.KeyMod.CtrlCmd|monaco.KeyCode.Enter],run:onRun});
+  const model=editor.getModel();
+  return {insert(text){editor.executeEdits('insert',[{range:editor.getSelection(),text,forceMoveMarkers:true}]);editor.focus();},setValue:text=>editor.setValue(text),getValue:()=>editor.getValue(),error(message){const m=String(message||'').match(/خط (\d+)/u),line=m?Math.min(model.getLineCount(),Number(m[1])):1;monaco.editor.setModelMarkers(model,'report-runtime',message?[{startLineNumber:line,endLineNumber:line,startColumn:1,endColumn:model.getLineMaxColumn(line),message,severity:monaco.MarkerSeverity.Error}]:[]);if(message){editor.revealLineInCenter(line);editor.setPosition({lineNumber:line,column:1});}},find:()=>editor.getAction('actions.find').run(),fold:()=>editor.getAction('editor.foldAll').run(),unfold:()=>editor.getAction('editor.unfoldAll').run(),command:()=>editor.getAction('editor.action.quickCommand').run(),dispose(){provider.dispose();editor.dispose();model.dispose();}};
+ }
+};

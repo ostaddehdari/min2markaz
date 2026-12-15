@@ -1,0 +1,142 @@
+// EN SHA / PERSONALITY 0.44.7 — editable arithmetic and derived report datasets
+// DATA: only mm_traits_75 and mm_temperament_codes. Profile and answers are runtime inputs.
+const traitsRef = tbl("mm_traits_75", []);
+const temperaments = tbl("mm_temperament_codes", []);
+// The editable mm_traits_75.weight column is the single source of importance coefficients.
+const questionToSlot = [1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,null];
+const compositeSpecs = [{"title":"ولایت","sources":[[23,41],[15,41],[74,41],[67,41],[21,41],[18,41],[57,41],[58,41],[24,41],[43,41],[17,41],[24,41],[72,41],[10,41],[13,41],[14,41],[20,41],[22,41],[23,41],[35,41],[21,41],[19,41],[3,41],[7,41],[11,41],[28,41],[33,41],[31,41],[24,41],[26,41],[29,41],[39,41],[36,41]]},{"title":"تجارات","sources":[[10,41],[54,41],[63,41],[73,41],[54,41]]},{"title":"اجارات","sources":[[22,41],[26,41],[51,41],[29,41],[69,41],[39,41],[15,41],[36,41],[34,41],[39,41]]},{"title":"صناعات","sources":[[10,41],[54,41],[63,41],[73,41],[54,41]]},{"title":"لین","sources":[[13,41],[20,41],[27,42],[60,41]]},{"title":"حدت","sources":[[44,41]]},{"title":"وقار","sources":[[58,41],[65,41]]},{"title":"عزم","sources":[[48,41],[51,41],[60,41],[13,41]]},{"title":"جستجو گری","sources":[]},{"title":"هوش","sources":[]},{"title":"فهم","sources":[]},{"title":"حافظه","sources":[]}];
+const mainType = inputs.main_type;
+const secondaryType = inputs.secondary_type;
+const mainPercent = inputs.main_percent;
+const secondaryPercent = inputs.secondary_percent;
+// In legacy Excel question 1 feeds two analysis slots; question 75 is not mapped.
+function readAnswer(answers, record) {
+  const raw = answers[record.meta.source_question_id - 1];
+  if (raw === null) return null;
+  if (record.meta.answer_transform === "reverse_6_minus_answer") return 6 - raw;
+  return raw;
+}
+const selfSlots = traitsRef.map(row => readAnswer(inputs.self_answers, row));
+const peopleSlots = traitsRef.map(row => readAnswer(inputs.people_answers, row));
+function weightedSum(slots) {
+  let total = 0;
+  for (const row of traitsRef) {
+    const i = row.trait_number - 1;
+    if (slots[i] === null) return null;
+    total = total + slots[i] * row.weight;
+  }
+  return total;
+}
+function rankValue(row, temperamentCode) {
+  if (row.priority_1 === temperamentCode) return 5;
+  if (row.priority_2 === temperamentCode) return 11 / 3;
+  if (row.priority_3 === temperamentCode) return 7 / 3;
+  if (row.priority_3[0] === temperamentCode || row.priority_3[1] === temperamentCode) return 7 / 3;
+  if (row.priority_4 === temperamentCode) return 1;
+  return null;
+}
+function effectiveValidationSlots(row) {
+  let slots = [];
+  let i = 0;
+  for (const q of row.error_check_question_ids) {
+    const preserved = row.meta.error_check_analysis_slot_ids[i];
+    const mapped = preserved !== null && traitsRef[preserved - 1].meta.source_question_id === q;
+    const slot = mapped ? preserved : questionToSlot[q - 1];
+    slots = [...slots, slot];
+    i = i + 1;
+  }
+  return slots;
+}
+function validationAverage(slots, slotIds) {
+  if (slotIds.length === 0) return null;
+  let total = 0;
+  for (const id of slotIds) {
+    const v = slots[id - 1];
+    if (v === null) return null; // never quietly average incomplete answers
+    total = total + v; // repeated slots deliberately count repeatedly
+  }
+  return total / slotIds.length;
+}
+function scaled(raw) { return raw === null ? null : round(10 + 20 * (raw - 1), 2); }
+function expectedFor(row) {
+  const mainVal = rankValue(row, mainType);
+  const secondVal = rankValue(row, secondaryType);
+  if (mainVal === null || secondVal === null) return null;
+  return (mainVal * mainPercent + secondVal * secondaryPercent) / 100;
+}
+// If an importance coefficient changes in the reference table, its baseline changes too.
+let totalWeight = 0;
+for (const row of traitsRef) totalWeight = totalWeight + row.weight;
+const selfWeightedSum = weightedSum(selfSlots);
+const peopleWeightedSum = weightedSum(peopleSlots);
+const selfScore = selfWeightedSum === null ? null : round((selfWeightedSum - totalWeight) / 95, 2);
+const peopleScore = peopleWeightedSum === null ? null : round((peopleWeightedSum - totalWeight) / 95, 2);
+let allTraits = [];
+for (const trait of traitsRef) {
+  const i = trait.trait_number - 1;
+  const related = effectiveValidationSlots(trait);
+  const selfRaw = validationAverage(selfSlots, related);
+  const peopleRaw = validationAverage(peopleSlots, related);
+  const mirrorRaw = selfRaw === null || peopleRaw === null ? null : (selfRaw + peopleRaw) / 2;
+  const expectedRaw = expectedFor(trait);
+  const testScore = scaled(mirrorRaw);
+  const expectedScore = scaled(expectedRaw);
+  const difference = testScore === null || expectedScore === null ? null : round(testScore - expectedScore, 2);
+  const finalScore = mirrorRaw === null || expectedRaw === null ? null : round(((mirrorRaw + expectedRaw) / 2) * 20, 2);
+  const innate = expectedRaw === null ? "unknown" : expectedRaw > 4 ? "strong" : expectedRaw < 1.9 ? "weak" : "neutral";
+  const state = difference === null ? "unknown" : difference > 0 ? "above" : difference < 0 ? "below" : "equal";
+  allTraits = [...allTraits, {
+    code: trait.meta.report_trait_code === null ? trait.trait_number : trait.meta.report_trait_code,
+    number: trait.trait_number, title: trait.display_name, weight: trait.weight, self: selfRaw, people: peopleRaw,
+    direct_self: selfSlots[i], direct_people: peopleSlots[i], mirror_raw: mirrorRaw,
+    expected_raw: expectedRaw, test: testScore, type: expectedScore,
+    difference: difference, difference_abs: difference === null ? null : abs(difference),
+    final: finalScore, state: state, innate: innate,
+    validation_count: related.length, mapping_status: trait.meta.mapping_status
+  }];
+}
+const validTraits = allTraits.filter(t => t.difference !== null);
+const importantTraits = validTraits.filter(t => t.difference_abs >= 25);
+const upTraits = validTraits.filter(t => t.difference > 0);
+const downTraits = validTraits.filter(t => t.difference < 0);
+const innateStrong = allTraits.filter(t => t.innate === "strong");
+const innateWeak = allTraits.filter(t => t.innate === "weak");
+// Keep repeated composite terms, and distinct Excel rows 41 (raw) versus 42 (display).
+let composites = [];
+for (const spec of compositeSpecs) {
+  let values = [];
+  let complete = spec.sources.length > 0;
+  for (const source of spec.sources) {
+    const t = allTraits[source[0] - 1];
+    const v = source[1] === 41 ? t.mirror_raw : source[1] === 42 ? t.test : null;
+    if (v === null) complete = false;
+    values = [...values, v];
+  }
+  const usable = values.filter(v => v !== null);
+  composites = [...composites, {
+    title: spec.title, value: complete ? round(avg(usable), 4) : null,
+    source_count: spec.sources.length, status: complete ? "ready" : "missing"
+  }];
+}
+const traitCatalog = allTraits.map(t => ({code:t.code,title:t.title}));
+const compactGrid = importantTraits.map(t => ({code:t.code,test:t.test,type:t.type,difference:t.difference}));
+// Published variables are explicitly emitted from the calculation stage to the report designer.
+emit("total_weight", totalWeight);
+emit("self_weighted_sum", selfWeightedSum);
+emit("people_weighted_sum", peopleWeightedSum);
+emit("self_score", selfScore);
+emit("people_score", peopleScore);
+emit("aql_score", null); // No approved independent Excel formula; do not fabricate.
+emit("main_type", mainType);
+emit("secondary_type", secondaryType);
+emit("main_percent", mainPercent);
+emit("secondary_percent", secondaryPercent);
+emit("traits", allTraits);
+emit("important", importantTraits);
+emit("growth", upTraits);
+emit("decline", downTraits);
+emit("innate_strengths", innateStrong);
+emit("innate_weaknesses", innateWeak);
+emit("composites", composites);
+emit("trait_catalog", traitCatalog);
+emit("short_grid", compactGrid);

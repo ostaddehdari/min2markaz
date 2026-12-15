@@ -1,0 +1,10 @@
+@extends('layouts.app',['title'=>'پیوند حساب ایتا'])
+@section('content')
+<div class="ensha-page-heading"><div><h2>دریافت پیام در ایتا</h2><p>برای حفاظت از اطلاعات شما، شماره همراه و گفت‌وگوی خصوصی ایتا هر دو تأیید می‌شوند. پیوند ۳۰ روز اعتبار دارد.</p></div><a href="{{ route('profile.show') }}" class="ensha-secondary-btn">بازگشت به پروفایل</a></div>
+@if(session('link_error'))<p role="alert" class="ensha-card" style="padding:16px;color:#a33">{{ session('link_error') }}</p>@endif
+@if(session('link_success'))<p role="status" class="ensha-card" style="padding:16px;color:#176b55">{{ session('link_success') }}</p>@endif
+@forelse($rows as $row)<section class="ensha-card" style="padding:20px;margin:12px 0"><h3>{{ $row['name'] }}</h3><p>{{ $row['linked']?'پیوند فعال است':'هنوز پیوند نشده' }}</p>
+@if(($pending['id']??null)===$row['id']&&($pending['expires']??0)>time())<form class="ensha-form" method="post" action="{{ route('eitaa.link.action') }}">@csrf<input type="hidden" name="account_id" value="{{ $row['id'] }}"><input type="hidden" name="step" value="verify"><label>کد {{ $pending['stage']==='sms'?'پیامک':'ایتا' }}<input name="proof" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="ensha-primary-btn">تأیید کد پیوند</button></form>@endif
+@if($row['can_start'])<form class="ensha-form" method="post" action="{{ route('eitaa.link.action') }}">@csrf<input type="hidden" name="account_id" value="{{ $row['id'] }}"><label><input type="checkbox" name="consent" value="1" required> موافقم پیام‌های فعال این حساب سازمانی در ایتا برایم ارسال شود و در صورت نیاز شماره‌ام به دفترچه آن اضافه شود.</label><button name="step" value="start" class="ensha-primary-btn">شروع پیوند با پیامک</button></form>@endif
+@if($row['has_binding']||($pending['id']??null)===$row['id'])<form method="post" action="{{ route('eitaa.link.action') }}">@csrf<input type="hidden" name="account_id" value="{{ $row['id'] }}"><button name="step" value="remove" class="ensha-secondary-btn">لغو پیوند</button></form>@endif</section>@empty<p>در حال حاضر حساب ایتای فعالی برای شما وجود ندارد.</p>@endforelse
+@endsection

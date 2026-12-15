@@ -1,0 +1,16 @@
+// تحلیل قابل اجرا: ورودی‌ها باید از نتایج واقعی دو آزمون تامین شوند.
+// فرمول‌های اختصاصی Excel در جدول personality_excel_formulas نگه‌داری شده‌اند.
+const self = inputs.self_score ?? null;
+const others = inputs.others_score ?? null;
+const first = inputs.type_first ?? null;
+const second = inputs.type_second ?? null;
+const percent = inputs.type_percent ?? null;
+const ready = self !== null && others !== null;
+emit("self_score", self);
+emit("others_score", others);
+emit("perception_gap", ready ? self - others : null);
+emit("perception_gap_abs", ready ? abs(self - others) : null);
+emit("comparison_mean", ready ? (self + others) / 2 : null);
+emit("type_first", first);
+emit("type_second", second);
+emit("type_percent", percent);

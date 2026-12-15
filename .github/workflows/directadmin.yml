@@ -1,0 +1,30 @@
+name: Build DirectAdmin install package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, dom, curl, zip
+          tools: composer:v2
+      - run: |
+          composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+          find app config database routes public -name '*.php' -not -path 'public/assets/*' -print0 | xargs -0 -n1 php -l > /tmp/php-lint.log
+      - run: |
+          mkdir -p /tmp/min2-build/min2markaz
+          rsync -a --exclude=.git --exclude=.github --exclude=.env --exclude=INSTALL-KEY.txt ./ /tmp/min2-build/min2markaz/
+          printf "CREATE YOUR OWN PRIVATE RANDOM KEY (at least 32 characters)\n" > /tmp/min2-build/min2markaz/INSTALL-KEY.example.txt
+          cd /tmp/min2-build
+          zip -qr min2markaz-directadmin-v1.0.0.zip min2markaz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: min2markaz-directadmin-v1.0.0
+          path: /tmp/min2-build/min2markaz-directadmin-v1.0.0.zip

@@ -1,0 +1,25 @@
+.ensha-public-app{--ep-ink:#17324d;--ep-line:#dce7f1;--ep-accent:#087f75;direction:rtl;max-width:990px;margin:28px auto;padding:26px;background:#fff;border:1px solid var(--ep-line);border-radius:24px;box-shadow:0 16px 45px rgba(31,63,90,.08);font-size:15px;line-height:1.9;font-family:inherit;color:var(--ep-ink)}
+.ensha-public-app .ep-head{padding:25px;background:linear-gradient(115deg,#17324d,#185f65);color:#fff;border-radius:16px;margin-bottom:16px}
+.ensha-public-app .ep-eyebrow{font-size:12px;color:#b4ebe3}.ensha-public-app h1{font-size:27px;line-height:1.5;margin:5px 0}.ensha-public-app .ep-head p{color:#daecee;font-size:13px;margin:0}.ensha-public-app .ep-status{padding:14px;margin:15px 0;background:#eef8f7;border-radius:12px;white-space:pre-wrap}.ensha-public-app .ep-content h2{font-size:22px;margin:15px 0 8px}
+.ensha-public-app .ep-form{padding:16px 0}.ensha-public-app .ep-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:22px}.ensha-public-app .ep-actions button,.ensha-public-app .ep-item a{border:1px solid var(--ep-accent);background:var(--ep-accent);color:white;padding:10px 17px;border-radius:10px;cursor:pointer;text-decoration:none}.ensha-public-app .ep-save{background:white!important;color:var(--ep-accent)!important}
+.ensha-public-app .ep-remaining{margin-top:30px;border-top:1px solid var(--ep-line);padding-top:16px}.ensha-public-app .ep-remaining h2{font-size:21px}.ensha-public-app .ep-item{padding:13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--ep-line);border-radius:12px;margin-top:9px}.ensha-public-app .ep-item span{flex:1;font-weight:700}.ensha-public-app .ep-item b{font-size:12px;color:#557086}.ensha-public-app .ep-item a{font-size:12px}.ensha-public-app [hidden]{display:none!important}
+@media(max-width:600px){.ensha-public-app{margin:8px;padding:12px;border-radius:14px}.ensha-public-app .ep-head{padding:15px}.ensha-public-app h1{font-size:21px}}
+
+.ensha-public-app .ep-feedback{margin-top:14px;padding:13px 17px;background:#e9f6f1;border:1px solid #acd8cb;border-radius:11px;color:#0b6152;white-space:pre-wrap;font-weight:600}
+.ensha-public-app .ep-feedback.is-error{background:#fff0ee;color:#a3261c;border-color:#f2b6ae}
+.ensha-public-app .ep-success{margin:22px 0;padding:24px 25px;border:1px solid #a6dfc7;border-radius:16px;background:linear-gradient(130deg,#e8fbf2,#f8fffb);color:#115740;box-shadow:0 8px 25px #134f3212}
+.ensha-public-app .ep-success h2{font-size:23px;margin:0 0 12px;color:#086846;outline:0}
+.ensha-public-app .ep-success p{margin:8px 0;line-height:2;color:#305d50}
+
+.ensha-public-app .ep-actions button{background:var(--ensha-assessment-button,#187766);border-color:var(--ensha-assessment-button,#187766);color:var(--ensha-assessment-button-text,#fff)!important}
+
+/* Published appearance and explicit examinee confirmation on capability links. */
+.ensha-public-app{background-color:var(--ensha-assessment-bg,#fff);color:var(--ensha-assessment-text,#17324d);background-position:center;background-size:cover}
+.ensha-public-app .ep-head{background:var(--ensha-assessment-button,linear-gradient(115deg,#17324d,#185f65));color:var(--ensha-assessment-button-text,#fff)}
+.ensha-public-app .ep-head h1,.ensha-public-app .ep-head p,.ensha-public-app .ep-eyebrow{color:var(--ensha-assessment-button-text,#fff)}
+.ensha-public-app .ep-content h2,.ensha-public-app .ep-examinee-name{color:var(--ensha-assessment-accent,#087f75)}
+.ensha-public-app .ep-identity{padding:16px 19px;margin:16px 0;border:2px solid var(--ensha-assessment-accent,#087f75);border-radius:14px;background:var(--ensha-assessment-surface,#fff);color:var(--ensha-assessment-text,#17324d)}
+.ensha-public-app .ep-identity strong{display:block;font-size:21px;line-height:1.8}.ensha-public-app .ep-identity small{display:block}.ensha-public-app .ep-identity p{margin:9px 0}
+.ensha-public-app .ep-begin{padding:10px 18px;border:0;border-radius:10px;cursor:pointer;background:var(--ensha-assessment-button,#187766);color:var(--ensha-assessment-button-text,#fff)}
+.ensha-public-app .ep-begin:focus-visible{outline:3px solid var(--ensha-assessment-accent,#187766);outline-offset:3px}
+.ensha-public-app .ep-questions.assessment-runner{background:transparent}.ensha-public-app .ep-questions.assessment-runner .runner-section{background:var(--ensha-assessment-surface,#fff)}

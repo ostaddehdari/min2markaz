@@ -1,0 +1,7448 @@
+[
+  {
+    "code": "GF-PERSONALITY-SELF",
+    "title": "تست شخصیت(من)",
+    "description": "",
+    "questions": [
+      {
+        "source_id": 1,
+        "prompt": "1)   کارهایی را انجام می دهم که من را به خداوند متعال نزدیک می کند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 2,
+        "prompt": "2) به خداوند متعال، انبیاء علیهم السلام، کتب آسمانی و ملائکه و معاد اعتقاد دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 3,
+        "prompt": "3) اوقات کار و فعالیتم مفید سپری نمی شود.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 4,
+        "prompt": "4) از اوضاع زندگی خود راضیم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 5,
+        "prompt": "5) به ادامه ی زندگی امیدوارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 6,
+        "prompt": "6) در ناملایمات زندگی بی تابی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 7,
+        "prompt": "7) در آسایشم و خود را به رنج نمی اندازم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 8,
+        "prompt": "8) اگر حق را تشخیص دهم آن را تصدیق می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 9,
+        "prompt": "9) مسئولین را عادل و دادگر می دانم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 10,
+        "prompt": "10) اگر کسی به من خدمت کند از او تشکر نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 11,
+        "prompt": "11) به مال و امکانات دیگران چشم داشت ندارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 12,
+        "prompt": "12) در کارهایم تلاش می کنم و نتیجه را به خداوند متعال واگذار می نمایم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 13,
+        "prompt": "13) نرم دل و رئوف نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 14,
+        "prompt": "14) با دیگران با عصبانیت و کینه توزانه برخورد نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 15,
+        "prompt": "15) سطح آگاهی هایم خوب نیست.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 16,
+        "prompt": "16) خوب یاد می گیرم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 17,
+        "prompt": "17) مال حلال می خورم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 18,
+        "prompt": "18) به ناموس دیگران چشم ندارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 19,
+        "prompt": "19) به دنیا چشم داشتی ندارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 20,
+        "prompt": "20) با دیگران مدارا می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 21,
+        "prompt": "متواضع و فروتن هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 22,
+        "prompt": "خدا ترسم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 23,
+        "prompt": "عجول هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 24,
+        "prompt": "در اهانت ها و توهین ها حکیمانه و عاقلانه برخورد می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 25,
+        "prompt": "بیش از آنکه ساکت باشم سخن می گویم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 26,
+        "prompt": "قانون پذیرم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 27,
+        "prompt": "از خطای دیگران چشم پوشی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 28,
+        "prompt": "احساس بی نیازی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 29,
+        "prompt": "آنچه را باید به یاد داشته باشم به یاد ندارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 30,
+        "prompt": "هوشیارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 31,
+        "prompt": "اهل فکر و اندیشه ام.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 32,
+        "prompt": "اهل رفت وآمد با دیگران و به خصوص صله ی رحم هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 33,
+        "prompt": "قانع نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 34,
+        "prompt": "از کمک به دیگران خودداری نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 35,
+        "prompt": "دوستی هایم را به دیگران ابراز می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 36,
+        "prompt": "به قول و قرار و عهد و پیمان هایم وفا دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 37,
+        "prompt": "از فرامین خداوند متعال فرمانبری می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 38,
+        "prompt": "در عمل حق پذیر و باطل گریزم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 39,
+        "prompt": "در آنچه به من می سپارند امانت دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 40,
+        "prompt": "خداوند متعال، اهل بیت علیهم السلام و قرآن را دوست دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 41,
+        "prompt": "راستگو هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 42,
+        "prompt": "زیرک و باهوش نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 43,
+        "prompt": "در مواجهه ی با دیگران پرده دری و بی آبرویی نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 44,
+        "prompt": "یک رو هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 45,
+        "prompt": "عقیده، نظر و سخنم را مخفی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 46,
+        "prompt": "نمازهای یومیه ی خود را می خوانم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 47,
+        "prompt": "روزه ماه مبارک رمضان را می گیرم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 48,
+        "prompt": "اگر لازم باشد در دفاع از کشور شرکت می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 49,
+        "prompt": "اگر مستطیع شوم به حج می روم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 50,
+        "prompt": "سخن چین نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 51,
+        "prompt": "کار امروز را به فردا نمی سپارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 52,
+        "prompt": "کارهایم را فقط به خاطر خداوند متعال انجام می دهم",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 53,
+        "prompt": "خودآرایی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 54,
+        "prompt": "در قضاوت بین خود و دیگران انصاف را رعایت می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 55,
+        "prompt": "فقط برای همسرم خودآرایی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 56,
+        "prompt": "نظافت را رعایت می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 57,
+        "prompt": "متقی، خود نگه دار و پرهیزکارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 58,
+        "prompt": "با حیاء هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 59,
+        "prompt": "در خرج میانه روی نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 60,
+        "prompt": "سهل گیرم وآسان گیرم نه سخت گیر.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 61,
+        "prompt": "ابعاد مختلف زندگی ام با برکت و فراوانی نعمت همراه است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 62,
+        "prompt": "از بلایا و مصیبت ها و دردسرها در امانم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 63,
+        "prompt": "در بدست آوردن مال و مقام و شهوت میانه روی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 64,
+        "prompt": "معقول زندگی می کنم نه هوس بازانه.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 65,
+        "prompt": "با وقار، سنگین و متینم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 66,
+        "prompt": "احساس می کنم مجموع خوشیهایم بیشتر از دردها و رنج هایم است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 67,
+        "prompt": "اگر بفهمم اشتباه کرده ام حتماً باز می گردم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 68,
+        "prompt": "به خاطر گناهانم از خداوند متعال طلب بخشش می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 69,
+        "prompt": "در امور مختلف دقیق و مراقبم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 70,
+        "prompt": "اهل دعا و راز و نیاز با خداوند متعال هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 71,
+        "prompt": "شاد و خوشدلم نه اندوهگین و  حزین.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 72,
+        "prompt": "اهل انس و الفت با دیگران هستم تا کناره گیری و پراکندگی.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 73,
+        "prompt": "سخاوتمندم نه بخیل.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 74,
+        "prompt": "خوب و بد را می شناسم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 75,
+        "prompt": "اهل نیکی به دیگرانم مخصوصاً به پدر و مادر.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "GF-PERSONALITY-OTHERS",
+    "title": "تست شخصیت(مردم)",
+    "description": "",
+    "questions": [
+      {
+        "source_id": 1,
+        "prompt": "مردم کارهایی را انجام می دهندکه آنها را به خداوند متعال نزدیک می کند",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 2,
+        "prompt": "مردم به خداوند متعال، انبیاءعلیم السلام ، کتب آسمانی و ملائکه و معاد اعتقاد دارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 3,
+        "prompt": "مردم از اوضاع زندگی خود راضی اند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 4,
+        "prompt": "مردم اوقات کار و فعالیتشان مفید سپری نمی شود.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 5,
+        "prompt": "مردم به ادامه ی زندگی امیدوارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 6,
+        "prompt": "مردم در ناملایمات زندگی بی تابی می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 7,
+        "prompt": "مردم در آسایش اند و خود را به رنج نمی اندازند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 8,
+        "prompt": "مردم اگر حق را تشخیص دهند آن را تصدیق می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 9,
+        "prompt": "مردم مسئولین را عادل و دادگر می دانند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 10,
+        "prompt": "اگر کسی به مردم خدمت کند از او تشکر نمی کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 11,
+        "prompt": "مردم به مال و امکانات یکدیگر چشم داشت ندارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 12,
+        "prompt": "مردم در کارهایشان تلاش می کنند و نتیجه را به خداوند متعال واگذار می نمایند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 13,
+        "prompt": "مردم نرم دل و رئوف نیستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 14,
+        "prompt": "مردم با یکدیگر با عصبانیت و کینه توزانه برخورد نمی کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 15,
+        "prompt": "مردم سطح آگاهی هایشان خوب نیست.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 16,
+        "prompt": "مردم خوب یاد می گیرند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 17,
+        "prompt": "مردم مال حلال می خورند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 18,
+        "prompt": "مردم به ناموس یکدیگر چشم ندارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 19,
+        "prompt": "مردم به دنیا چشم داشتی ندارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 20,
+        "prompt": "مردم با یگدیگر مدارا می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 21,
+        "prompt": "مردم خدا ترسند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 22,
+        "prompt": "مردم متواضع و فروتن هستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 23,
+        "prompt": "مردم عجول هستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 24,
+        "prompt": "مردم در اهانت ها و توهین ها حکیمانه و عاقلانه برخورد می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 25,
+        "prompt": "مردم بیش از آنکه ساکت باشند سخن می گویند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 26,
+        "prompt": "مردم قانون پذیرند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 27,
+        "prompt": "مردم از خطای یکدیگر چشم پوشی می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 28,
+        "prompt": "مردم احساس بی نیازی می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 29,
+        "prompt": "مردم آنچه را باید به یاد داشته باشند به یاد ندارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 30,
+        "prompt": "مردم هوشیارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 31,
+        "prompt": "مردم اهل فکر و اندیشه اند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 32,
+        "prompt": "مردم اهل رفت وآمد با یکدیگر و به خصوص صله ی رحم هستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 33,
+        "prompt": "مردم قانع نیستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 34,
+        "prompt": "مردم از کمک به یکدیگر خودداری نمی کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 35,
+        "prompt": "مردم دوستی هایشان را به همدیگر ابراز می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 36,
+        "prompt": "مردم به قول و قرار و عهد و پیمان هایشان وفا دارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 37,
+        "prompt": "مردم از فرامین خداوند متعال فرمانبری می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 38,
+        "prompt": "مردم در عمل حق پذیر و باطل گریزند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 39,
+        "prompt": "مردم در آنچه به آنها می سپارند امانت دارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 40,
+        "prompt": "مردم، خداوند، اهل بیت علیهم السلام و قرآن را دوست دارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 41,
+        "prompt": "مردم راستگو هستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 42,
+        "prompt": "مردم زیرک و باهوش نیستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 43,
+        "prompt": "مردم در مواجهه ی با یکدیگر پرده دری و بی آبرویی نمی کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 44,
+        "prompt": "مردم یک رو هستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 45,
+        "prompt": "مردم عقیده، نظر و سخنشان را مخفی می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 46,
+        "prompt": "مردم نمازهای یومیه ی خود را می خوانند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 47,
+        "prompt": "مردم روزه ماه مبارک رمضان را می گیرند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 48,
+        "prompt": "اگر لازم باشد مردم در دفاع از کشور شرکت می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 49,
+        "prompt": "مردم اگر مستطیع شوند به حج می روند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 50,
+        "prompt": "مردم کار امروز را به فردا نمی سپارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 51,
+        "prompt": "مردم کارهایشان را فقط به خاطر خداوند متعال انجام می دهند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 52,
+        "prompt": "مردم کارهایشان را فقط به خاطر خداوند متعال انجام می دهند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 53,
+        "prompt": "مردم خودآرایی می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 54,
+        "prompt": "مردم در قضاوت بین خود و دیگران انصاف را رعایت می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 55,
+        "prompt": "مردم فقط برای همسرانشان خودآرایی می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 56,
+        "prompt": "مردم نظافت را رعایت می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 57,
+        "prompt": "مردم متقی، خود نگه دار و پرهیزکارند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 58,
+        "prompt": "مردم با حیاء هستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 59,
+        "prompt": "مردم در خرج میانه روی نمی کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 60,
+        "prompt": "مردم آسان و سهل گیرند نه سخت گیر.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 61,
+        "prompt": "ابعاد مختلف زندگی مردم با برکت و فراوانی نعمت همراه است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 62,
+        "prompt": "مردم از بلایا و مصیبت ها و دردسرها در امانند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 63,
+        "prompt": "مردم در بدست آوردن مال و مقام و شهوت میانه روی می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 64,
+        "prompt": "مردم معقول زندگی می کنند نه هوس بازانه.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 65,
+        "prompt": "مردم با وقار، سنگین و متین اند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 66,
+        "prompt": "مردم احساس می کنند مجموع خوشیهایشان بیشتر از دردها و رنج هایشان است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 67,
+        "prompt": "مردم اگر بفهمند اشتباه کرده اند حتماً باز می گردند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 68,
+        "prompt": "مردم به خاطر گناهانشان از خداوند طلب بخشش می کنند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 69,
+        "prompt": "مردم در امور مختلف دقیق و مراقبند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 70,
+        "prompt": "مردم اهل دعا و راز و نیاز با خداوند هستند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 71,
+        "prompt": "مردم شاد و خوشدل اند نه اندوهگین و  حزین.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 72,
+        "prompt": "مردم اهل انس و الفت با یکدیگر اند تا کناره گیری و پراکندگی.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 73,
+        "prompt": "مردم سخاوتمندند نه بخیل.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 74,
+        "prompt": "مردم خوب و بد را می شناسند.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 75,
+        "prompt": "مردم اهل نیکی به همدیگرند مخصوصاً به پدر و مادر.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "GF-OLFAT",
+    "title": "تست الفت",
+    "description": "",
+    "questions": [
+      {
+        "source_id": 1,
+        "prompt": "از نیکوکاران صحرا د لم.(به راحتی به دیگران کمک می کنم)",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 2,
+        "prompt": "با د یگران انس می گیرم.(با دیگران زود اخت می شوم)",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 3,
+        "prompt": "خوش برخورد و خوش خلق هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 4,
+        "prompt": "از اینکه اُبهّتم شکسته شود ناراحت نمی شوم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 5,
+        "prompt": "با دیگران سازگارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 6,
+        "prompt": "با خد اوند متعال انس دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 7,
+        "prompt": "همنشینان و دوستان بدی ندارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 8,
+        "prompt": "به فکر آخرت هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 9,
+        "prompt": "سابقه ی د وستی ام با بعضی بیش از 5 سال است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 10,
+        "prompt": "به دیگران خیر می رسانم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 11,
+        "prompt": "در دوستی ها و دشمنی ها خداوند متعال را در نظر می گیرم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 12,
+        "prompt": "اگر از کسی عصبانی شوم درباره اش بد نمی گویم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 13,
+        "prompt": "اهل خرج کردن برای دوستان هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 14,
+        "prompt": "اهل قرض دادن به د یگران هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 15,
+        "prompt": "کارهایم را محکم و متقن انجام می دهم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 16,
+        "prompt": "اگر کسی به من بدی کند و بتوانم جوابش را بدهم از او می گذرم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 17,
+        "prompt": "خوب و بد را درست تشخیص می دهم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 18,
+        "prompt": "از قوانین و حدود الهی تعدی نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 19,
+        "prompt": "همنشینان و دوستان خوبی دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 20,
+        "prompt": "برای دین د یگران سود مند م.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 21,
+        "prompt": "حق و باطل را درست تشخیص می دهم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 22,
+        "prompt": "برای د یگران هم حق قائلم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 23,
+        "prompt": "سخن گفتنم برای دیگران ملال آور است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 24,
+        "prompt": "با سخن گفتنم دیگران را غمگین می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 25,
+        "prompt": "هر که من را شاد کند او را شاد می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 26,
+        "prompt": "پشت سر افراد بد می گویم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 27,
+        "prompt": "به دوستانم فخر نمی فروشم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 28,
+        "prompt": "در مصیبت ها به هم می ریزم و بی تابی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 29,
+        "prompt": "سوءظن دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 30,
+        "prompt": "باریک بین و مو شکافم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 31,
+        "prompt": "خرده گیری می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 32,
+        "prompt": "کارهایم را با نقشه و حیله جلو می برم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 33,
+        "prompt": "در معاشرت با دیگران نرم خو هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 34,
+        "prompt": "اگر بزرگتر از خود را ببینم با خود می گویم او د ر ایمان و عمل صالح بر من پیشی دارد.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 35,
+        "prompt": "اگر همسال خود را ببینم با خود می گویم من به گنهکاری خود یقین دارم و در گنهکاری او تردید،  پس چرا یقینم را رها کنم و به تردیدم چنگ زنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 36,
+        "prompt": "اگر کوچکتر از خود را ببینم با خود می گویم من در معاصی از او جلوترم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 37,
+        "prompt": "اگر از دیگران نسبت به خود بی مهری دیدم می گویم این گناه و تقصیر من است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 38,
+        "prompt": "ظاهر و باطنم با دیگران یکی است.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 39,
+        "prompt": "آبرو وعیب دیگران را آبرو وعیب خود می دانم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 40,
+        "prompt": "در هنگام گرفتاری، دیگران را تنها نمی گذارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 41,
+        "prompt": "دوستانم را بر خودم ترجیح می دهم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 42,
+        "prompt": "همه ی اسرارم را با دوستانم در میان نمی گذارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 43,
+        "prompt": "به دیگران به اند ازه ای که به من احترام می گذارند احترام می گذارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 44,
+        "prompt": "سر و وضع و لباس خود را آراسته می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 45,
+        "prompt": "عجولم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 46,
+        "prompt": "دیگران را سرزنش نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 47,
+        "prompt": "افکار و اخلاق و رفتار دیگران را تحمل می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 48,
+        "prompt": "اگر به کسی قول دهم حتما به آن عمل می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 49,
+        "prompt": "اگر به کسی خوبی کنم منت نمی گذارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 50,
+        "prompt": "اگر کسی خواسته ام را بر نیاورد به او تهمت و افترا می زنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 51,
+        "prompt": "اگر کسی با من سازگاری کرد به او حسادت و تعدی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 52,
+        "prompt": "اگر کسی با من ناسازگاری کرد با او جدال و دشمنی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 53,
+        "prompt": "از جبران خوبی د یگران به خودم ناتوانم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 54,
+        "prompt": "نسبت به کسی که به من زور گفته افراط می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 55,
+        "prompt": "سخنم را نمی توانم نگه دارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 56,
+        "prompt": "با آبروی مرد م بازی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 57,
+        "prompt": "اهل تظاهر به معصیت خداوند متعال نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 58,
+        "prompt": "از راه دین خدا بیرون نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 59,
+        "prompt": "کردارم زشت و ناپسند نیست.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 60,
+        "prompt": "در امانت خیانت کار نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 61,
+        "prompt": "به دیگران ظلم نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 62,
+        "prompt": "سخن چین نیستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 63,
+        "prompt": "آنچه برای مردم نمی پسند م برای خود می پسندم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 64,
+        "prompt": "از مردم عیبجویی می کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 65,
+        "prompt": "پشت سر مردم آنچه را نمی پسندند می گویم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 66,
+        "prompt": "ناد ان و جاهل هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 67,
+        "prompt": "برای خود ارزش قائلم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 68,
+        "prompt": "مردم را راستگو می دانم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 69,
+        "prompt": "با خویشاوندان خود رابطه ای ندارم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 70,
+        "prompt": "د ست و دل باز و سخاوت مند هستم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 71,
+        "prompt": "رودربایستی و حرمت میان خود و دوستانم را از میان نمی برم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 72,
+        "prompt": "آنچه برای خود نمی پسندم برای مردم می پسندم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 73,
+        "prompt": "دوستانم را ناراحت نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 74,
+        "prompt": "با دوستانم شوخی بی جا نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "source_id": 75,
+        "prompt": "با دوستانم جر و بحث نمی کنم.",
+        "required": true,
+        "type": "single_choice",
+        "options": [
+          {
+            "label": "خیلی زیاد",
+            "value": "5",
+            "score": 5.0
+          },
+          {
+            "label": "زیاد",
+            "value": "4",
+            "score": 4.0
+          },
+          {
+            "label": "متوسط",
+            "value": "3",
+            "score": 3.0
+          },
+          {
+            "label": "کم",
+            "value": "2",
+            "score": 2.0
+          },
+          {
+            "label": "خیلی کم",
+            "value": "1",
+            "score": 1.0
+          }
+        ]
+      }
+    ]
+  }
+]

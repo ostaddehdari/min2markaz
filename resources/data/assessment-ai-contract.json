@@ -1,0 +1,2044 @@
+{
+  "contract_version": "0.38.0",
+  "purpose_fa": "این فایل را به هوش مصنوعی بدهید؛ خروجی باید فقط JSON طرح فرم مطابق import_schema باشد. خود این فایل کاتالوگ است و فایل واردکردن فرم نیست.",
+  "ai_instructions_fa": [
+    "فقط یک شیء با schema=ensha-assessment-v2 و state تولید کن؛ بلوک کد و توضیح بیرون JSON نده.",
+    "همه عنوان‌ها و راهنماها فارسی باشند. key هر فیلد انگلیسی و یکتا و ثابت باشد. شناسه دیتابیس id/public_id تولید نکن.",
+    "سؤال‌ها به ترتیب آرایه شماره می‌گیرند. برای صفحه جدید type=page بگذار یا page_mode=sections انتخاب کن.",
+    "گزینه‌های انتخابی حداقل دو گزینه با value یکتا دارند. برای رسانه گزینه‌ها settings.option_media را با کلید value گزینه بساز.",
+    "برای تصویر، صوت یا ویدیوی صورت سؤال از settings.prompt_media با kind/url/alt استفاده کن؛ فقط لینک مستقیم HTTP یا HTTPS فایل، بدون HTML/iframe/script.",
+    "پاسخ رسانه‌ای با image_answer/audio_answer/video_answer و پسوندهای مجاز ساخته می‌شود. خود فایل در JSON قرار نمی‌گیرد.",
+    "شرط نمایش و فرمول فقط به key فیلدهای قبلی اشاره کنند. جابه‌جایی سؤال نباید ارجاع به فیلد بعدی ایجاد کند.",
+    "فرمول‌ها فقط زبان محدود سامانه‌اند؛ مثال {age}*2، SUM({q1},{q2}). PHP/JS/SQL مجاز نیست.",
+    "هیچ کلید علمی، نمره بالینی یا تشخیص اختراع نکن. اگر کلید تأییدشده نداده‌ام scoring_method=manual، امتیاز گزینه‌ها=0 و interpretation_rules=[] باشد.",
+    "اعتبارسنجی نهایی و انتشار را مسئول آزمون انجام می‌دهد. واردکردن JSON فقط پیش‌نویس می‌سازد.",
+    "در هر فرم حداکثر ۵۰۰ فیلد و ۱۰۰ بخش، در هر فیلد حداکثر ۱۰۰ گزینه؛ شرط‌ها به ۲۰ مورد محدودند."
+  ],
+  "field_count": 54,
+  "field_catalog": [
+    {
+      "type": "text",
+      "label_fa": "متن کوتاه",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "paragraph",
+      "label_fa": "متن بلند",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "number",
+      "label_fa": "عدد",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "dropdown",
+      "label_fa": "فهرست کشویی",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "single_choice",
+      "label_fa": "تک‌گزینه‌ای",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "multiple_choice",
+      "label_fa": "چندگزینه‌ای",
+      "answer_kind": "multiple_option_values",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "multiselect",
+      "label_fa": "انتخاب چندگانه",
+      "answer_kind": "multiple_option_values",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "image_choice",
+      "label_fa": "انتخاب تصویری",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "image_multiple_choice",
+      "label_fa": "چندانتخابی تصویری",
+      "answer_kind": "multiple_option_values",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "video_choice",
+      "label_fa": "تک‌انتخابی ویدیویی",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "video_multiple_choice",
+      "label_fa": "چندانتخابی ویدیویی",
+      "answer_kind": "multiple_option_values",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "audio_choice",
+      "label_fa": "تک‌انتخابی صوتی",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "audio_multiple_choice",
+      "label_fa": "چندانتخابی صوتی",
+      "answer_kind": "multiple_option_values",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "image_answer",
+      "label_fa": "پاسخ تصویری",
+      "answer_kind": "private_file_ids",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "accept",
+        "max_files",
+        "max_size_mb"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "video_answer",
+      "label_fa": "پاسخ ویدیویی",
+      "answer_kind": "private_file_ids",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "accept",
+        "max_files",
+        "max_size_mb"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "audio_answer",
+      "label_fa": "پاسخ صوتی",
+      "answer_kind": "private_file_ids",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "accept",
+        "max_files",
+        "max_size_mb"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "name",
+      "label_fa": "نام و نام خانوادگی",
+      "answer_kind": "structured",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "email",
+      "label_fa": "ایمیل",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "phone",
+      "label_fa": "تلفن",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "national_id",
+      "label_fa": "کد ملی",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "address",
+      "label_fa": "نشانی",
+      "answer_kind": "structured",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "date",
+      "label_fa": "تاریخ",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "time",
+      "label_fa": "ساعت",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "url",
+      "label_fa": "وب‌سایت",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "password",
+      "label_fa": "رمز محرمانه",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "scale",
+      "label_fa": "طیف لیکرت",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "rating",
+      "label_fa": "امتیاز ستاره‌ای",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "slider",
+      "label_fa": "اسلایدر عددی",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "matrix",
+      "label_fa": "ماتریس چندردیفی",
+      "answer_kind": "structured",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "rows",
+        "columns"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "list",
+      "label_fa": "فهرست تکرارشونده",
+      "answer_kind": "structured",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "columns"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "consent",
+      "label_fa": "رضایت‌نامه",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "consent_text"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "file",
+      "label_fa": "بارگذاری فایل",
+      "answer_kind": "private_file_ids",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "accept",
+        "max_files",
+        "max_size_mb"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "signature",
+      "label_fa": "امضا",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "calculation",
+      "label_fa": "محاسبه",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "formula"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "quiz",
+      "label_fa": "سؤال آزمونی",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "poll",
+      "label_fa": "نظرسنجی",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "chained",
+      "label_fa": "انتخاب وابسته",
+      "answer_kind": "structured",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "paths"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "repeater",
+      "label_fa": "جدول تکرارشونده",
+      "answer_kind": "structured",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "columns"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "captcha",
+      "label_fa": "کد بررسی",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "content",
+      "label_fa": "متن راهنما",
+      "answer_kind": "layout",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "section",
+      "label_fa": "جداکننده بخش",
+      "answer_kind": "layout",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "page",
+      "label_fa": "صفحه جدید",
+      "answer_kind": "layout",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "hidden",
+      "label_fa": "مقدار پنهان",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "default"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "product",
+      "label_fa": "محصول / خدمت",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "default"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "quantity",
+      "label_fa": "تعداد",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "price_option",
+      "label_fa": "گزینه قیمت",
+      "answer_kind": "single_option_value",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "options (at least 2, unique value)",
+        "settings.option_media (option value -> media)"
+      ],
+      "can_score_options": true,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "shipping",
+      "label_fa": "هزینه جانبی",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "default"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "total",
+      "label_fa": "جمع مبلغ",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [
+        "formula"
+      ],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "post_title",
+      "label_fa": "عنوان محتوا",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "post_content",
+      "label_fa": "متن محتوا",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "post_excerpt",
+      "label_fa": "خلاصه محتوا",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "post_tags",
+      "label_fa": "برچسب‌ها",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "post_category",
+      "label_fa": "دسته محتوا",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    },
+    {
+      "type": "custom_field",
+      "label_fa": "فیلد سفارشی",
+      "answer_kind": "scalar",
+      "common_settings": [
+        "key",
+        "width",
+        "description",
+        "placeholder",
+        "conditions",
+        "condition_mode",
+        "prompt_media"
+      ],
+      "special_settings": [],
+      "can_score_options": false,
+      "supports_prompt_media": true
+    }
+  ],
+  "field_settings": {
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+    },
+    "width": {
+      "enum": [
+        "full",
+        "half",
+        "third"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "placeholder": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "min": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -1000000000.0,
+      "maximum": 1000000000.0
+    },
+    "max": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -1000000000.0,
+      "maximum": 1000000000.0
+    },
+    "step": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1e-06
+    },
+    "max_length": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "columns": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "op"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "op": {
+            "enum": [
+              "eq",
+              "ne",
+              "contains",
+              "gt",
+              "lt",
+              "empty",
+              "filled"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "condition_mode": {
+      "enum": [
+        "all",
+        "any"
+      ]
+    },
+    "default": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "accept": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "max_files": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "max_size_mb": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 10
+    },
+    "consent_text": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "image_urls": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://",
+        "maxLength": 1000
+      }
+    },
+    "formula": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "reverse_score": {
+      "type": "boolean"
+    },
+    "score_group": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "gravity_field_id": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "paths": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 5,
+        "items": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "prompt_media": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "url"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "image",
+                "video",
+                "audio"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://",
+              "maxLength": 1000
+            },
+            "alt": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "caption": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "option_media": {
+      "type": "object",
+      "maxProperties": 100,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "url"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "image",
+              "video",
+              "audio"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "maxLength": 1000
+          },
+          "alt": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    }
+  },
+  "form_settings": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "show_numbers": {
+        "type": "boolean",
+        "default": true
+      },
+      "show_progress": {
+        "type": "boolean",
+        "default": true
+      },
+      "page_mode": {
+        "enum": [
+          "breaks",
+          "sections"
+        ],
+        "default": "breaks"
+      },
+      "next_label": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "previous_label": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "submit_label": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "save_label": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "success_message": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "choice_layout": {
+        "enum": [
+          "stack",
+          "row_mobile_two"
+        ],
+        "default": "stack",
+        "description_fa": "زیر هم یا همه گزینه‌ها در یک ردیف دسکتاپ و دو ستون موبایل"
+      },
+      "theme": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "background": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "surface": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "button": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "button_text": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "option_background": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "option_text": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "background_image": {
+            "type": "string",
+            "format": "uri",
+            "description_fa": "نشانی HTTP(S) تصویر پس‌زمینه"
+          },
+          "effect": {
+            "enum": [
+              "none",
+              "fade",
+              "slide",
+              "zoom"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scoring": {
+    "methods": [
+      "manual",
+      "sum",
+      "weighted"
+    ],
+    "option_score": "number supplied by author",
+    "weight": "nonnegative multiplier (0..1000)",
+    "reverse_score": "reverses single_choice/scale only",
+    "score_group": "optional author-defined subscale",
+    "interpretation_rules": "non-overlapping ranges within each group; maximum 200 rules"
+  },
+  "pagination": {
+    "breaks": "insert a page layout field where a new page starts",
+    "sections": "each section is a page; page fields can add more breaks"
+  },
+  "media_constraints": {
+    "private_answers_max_mb": 10,
+    "max_files_per_answer": 5,
+    "image_extensions": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp"
+    ],
+    "audio_extensions": [
+      "mp3",
+      "wav",
+      "ogg",
+      "m4a",
+      "webm"
+    ],
+    "video_extensions": [
+      "mp4",
+      "webm"
+    ],
+    "note": "URLs in prompt_media/option_media must be public direct media URLs. Uploaded answers remain private."
+  },
+  "import_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Ensha Assessment Design v2",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema",
+      "state"
+    ],
+    "properties": {
+      "schema": {
+        "const": "ensha-assessment-v2"
+      },
+      "state": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "scoring_method",
+          "sections"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "estimated_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 1440
+          },
+          "scoring_method": {
+            "enum": [
+              "manual",
+              "sum",
+              "weighted"
+            ]
+          },
+          "form_settings": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "show_numbers": {
+                "type": "boolean",
+                "default": true
+              },
+              "show_progress": {
+                "type": "boolean",
+                "default": true
+              },
+              "page_mode": {
+                "enum": [
+                  "breaks",
+                  "sections"
+                ],
+                "default": "breaks"
+              },
+              "next_label": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "previous_label": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "submit_label": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "save_label": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "success_message": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            }
+          },
+          "interpretation_rules": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min",
+                "max",
+                "label"
+              ],
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "minimum": -1000000000.0,
+                  "maximum": 1000000000.0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": -1000000000.0,
+                  "maximum": 1000000000.0
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "group": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              }
+            }
+          },
+          "sections": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "questions"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "instructions": {
+                  "type": "string",
+                  "maxLength": 3000
+                },
+                "questions": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "prompt",
+                      "type",
+                      "settings",
+                      "options"
+                    ],
+                    "properties": {
+                      "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                      },
+                      "type": {
+                        "enum": [
+                          "text",
+                          "paragraph",
+                          "number",
+                          "dropdown",
+                          "single_choice",
+                          "multiple_choice",
+                          "multiselect",
+                          "image_choice",
+                          "image_multiple_choice",
+                          "video_choice",
+                          "video_multiple_choice",
+                          "audio_choice",
+                          "audio_multiple_choice",
+                          "image_answer",
+                          "video_answer",
+                          "audio_answer",
+                          "name",
+                          "email",
+                          "phone",
+                          "national_id",
+                          "address",
+                          "date",
+                          "time",
+                          "url",
+                          "password",
+                          "scale",
+                          "rating",
+                          "slider",
+                          "matrix",
+                          "list",
+                          "consent",
+                          "file",
+                          "signature",
+                          "calculation",
+                          "quiz",
+                          "poll",
+                          "chained",
+                          "repeater",
+                          "captcha",
+                          "content",
+                          "section",
+                          "page",
+                          "hidden",
+                          "product",
+                          "quantity",
+                          "price_option",
+                          "shipping",
+                          "total",
+                          "post_title",
+                          "post_content",
+                          "post_excerpt",
+                          "post_tags",
+                          "post_category",
+                          "custom_field"
+                        ]
+                      },
+                      "is_required": {
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "weight": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000,
+                        "default": 1
+                      },
+                      "settings": {
+                        "type": "object",
+                        "required": [
+                          "key"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+                          },
+                          "width": {
+                            "enum": [
+                              "full",
+                              "half",
+                              "third"
+                            ]
+                          },
+                          "description": {
+                            "type": "string",
+                            "maxLength": 3000
+                          },
+                          "placeholder": {
+                            "type": "string",
+                            "maxLength": 300
+                          },
+                          "min": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": -1000000000.0,
+                            "maximum": 1000000000.0
+                          },
+                          "max": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": -1000000000.0,
+                            "maximum": 1000000000.0
+                          },
+                          "step": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 1e-06
+                          },
+                          "max_length": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 20000
+                          },
+                          "rows": {
+                            "type": "array",
+                            "maxItems": 50,
+                            "items": {
+                              "type": "string",
+                              "maxLength": 200
+                            }
+                          },
+                          "columns": {
+                            "type": "array",
+                            "maxItems": 20,
+                            "items": {
+                              "type": "string",
+                              "maxLength": 200
+                            }
+                          },
+                          "conditions": {
+                            "type": "array",
+                            "maxItems": 20,
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "field",
+                                "op"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "field": {
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
+                                "op": {
+                                  "enum": [
+                                    "eq",
+                                    "ne",
+                                    "contains",
+                                    "gt",
+                                    "lt",
+                                    "empty",
+                                    "filled"
+                                  ]
+                                },
+                                "value": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "maxLength": 500
+                                }
+                              }
+                            }
+                          },
+                          "condition_mode": {
+                            "enum": [
+                              "all",
+                              "any"
+                            ]
+                          },
+                          "default": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 1000
+                          },
+                          "accept": {
+                            "type": "string",
+                            "maxLength": 100
+                          },
+                          "max_files": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 5
+                          },
+                          "max_size_mb": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 10
+                          },
+                          "consent_text": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "image_urls": {
+                            "type": "array",
+                            "maxItems": 100,
+                            "items": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 1000
+                            }
+                          },
+                          "formula": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "reverse_score": {
+                            "type": "boolean"
+                          },
+                          "score_group": {
+                            "type": "string",
+                            "maxLength": 100
+                          },
+                          "gravity_field_id": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "paths": {
+                            "type": "array",
+                            "maxItems": 200,
+                            "items": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 5,
+                              "items": {
+                                "type": "string",
+                                "maxLength": 100
+                              }
+                            }
+                          },
+                          "prompt_media": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "kind",
+                                  "url"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "enum": [
+                                      "image",
+                                      "video",
+                                      "audio"
+                                    ]
+                                  },
+                                  "url": {
+                                    "type": "string",
+                                    "format": "uri",
+                                    "pattern": "^https?://",
+                                    "maxLength": 1000
+                                  },
+                                  "alt": {
+                                    "type": "string",
+                                    "maxLength": 300
+                                  },
+                                  "caption": {
+                                    "type": "string",
+                                    "maxLength": 1000
+                                  }
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "option_media": {
+                            "type": "object",
+                            "maxProperties": 100,
+                            "additionalProperties": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "url"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "enum": [
+                                    "image",
+                                    "video",
+                                    "audio"
+                                  ]
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "pattern": "^https?://",
+                                  "maxLength": 1000
+                                },
+                                "alt": {
+                                  "type": "string",
+                                  "maxLength": 300
+                                },
+                                "caption": {
+                                  "type": "string",
+                                  "maxLength": 1000
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "options": {
+                        "type": "array",
+                        "maxItems": 100,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "label",
+                            "value",
+                            "score"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "value": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            },
+                            "score": {
+                              "type": "number",
+                              "minimum": -1000000,
+                              "maximum": 1000000
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "example_design": {
+    "schema": "ensha-assessment-v2",
+    "state": {
+      "title": "نمونه آموزشی فرم چندصفحه‌ای",
+      "category": "نمونه آموزشی",
+      "description": "این نمونه کلید یا تفسیر بالینی ندارد.",
+      "instructions": "پاسخ‌ها را وارد کنید و به صفحه بعد بروید.",
+      "estimated_minutes": 5,
+      "scoring_method": "manual",
+      "form_settings": {
+        "show_numbers": true,
+        "show_progress": true,
+        "page_mode": "breaks",
+        "next_label": "ادامه",
+        "previous_label": "بازگشت",
+        "save_label": "ذخیره موقت",
+        "submit_label": "ثبت نهایی",
+        "success_message": "پاسخ‌ها ذخیره شدند."
+      },
+      "interpretation_rules": [],
+      "sections": [
+        {
+          "title": "اطلاعات و پرسش‌ها",
+          "instructions": "",
+          "questions": [
+            {
+              "prompt": "نام و نام خانوادگی",
+              "type": "name",
+              "is_required": true,
+              "weight": 1,
+              "settings": {
+                "key": "full_name",
+                "width": "full"
+              },
+              "options": []
+            },
+            {
+              "prompt": "کدام زمینه‌ها را انتخاب می‌کنید؟",
+              "type": "multiple_choice",
+              "is_required": true,
+              "weight": 1,
+              "settings": {
+                "key": "interests",
+                "width": "full"
+              },
+              "options": [
+                {
+                  "label": "آموزش",
+                  "value": "learning",
+                  "score": 0
+                },
+                {
+                  "label": "رابطه",
+                  "value": "relationship",
+                  "score": 0
+                }
+              ]
+            },
+            {
+              "prompt": "صفحه دوم",
+              "type": "page",
+              "is_required": false,
+              "weight": 1,
+              "settings": {
+                "key": "page_two",
+                "width": "full"
+              },
+              "options": []
+            },
+            {
+              "prompt": "درباره انتظارتان بنویسید.",
+              "type": "paragraph",
+              "is_required": true,
+              "weight": 1,
+              "settings": {
+                "key": "description",
+                "width": "full",
+                "max_length": 2000
+              },
+              "options": []
+            },
+            {
+              "prompt": "اگر مایل هستید پاسخ صوتی بارگذاری کنید.",
+              "type": "audio_answer",
+              "is_required": false,
+              "weight": 1,
+              "settings": {
+                "key": "voice",
+                "width": "full",
+                "accept": ".mp3,.wav,.ogg,.m4a,.webm",
+                "max_files": 1,
+                "max_size_mb": 5
+              },
+              "options": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

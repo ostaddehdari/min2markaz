@@ -1,0 +1,32 @@
+.ensha-phone{direction:rtl;max-width:1040px;margin:24px auto;padding:24px;border:1px solid #e1e9e6;border-radius:16px;background:#fff;color:#16342b;line-height:1.8}
+.ensha-phone h2{margin:0 0 10px}.ensha-phone-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+.ensha-phone-controls label{display:grid;gap:6px;font-weight:600}.ensha-phone select{width:100%;min-height:44px;border:1px solid #a8b9b3;border-radius:8px;padding:8px;background:#fff}
+.ensha-phone-counselors{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.ensha-phone-card{display:flex;gap:15px;border:1px solid #dce9e3;border-radius:12px;padding:15px;align-items:start}
+.ensha-phone-card img{width:72px;height:72px;object-fit:cover;border-radius:50%}.ensha-phone-card h3{font-size:1.1rem;margin:0}.ensha-phone-card p{margin:5px 0}.ensha-phone-card a{display:inline-block;margin:4px 0 9px;color:#116c56}
+.ensha-phone button{display:block;border:0;border-radius:8px;background:#116c56;color:#fff;padding:9px 14px;cursor:pointer}.ensha-phone button:hover,.ensha-phone button:focus{background:#08513d}
+.ensha-phone-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px;margin:16px 0}.ensha-phone-slot{border:1px solid #bce0d1;border-radius:8px;padding:9px;background:#f1faf6}
+.ensha-phone-footnote{color:#546e65;font-size:.9em;border-top:1px solid #edf1ef;padding-top:12px}
+.ensha-phone-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0 20px}
+.ensha-phone-pager{display:flex;gap:10px;margin:10px 0}.ensha-phone-pager button:disabled{opacity:.45;cursor:default}
+.ensha-phone .ensha-phone-day{width:100%;min-height:70px;text-align:center;background:#edf9f4;color:#0b5c47;border:1px solid #b8dfcd;padding:7px;font-size:.84rem}
+.ensha-phone .ensha-phone-day[aria-pressed=true]{background:#126e55;color:#fff}.ensha-phone .ensha-phone-day:disabled{background:#f6f7f7;color:#a0aaa4;cursor:default;border-color:#e5ebe8}
+.ensha-phone .ensha-phone-time{margin:0;background:#e5f5ed;color:#155943;border:1px solid #b8dfcd;min-height:45px}.ensha-phone .ensha-phone-time:hover{color:#fff}
+.ensha-phone [data-booking-form],.ensha-phone [data-receipt]{margin-top:20px;padding:18px;border-radius:12px;border:1px solid #bfdfd1;background:#f8fcfa}
+.ensha-phone [data-booking-form] label{display:grid;gap:5px;margin:12px 0}.ensha-phone [data-booking-form] input,.ensha-phone [data-booking-form] textarea{width:100%;max-width:460px;padding:10px;border:1px solid #b9cfc4;border-radius:8px}
+.ensha-phone [hidden]{display:none!important}@media(max-width:650px){.ensha-phone-days{grid-template-columns:repeat(3,1fr)}.ensha-phone{padding:14px}}
+.ensha-phone-appointment{border:1px solid #d5e7dd;border-radius:12px;margin:12px 0;padding:14px;background:#fcfefd}
+.ensha-phone-appointment h3{margin:0}.ensha-phone-appointment button{display:inline-block;margin:5px 0 5px 9px}
+.ensha-phone-appointment select{max-width:100%;margin:9px 0 9px 10px}
+.ensha-phone button{background:var(--ensha-phone-accent,#116c56)}.ensha-phone .ensha-phone-day[aria-pressed=true]{background:var(--ensha-phone-accent,#116c56)}
+.ensha-phone-controls{display:block;margin:24px 0}.ensha-phone-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px;color:#4f675d;font-size:.92rem}
+.ensha-phone .ensha-phone-crumbs button{display:inline-block;background:transparent;color:var(--ensha-phone-accent,#116c56);padding:3px 5px;text-decoration:underline;text-underline-offset:4px}
+.ensha-phone-crumbs [aria-current]{font-weight:700;color:#183b2d}.ensha-phone-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ensha-phone .ensha-phone-tile{aspect-ratio:1/1;min-height:145px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:16px;line-height:1.6;border:1px solid #bfdfce;border-radius:18px;background:#f3faf6;color:#123e2e;box-shadow:0 5px 16px #0a46310d;transition:transform .15s,box-shadow .15s,border-color .15s}
+.ensha-phone .ensha-phone-tile:hover,.ensha-phone .ensha-phone-tile:focus-visible{transform:translateY(-3px);background:#e6f4eb;color:#123e2e;border-color:var(--ensha-phone-accent,#116c56);box-shadow:0 9px 22px #0a463121}
+.ensha-phone-tile strong{font-size:1.04rem}.ensha-phone-tile small{font-size:.83rem;color:#55766a}.ensha-phone .ensha-phone-back{grid-column:1/-1;justify-self:start;background:transparent;color:var(--ensha-phone-accent,#116c56);border:1px solid #bfdfce}
+.ensha-phone-counselors{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));margin:16px 0}.ensha-phone-card{background:#fff;box-shadow:0 5px 18px #16342b0c}.ensha-phone-card img{width:88px;height:88px;flex:none}.ensha-phone-card-body{min-width:0;flex:1}
+.ensha-phone-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ensha-phone .ensha-phone-actions button{display:inline-block;font-size:.89rem}.ensha-phone .ensha-phone-actions button:first-child{background:#eaf5ee;color:#145940}
+.ensha-phone-intro{border-top:1px solid #e0eee6;margin-top:12px;padding-top:12px;white-space:pre-line;overflow-wrap:anywhere}.ensha-phone-intro h4{font-size:.95rem;margin:10px 0 3px}.ensha-phone-intro p{margin:0 0 8px}
+@media(max-width:650px){.ensha-phone-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ensha-phone .ensha-phone-tile{min-height:130px;padding:10px}.ensha-phone-card{flex-direction:column}}
+.ensha-phone-avatar{display:grid;place-items:center;width:88px;height:88px;flex:none;border-radius:50%;background:#eaf5ee;color:var(--ensha-phone-accent,#116c56);font-size:2rem;font-weight:800}
+.ensha-phone-empty{background:#fff7e9;border:1px solid #eed8ae;color:#714f1d;padding:12px 15px;border-radius:10px}.ensha-phone-unavailable{color:#795426;display:block;line-height:1.7}
