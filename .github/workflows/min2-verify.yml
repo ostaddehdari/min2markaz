@@ -1,0 +1,18 @@
+name: Min2 demo smoke verification
+on:
+  push:
+    branches: ['verify/min2-v1.0.0']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, dom, curl, zip
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-interaction
+      - run: vendor/bin/phpunit tests/Feature/Min2DemoSmokeTest.php
