@@ -26,7 +26,8 @@ class Min2DemoSmokeTest extends TestCase {
   $this->get(route('dashboard'))->assertOk();
   $this->get(route('admin.demo-requests.index'))->assertForbidden();
   $this->post(route('demo.store'),['name'=>'Test','phone'=>'09120000993','centre_name'=>'Test'])->assertForbidden();
-  $this->actingAs($admin)->post(route('admin.demo-requests.close',$d))->assertRedirect();
+  $this->post(route('logout'))->assertRedirect();
+  $this->actingAs($admin)->post(route('admin.demo-requests.close',$d))->assertRedirect(route('admin.demo-requests.index'))->assertSessionHas('success');
   $this->assertFalse((bool)$d->fresh()->centre->is_active);
  }
 }
