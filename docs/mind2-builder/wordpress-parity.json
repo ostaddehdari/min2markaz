@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "sourceCommit": "4c6720337fef9fcf0b62ac775af116c0a61cf4e5",
+  "source": "integrations/wordpress/ensha-suite.php::ensha_page_definitions",
+  "note": "Existing API families are bridge-only; native session endpoints to be implemented; never use bridge credentials from React.",
+  "pages": [
+    {
+      "id": "counselors",
+      "label": "مشاوران انشا",
+      "legacySlug": "ensha-counselors",
+      "shortcode": "ensha_counselors",
+      "relativeRoute": "/counselors",
+      "existingBackend": [
+        "GET /counselors"
+      ],
+      "access": "public",
+      "implementation": "planned"
+    },
+    {
+      "id": "profile",
+      "label": "پروفایل مشاور انشا",
+      "legacySlug": "ensha-counselor",
+      "shortcode": "ensha_counselor_profile",
+      "relativeRoute": "/counselors/:slug",
+      "existingBackend": [
+        "GET /counselors/{slug}"
+      ],
+      "access": "public",
+      "implementation": "planned"
+    },
+    {
+      "id": "booking",
+      "label": "نوبت‌گیری انشا",
+      "legacySlug": "ensha-booking",
+      "shortcode": "ensha_booking",
+      "relativeRoute": "/booking",
+      "existingBackend": [
+        "GET /availability",
+        "POST /commerce/bookings",
+        "POST /commerce/bookings/{intent}/confirm"
+      ],
+      "access": "authenticated-checkout",
+      "implementation": "planned"
+    },
+    {
+      "id": "phone_booking",
+      "label": "نوبت تلفنی همه مراکز",
+      "legacySlug": "ensha-phone-booking",
+      "shortcode": "ensha_phone_booking_all",
+      "relativeRoute": "/booking/telephone",
+      "existingBackend": [
+        "GET /telephone/branches",
+        "GET /telephone/categories",
+        "GET /telephone/counselors",
+        "GET /telephone/availability",
+        "POST /telephone/holds",
+        "POST /telephone/checkout"
+      ],
+      "access": "authenticated-checkout",
+      "implementation": "planned"
+    },
+    {
+      "id": "phone_appointments",
+      "label": "نوبت‌های تلفنی من",
+      "legacySlug": "ensha-phone-appointments",
+      "shortcode": "ensha_phone_my_appointments",
+      "relativeRoute": "/account/appointments/telephone",
+      "existingBackend": [
+        "GET /telephone/portal",
+        "POST /telephone/portal/{booking}/cancel",
+        "POST /telephone/portal/{booking}/reschedule"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "test_categories",
+      "label": "دسته‌بندی آزمون‌ها",
+      "legacySlug": "ensha-test-categories",
+      "shortcode": "ensha_test_categories",
+      "relativeRoute": "/tests/categories",
+      "existingBackend": [
+        "GET /assessment-catalog",
+        "GET /assessment-products"
+      ],
+      "access": "public",
+      "implementation": "planned"
+    },
+    {
+      "id": "tests",
+      "label": "همه آزمون‌ها و بسته‌ها",
+      "legacySlug": "ensha-tests",
+      "shortcode": "ensha_assessment_catalog",
+      "relativeRoute": "/tests",
+      "existingBackend": [
+        "GET /assessment-catalog",
+        "GET /assessment-products",
+        "POST /commerce/assessments/free",
+        "POST /commerce/assessment-bundles"
+      ],
+      "access": "authenticated-checkout",
+      "implementation": "planned"
+    },
+    {
+      "id": "test_runner",
+      "label": "صفحه پاسخ‌گویی آزمون",
+      "legacySlug": "ensha-test-runner",
+      "shortcode": "ensha_test_runner",
+      "relativeRoute": "/account/tests/:assignment/take",
+      "existingBackend": [
+        "GET /portal/assessments/{assignment}",
+        "POST /portal/assessments/{assignment}/save",
+        "POST /portal/assessments/{assignment}/upload",
+        "POST /portal/assessments/{assignment}/submit"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "public_test",
+      "label": "آزمون اختصاصی بدون ورود",
+      "legacySlug": "testpage",
+      "shortcode": "ensha_public_test",
+      "relativeRoute": "/tests/invitation",
+      "existingBackend": [
+        "POST /public-assessments/resolve",
+        "POST /public-assessments/save",
+        "POST /public-assessments/upload",
+        "POST /public-assessments/submit"
+      ],
+      "access": "signed-capability",
+      "implementation": "planned"
+    },
+    {
+      "id": "test_analysis",
+      "label": "تحلیل آزمون‌های من",
+      "legacySlug": "ensha-test-analysis",
+      "shortcode": "ensha_test_analysis",
+      "relativeRoute": "/account/tests/:delivery/results",
+      "existingBackend": [
+        "GET /portal/assessment-reports/{delivery}"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "my_tests",
+      "label": "همه تست‌های من",
+      "legacySlug": "ensha-my-tests",
+      "shortcode": "ensha_my_tests",
+      "relativeRoute": "/account/tests",
+      "existingBackend": [
+        "GET /portal/assessments",
+        "POST /portal/assessments/claim"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "appointments",
+      "label": "نوبت‌های من",
+      "legacySlug": "ensha-my-appointments",
+      "shortcode": "ensha_appointments",
+      "relativeRoute": "/account/appointments",
+      "existingBackend": [
+        "GET /portal/appointments",
+        "POST /portal/appointments/{publicId}/cancel",
+        "POST /portal/appointments/{publicId}/reschedule"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "intake",
+      "label": "پذیرش مراجع",
+      "legacySlug": "ensha-intake",
+      "shortcode": "ensha_intake",
+      "relativeRoute": "/account/intake",
+      "existingBackend": [
+        "GET /portal/intake",
+        "POST /portal/intake"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "credits",
+      "label": "اعتبار خدمات من",
+      "legacySlug": "ensha-credits",
+      "shortcode": "ensha_credits",
+      "relativeRoute": "/account/credits",
+      "existingBackend": [
+        "GET /portal/credits"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "dashboard",
+      "label": "پنل خدمات مراجع",
+      "legacySlug": "ensha-dashboard",
+      "shortcode": "ensha_client_dashboard",
+      "relativeRoute": "/account",
+      "existingBackend": [
+        "Laravel ClientPortalController@home + SelfProfileController"
+      ],
+      "access": "session-owner",
+      "implementation": "planned"
+    },
+    {
+      "id": "payments",
+      "label": "گزارش همه پرداخت‌های ووکامرس",
+      "legacySlug": "ensha-payments",
+      "shortcode": "ensha_payments",
+      "relativeRoute": "/admin/payments",
+      "existingBackend": [
+        "Laravel FinanceController",
+        "PaymentTransaction",
+        "no WooCommerce dependency"
+      ],
+      "access": "scoped-staff",
+      "implementation": "planned"
+    }
+  ],
+  "extraShortcodes": [
+    "ensha_appointments",
+    "ensha_assessment_catalog",
+    "ensha_booking",
+    "ensha_client_dashboard",
+    "ensha_counselor_profile",
+    "ensha_counselors",
+    "ensha_credits",
+    "ensha_intake",
+    "ensha_my_account",
+    "ensha_my_tests",
+    "ensha_payments",
+    "ensha_phone_booking",
+    "ensha_phone_booking_all",
+    "ensha_phone_booking_branch",
+    "ensha_phone_booking_centre",
+    "ensha_phone_booking_stage1",
+    "ensha_phone_my_appointments",
+    "ensha_public_test",
+    "ensha_single_tests",
+    "ensha_test_analysis",
+    "ensha_test_bundles",
+    "ensha_test_categories",
+    "ensha_test_runner",
+    "ensha_tests"
+  ]
+}
