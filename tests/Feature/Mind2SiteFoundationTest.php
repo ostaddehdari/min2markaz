@@ -90,4 +90,19 @@ class Mind2SiteFoundationTest extends TestCase
         $this->deleteJson(route('mind2.site.token.revoke',[$a,$site->id]))->assertNoContent();
         $this->getJson($connection,['Authorization'=>'Bearer '.$replacement])->assertUnauthorized();
     }
+    public function test_expired_challenge_or_token_and_rate_limit_are_enforced(): void {
+        $centre=$this->centre('M2G');$site=$this->published($centre,'expiry-site');
+        $manager=$this->user($centre,'09120002104');
+        $secret=str_repeat('a',64);
+        $site->credential()->create(['domain'=>'expiry.example.com','challenge_hash'=>hash('sha256',$secret),
+            'challenge_expires_at'=>now()->subMinute(),'verified_at'=>null]);
+        $this->actingAs($manager)->postJson(route('mind2.site.domain.verify',[$centre,$site->id]))->assertConflict();
+        $site->credential()->update(['verified_at'=>now(),'token_hash'=>hash('sha256',$secret),'token_expires_at'=>now()->subMinute()]);
+        $this->getJson(route('mind2.api.connection',['slug'=>$site->slug]),['Authorization'=>'Bearer '.$secret])->assertUnauthorized();
+        $catalog=route('mind2.api.catalog',['slug'=>$site->slug]);
+        // Both versioned API routes may share the throttle key. Exhaust it deliberately.
+        $limited=false;
+        for($i=0;$i<62;$i++){ $response=$this->getJson($catalog); if($response->status()===429){$limited=true;break;} $response->assertOk(); }
+        $this->assertTrue($limited);
+    }
 }
