@@ -21,7 +21,7 @@ final class ExternalAuthorizationController extends Controller{
   $grant=DB::table('mind2_external_grants')->where('centre_site_id',$site->id)->where('site_hash',$credential->token_hash)->where('request_hash',hash('sha256',$request))->where('expires_at','>',now())->whereNull('code_hash')->whereNull('access_hash')->first();
   abort_unless($grant,404);return [$grant,$credential];
  }
- public function authorize(Request $r,string $slug,string $request,PortalIdentity $identity){
+ public function consent(Request $r,string $slug,string $request,PortalIdentity $identity){
   $site=$identity->site($slug);[$grant,$credential]=$this->requestGrant($site,$request);
   if(!$r->user()){
    $r->session()->put('url.intended',route('mind2.external.authorize',['slug'=>$slug,'request'=>$request],false));

@@ -99,5 +99,5 @@ Route::middleware(['auth','password.changed','throttle:60,1'])->prefix('centres/
  Route::post('/{site}/rollback',[$c,'rollback'])->whereNumber('site')->name('mind2.delivery.rollback');
  Route::get('/{site}/export',[$c,'export'])->whereNumber('site')->middleware('throttle:5,1')->name('mind2.delivery.export');
 });
-Route::get('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'authorize'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware('throttle:20,1')->name('mind2.external.authorize');
+Route::get('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'consent'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware('throttle:20,1')->name('mind2.external.authorize');
 Route::post('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'approve'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware(['auth','password.changed','throttle:20,1'])->name('mind2.external.approve');

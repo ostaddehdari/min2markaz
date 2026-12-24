@@ -43,4 +43,21 @@ class Mind2PublicBookingTest extends TelephoneBookingStage01Test {
   $counselor->staffProfile()->update(['is_public'=>false]);
   $this->getJson($base.'/data/counselors/'.$counselor->id)->assertNotFound();
  }
+ public function test_external_booking_callback_and_receipt():void{
+  [$centre,$branch,$other,$category,$topic,$counselor,$slot]=$this->fixture();
+  $site=$centre->sites()->create(['slug'=>'external-booking','status'=>'published','published_at'=>now(),'settings'=>['title'=>'External']]);
+  $u=$this->nativeUser($centre,'09120003203');$token=str_repeat('a',64);$grant=str_repeat('b',64);
+  $site->credential()->create(['domain'=>'clinic.example.test','verified_at'=>now(),'token_hash'=>hash('sha256',$token),'token_expires_at'=>now()->addDay()]);
+  DB::table('mind2_external_grants')->insert(['centre_site_id'=>$site->id,'user_id'=>$u->id,'site_hash'=>hash('sha256',$token),'request_hash'=>hash('sha256','booking-request'),'state'=>str_repeat('c',64),'challenge'=>str_repeat('d',64),'access_hash'=>hash('sha256',$grant),'expires_at'=>now()->addHour(),'created_at'=>now(),'updated_at'=>now()]);
+  $headers=['Authorization'=>'Bearer '.$token,'X-Mind2-Domain'=>'clinic.example.test','X-Mind2-Client-Token'=>$grant];$base='/api/v1/mind2/sites/external-booking/external';
+  BranchIntegration::create(['centre_id'=>$centre->id,'branch_id'=>$branch->id,'category'=>'payment','driver'=>'zarinpal','is_active'=>true,'secret_payload'=>['merchant_id'=>'11111111-1111-4111-8111-111111111111']]);
+  $d=['branch_id'=>$branch->id,'topic_id'=>$topic,'counselor_id'=>$counselor->id,'mode'=>'phone','slot_id'=>$slot->id];$id=$this->postJson($base.'/booking/hold',$d,$headers)->assertCreated()->json('id');
+  config(['app.url'=>'https://mind2.example.test']);$authority=str_repeat('Z',36);
+  Http::fake(['https://api.zarinpal.com/pg/v4/payment/request.json'=>Http::response(['data'=>['code'=>100,'authority'=>$authority]],200),'https://api.zarinpal.com/pg/v4/payment/verify.json'=>Http::response(['data'=>['code'=>100,'ref_id'=>12345678]],200)]);
+  $this->postJson($base.'/booking/'.$id.'/checkout',[],$headers)->assertOk();
+  $attempt=TelephonePaymentAttempt::where('intent_id',\App\Models\CommerceBookingIntent::where('public_id',$id)->value('id'))->firstOrFail();
+  $callback='/telephone/payment-return/'.$attempt->public_id.'?Authority='.$authority.'&Status=OK';
+  $this->get($callback)->assertRedirect('https://clinic.example.test/book?ensha_phone_receipt='.$id);
+  $this->getJson($base.'/booking/'.$id.'/receipt',$headers)->assertOk()->assertJsonPath('status','paid')->assertJsonPath('appointmentStatus','confirmed');Http::assertSentCount(2);
+ }
 }

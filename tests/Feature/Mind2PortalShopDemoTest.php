@@ -94,4 +94,21 @@ class Mind2PortalShopDemoTest extends TestCase {
   $this->post('/admin/demo-requests/'.$d->id.'/renew',['days'=>14])->assertRedirect();$this->get('/sites/'.$site->slug)->assertOk();
   $this->post('/admin/demo-requests/'.$d->id.'/close')->assertRedirect();$this->get('/sites/'.$site->slug)->assertNotFound();
  }
+ public function test_external_shop_callback_and_test_submission():void{
+  $c=$this->centre('EXTERNAL-SHOP');$s=$this->site($c,'external-shop');$manager=$this->user($c,'09120003409','manager');$u=$this->user($c,'09120003410');
+  [$a,$q]=$this->product($c,$manager,500000);$branch=CentreBranch::create(['centre_id'=>$c->id,'name'=>'Main','code'=>'MAIN','timezone'=>'Asia/Tehran','is_active'=>true,'is_default'=>true]);
+  BranchIntegration::create(['centre_id'=>$c->id,'branch_id'=>$branch->id,'category'=>'payment','driver'=>'zarinpal','is_active'=>true,'secret_payload'=>['merchant_id'=>'11111111-1111-4111-8111-111111111111']]);
+  $token=str_repeat('a',64);$grant=str_repeat('b',64);$s->credential()->create(['domain'=>'clinic.example.test','verified_at'=>now(),'token_hash'=>hash('sha256',$token),'token_expires_at'=>now()->addDay()]);
+  \Illuminate\Support\Facades\DB::table('mind2_external_grants')->insert(['centre_site_id'=>$s->id,'user_id'=>$u->id,'site_hash'=>hash('sha256',$token),'request_hash'=>hash('sha256','shop-request'),'state'=>str_repeat('c',64),'challenge'=>str_repeat('d',64),'access_hash'=>hash('sha256',$grant),'expires_at'=>now()->addHour(),'created_at'=>now(),'updated_at'=>now()]);
+  $headers=['Authorization'=>'Bearer '.$token,'X-Mind2-Domain'=>'clinic.example.test','X-Mind2-Client-Token'=>$grant];$base='/api/v1/mind2/sites/external-shop/external';
+  config(['app.url'=>'https://mind2.example.test']);$authority=str_repeat('Z',36);
+  Http::fake(['https://api.zarinpal.com/pg/v4/payment/request.json'=>Http::response(['data'=>['code'=>100,'authority'=>$authority]],200),'https://api.zarinpal.com/pg/v4/payment/verify.json'=>Http::response(['data'=>['code'=>100,'ref_id'=>12345678]],200)]);
+  $id=$this->postJson($base.'/shop/checkout',['items'=>[$a->public_id],'key'=>(string)Str::uuid()],$headers)->assertCreated()->json('id');
+  $this->get('/assessment-shop/payment-return/'.$id.'?Status=OK&Authority='.$authority)->assertRedirect('https://clinic.example.test/shop?receipt='.$id);
+  $this->getJson($base.'/shop/orders/'.$id,$headers)->assertOk()->assertJsonPath('status','paid');
+  $assignment=AssessmentAssignment::where('centre_id',$c->id)->where('assessment_id',$a->id)->firstOrFail();$test=$base.'/account/tests/'.$assignment->public_id;
+  $this->getJson($test.'/data',$headers)->assertOk()->assertJsonPath('sections.0.questions.0.id',$q->public_id);
+  $this->postJson($test.'/save',['answers'=>[$q->public_id=>['yes']]],$headers)->assertOk();
+  $this->postJson($test.'/submit',['answers'=>[$q->public_id=>['yes']]],$headers)->assertOk()->assertJsonPath('status','submitted');Http::assertSentCount(2);
+ }
 }
