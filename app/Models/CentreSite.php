@@ -5,6 +5,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use InvalidArgumentException;
 
 class CentreSite extends Model
@@ -26,6 +27,8 @@ class CentreSite extends Model
             if ($site->exists && $site->isDirty(['centre_id','slug'])) throw new InvalidArgumentException('Site owner and slug are immutable');
         });
     }
+    public function documents(): HasMany { return $this->hasMany(Mind2Document::class); }
+    public function media(): HasMany { return $this->hasMany(Mind2Media::class); }
     public function credential(): HasOne { return $this->hasOne(CentreSiteCredential::class); }
     public function centre(): BelongsTo { return $this->belongsTo(Centre::class); }
     public function scopePubliclyVisible(Builder $query): Builder {

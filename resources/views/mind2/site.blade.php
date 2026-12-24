@@ -6,10 +6,20 @@
 <title>{{ $site->publicSettings()['title'] }}</title>
 @php
   $manifestFile=public_path('mind2-build/manifest.json');
-  $entry=is_file($manifestFile)?(json_decode(file_get_contents($manifestFile),true)['resources/mind2-builder/frontend/main.jsx']??null):null;
+  $manifest=is_file($manifestFile)?(json_decode(file_get_contents($manifestFile),true)??[]):[];
+  $entry=$manifest['resources/mind2-builder/frontend/main.jsx']??null;
+  $styles=[];$seen=[];
+  $collect=function($chunk) use (&$collect,&$styles,&$seen,$manifest) {
+      foreach($chunk['imports']??[] as $import) {
+          if(isset($seen[$import]))continue;
+          $seen[$import]=true;$collect($manifest[$import]??[]);
+      }
+      foreach($chunk['css']??[] as $style)$styles[$style]=$style;
+  };
+  if($entry)$collect($entry);
 @endphp
 @if($entry)
-@foreach($entry['css']??[] as $style)
+@foreach($styles as $style)
 <link rel="stylesheet" href="{{ asset('mind2-build/'.$style) }}">
 @endforeach
 @endif

@@ -41,6 +41,12 @@ class CentreSiteController extends Controller
         $site=CentreSite::query()->publiclyVisible()->with('centre')->where('slug',$slug)->firstOrFail();
         return response()->view('mind2.site',['site'=>$site])->header('Cache-Control','no-store');
     }
+    public function page(string $slug,string $page,\App\Services\Mind2\DesignLibrary $library) {
+        $site=CentreSite::query()->publiclyVisible()->with('centre')->where('slug',$slug)->firstOrFail();
+        $design=$library->published($site);
+        abort_unless(collect($design['documents'])->contains(fn($d)=>$d['kind']==='page'&&$d['slug']===$page),404);
+        return response()->view('mind2.site',['site'=>$site])->header('Cache-Control','no-store');
+    }
     public function session(Request $request,string $slug,CentreSiteAccess $access) {
         $site=CentreSite::query()->publiclyVisible()->where('slug',$slug)->firstOrFail();
         $user=$request->user();

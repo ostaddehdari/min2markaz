@@ -13,3 +13,18 @@ Route::middleware(['auth','password.changed','throttle:30,1'])->prefix('centres/
     Route::post('/{site}/token',[SiteCredentialController::class,'issue'])->whereNumber('site')->name('mind2.site.token.issue');
     Route::delete('/{site}/token',[SiteCredentialController::class,'revoke'])->whereNumber('site')->name('mind2.site.token.revoke');
 });
+Route::get('/sites/{slug}/p/{page}',[CentreSiteController::class,'page'])->where(['slug'=>'[a-z0-9-]+','page'=>'[a-z0-9-]+'])->name('mind2.site.page');
+Route::get('/sites/{slug}/media/{media}',[\App\Http\Controllers\Mind2\BuilderController::class,'publicMedia'])->where(['slug'=>'[a-z0-9-]+','media'=>'[a-f0-9-]{36}'])->middleware('throttle:120,1')->name('mind2.site.media');
+Route::middleware(['auth','password.changed','throttle:120,1'])->prefix('centres/{centre}/sites/{site}/builder')->where(['site'=>'[0-9]+'])->group(function(){
+ $controller=\App\Http\Controllers\Mind2\BuilderController::class;
+ Route::get('/',$controller.'@editor')->name('mind2.builder.editor');
+ Route::get('/documents',$controller.'@index')->name('mind2.builder.index');
+ Route::post('/documents',$controller.'@store')->name('mind2.builder.store');
+ Route::get('/documents/{document}',$controller.'@show')->whereNumber('document');
+ Route::put('/documents/{document}',$controller.'@update')->whereNumber('document');
+ Route::post('/documents/{document}/publish',$controller.'@publish')->whereNumber('document');
+ Route::post('/documents/{document}/restore',$controller.'@restore')->whereNumber('document');
+ Route::delete('/documents/{document}',$controller.'@archive')->whereNumber('document');
+ Route::post('/media',$controller.'@upload');
+ Route::get('/media/{media}',$controller.'@privateMedia')->where('media','[a-f0-9-]{36}');
+});

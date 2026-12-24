@@ -16,7 +16,7 @@ class SiteApiController extends Controller
         $categories=ServiceCategory::query()->where('centre_id',$site->centre_id)->where('is_general',false)
             ->select(['id','name'])->orderBy('name')->limit(100)
             ->with(['topics'=>fn($q)=>$q->where('is_active',true)->select(['id','category_id','name'])->orderBy('name')])->get();
-        return ['apiVersion'=>1,'site'=>$site->publicSettings(),'categories'=>$categories->map(fn($c)=>[
+        return ['apiVersion'=>1,'site'=>$site->publicSettings(),'design'=>app(\App\Services\Mind2\DesignLibrary::class)->published($site),'categories'=>$categories->map(fn($c)=>[
             'id'=>$c->id,'name'=>$c->name,'topics'=>$c->topics->map(fn($t)=>['id'=>$t->id,'name'=>$t->name])->values(),
         ])->values()];
     }

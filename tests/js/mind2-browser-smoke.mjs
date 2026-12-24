@@ -7,7 +7,10 @@ const require=createRequire(import.meta.url);
 const {chromium}=require('playwright');
 const serverChromium=(await import('@sparticuz/chromium')).default;
 const base=join(process.cwd(),'public/mind2-build');
-const entry=JSON.parse(readFileSync(join(base,'manifest.json'),'utf8'))['resources/mind2-builder/frontend/main.jsx'];
+const manifest=JSON.parse(readFileSync(join(base,'manifest.json'),'utf8'));
+const entry=manifest['resources/mind2-builder/frontend/main.jsx'];
+const files=Object.values(manifest).flatMap(x=>[x.file,...(x.css??[])]);
+const styles=[...new Set([...entry.css,...(entry.imports??[]).flatMap(k=>manifest[k].css??[])])];
 let failOnce=true;
 const server=createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
@@ -19,12 +22,12 @@ const server=createServer((req,res)=>{
  if(url.pathname==='/session'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({authenticated:false}));}
  if(url.pathname.startsWith('/mind2-build/assets/')){
    const file=url.pathname.slice('/mind2-build/'.length);
-   if(![entry.file,...entry.css].includes(file)){res.statusCode=404;return res.end();}
+   if(!files.includes(file)){res.statusCode=404;return res.end();}
    res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':'text/css');return res.end(readFileSync(join(base,file)));
  }
  if(['/sites/sample','/sites/sample/about'].includes(url.pathname)){
    res.setHeader('Content-Type','text/html; charset=utf-8');
-   return res.end(`<!doctype html><html lang="fa" dir="rtl"><head><meta name="viewport" content="width=device-width,initial-scale=1">${entry.css.map(c=>'<link rel="stylesheet" href="/mind2-build/'+c+'">').join('')}</head><body><div id="mind2-site" data-title="مرکز نمونه" data-base="/sites/sample" data-catalog="/catalog" data-session="/session" data-login="/login"></div><script type="module" src="/mind2-build/${entry.file}"></script></body></html>`);
+   return res.end(`<!doctype html><html lang="fa" dir="rtl"><head><meta name="viewport" content="width=device-width,initial-scale=1">${styles.map(c=>'<link rel="stylesheet" href="/mind2-build/'+c+'">').join('')}</head><body><div id="mind2-site" data-title="مرکز نمونه" data-base="/sites/sample" data-catalog="/catalog" data-session="/session" data-login="/login"></div><script type="module" src="/mind2-build/${entry.file}"></script></body></html>`);
  }
  res.statusCode=404;res.end();
 });
