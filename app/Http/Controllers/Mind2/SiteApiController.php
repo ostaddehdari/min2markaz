@@ -13,12 +13,11 @@ class SiteApiController extends Controller
     }
     private function payload(CentreSite $site): array {
         // Explicit allowlist: never serialize Centre, Client, User or internal settings.
-        $categories=ServiceCategory::query()->where('centre_id',$site->centre_id)->where('is_general',false)
-            ->select(['id','name'])->orderBy('name')->limit(100)
-            ->with(['topics'=>fn($q)=>$q->where('is_active',true)->select(['id','category_id','name'])->orderBy('name')])->get();
-        return ['apiVersion'=>1,'site'=>$site->publicSettings(),'design'=>app(\App\Services\Mind2\DesignLibrary::class)->published($site),'categories'=>$categories->map(fn($c)=>[
-            'id'=>$c->id,'name'=>$c->name,'topics'=>$c->topics->map(fn($t)=>['id'=>$t->id,'name'=>$t->name])->values(),
-        ])->values()];
+        $catalog=app(\App\Services\Mind2\PublicCatalogue::class);
+        return ['apiVersion'=>1,'site'=>$site->publicSettings(),'options'=>app(\App\Services\Mind2\SiteDesignOptions::class)->get($site)['options'],'design'=>app(\App\Services\Mind2\DesignLibrary::class)->published($site),
+            'categories'=>$catalog->categories($site),'assessments'=>$catalog->assessments($site),
+            'counselors'=>$catalog->counselorRows($site)->limit(12)->get()->map(fn($u)=>$catalog->profile($site,$u))->values(),
+            'branches'=>\App\Models\CentreBranch::where('centre_id',$site->centre_id)->where('is_active',true)->orderBy('name')->get(['id','name'])->map(fn($b)=>['id'=>$b->id,'name'=>$b->name])->values()];
     }
     public function catalog(string $slug) {
         return response()->json($this->payload($this->site($slug)))->header('Cache-Control','no-store');

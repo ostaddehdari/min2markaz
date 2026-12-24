@@ -48,7 +48,7 @@ export const newId=()=>globalThis.crypto.randomUUID();
 export function makeNode(type,props={},children=[]){ok(own(registry.widgets,type),'Unknown widget');return {id:newId(),type,props:{...defaults(registry.widgets[type].fields),...props},style:{},responsive:{},visibility:{},children};}
 export function newDocument(kind='page'){ok(kinds.includes(kind),'Bad kind');return {product:'mind2-document',schemaVersion:1,kind,settings:{...defaults(registry.settings)},conditions:[],nodes:kind==='page'?[makeNode('section',{},[makeNode('heading')])]:[makeNode('row',{},[makeNode('column',{},[makeNode(kind==='header'?'logo':'copyright')])])]};}
 export function nodeMedia(doc){let found=new Set();function walk(nodes){for(const n of nodes){if(n.props.mediaId)found.add(n.props.mediaId);walk(n.children);}}walk(doc.nodes);return [...found];}
-export const bpFor=width=>width<768?'mobile':width<1024?'tablet':'desktop';
+export const bpFor=(width,theme)=>width<(theme?.mobile??768)?'mobile':width<(theme?.tablet??1024)?'tablet':'desktop';
 export const styleAt=(n,bp)=>({...n.style,...(bp==='desktop'?{}:n.responsive?.[bp])});
 export function matchesConditions(doc,page){const cs=doc.conditions??[];const matches=c=>c.scope==='entire_site'||c.scope==='page'&&c.value===page;if(cs.some(c=>c.exclude&&matches(c)))return false;const includes=cs.filter(c=>!c.exclude);return !includes.length||includes.some(matches);}
 export function chooseLayout(items,kind,page){return items.filter(x=>x.kind===kind&&matchesConditions(x.document,page)).sort((a,b)=>(b.document.settings.priority??50)-(a.document.settings.priority??50)||a.slug.localeCompare(b.slug,'en'))[0]?.document??null;}

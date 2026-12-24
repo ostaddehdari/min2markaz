@@ -21,10 +21,17 @@ final class TelephonePaymentService
     private const VERIFY_URL = 'https://api.zarinpal.com/pg/v4/payment/verify.json';
     private const START_URL = 'https://www.zarinpal.com/pg/StartPay/';
 
-    public function checkout(Centre $centre, CommerceBookingIntent $intent, string $wpUserId, string $returnUrl): array
+    public function checkout(Centre $centre, CommerceBookingIntent $intent, string $wpUserId, string $returnUrl, ?\App\Models\CentreSite $nativeSite = null): array
     {
-        $this->assertReturnUrl($centre, $returnUrl);
-        $attempt = DB::transaction(function () use ($centre, $intent, $wpUserId, $returnUrl) {
+        if($nativeSite){
+            abort_unless((int)$nativeSite->centre_id===(int)$centre->id && (int)data_get($intent->metadata,'native_site_id')===(int)$nativeSite->id,404);
+            $expected=rtrim((string)config('app.url'),'/').route('mind2.site.book',['slug'=>$nativeSite->slug],false);
+            abort_unless($returnUrl===$expected && filter_var($expected,FILTER_VALIDATE_URL) && parse_url($expected,PHP_URL_SCHEME)==='https',422,'نشانی HTTPS سایت اصلی تنظیم نشده است.');
+        }else{
+            abort_if(data_get($intent->metadata,'native_site_id'),404);
+            $this->assertReturnUrl($centre, $returnUrl);
+        }
+        $attempt = DB::transaction(function () use ($centre, $intent, $wpUserId, $returnUrl, $nativeSite) {
             $intent = CommerceBookingIntent::whereKey($intent->id)->lockForUpdate()->firstOrFail();
             abort_unless((int)$intent->centre_id === (int)$centre->id &&
                 hash_equals($intent->wordpress_user_id, $wpUserId) &&
@@ -32,7 +39,7 @@ final class TelephonePaymentService
             abort_unless($intent->status === 'pending' && $intent->expires_at->isFuture(), 409,
                 'مهلت نگهداری نوبت پایان یافته است؛ زمان دیگری انتخاب کنید.');
             $appointment = Appointment::whereKey($intent->appointment_id)->lockForUpdate()->firstOrFail();
-            abort_unless($appointment->status === 'pending' && $appointment->mode === 'phone' &&
+            abort_unless($appointment->status === 'pending' && ($appointment->mode === 'phone' || ($nativeSite && in_array($appointment->mode,['online','in_person'],true))) &&
                 $appointment->starts_at->isFuture() && $appointment->branch_id, 409);
             abort_unless(\App\Models\CentreBranch::where('centre_id',$centre->id)
                 ->where('is_active',true)->whereKey($appointment->branch_id)->exists(),409,
@@ -151,7 +158,7 @@ final class TelephonePaymentService
                     'external_order_hash'=>hash('sha256',$attempt->public_id)]);
                 $attempt->update(['status'=>'paid','payment_transaction_id'=>$payment->id,'last_error'=>null]);
                 DB::afterCommit(function () use ($appointment, $attempt) {
-                    try { $this->queueSms($appointment->fresh(), $attempt); }
+                    try { if($appointment->mode==='phone')$this->queueSms($appointment->fresh(), $attempt); }
                     catch (\Throwable $e) { report($e); }
                 });
             }, 3);

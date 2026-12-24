@@ -1,0 +1,15 @@
+# Revision 2 — S02-W04 through S03-W02
+
+## Native menu and design administration
+
+Open the existing site builder and select «منو و طراحی سراسری». Every site's options use one optimistic versioned record. Create/rename/delete multiple menus, add/reorder/reparent items, and save. A menu's parent references must be in the same menu, and cycles, excessive depth, unknown published page/service/profile routes and unsafe external URLs are rejected. Choose the saved menu in a header/footer menu widget; the legacy manual menu field remains supported. The public runtime uses native details/summary controls for nested/mobile menus.
+
+Each site has its own validated color palette, font, size and mobile/tablet breakpoint. Editor and runtime use the same threshold. JSON export/clone/import reuse the versioned document library. The widget SDK is a build-time allowlist (not executable end-user plugins): validated manifest, general text and centre introduction widgets, and explicit site-title/description binding. Only public, site-scoped data enters the runtime. The category cache is site-specific and content-hashed so changes cannot return stale private content.
+
+## Public pages and booking
+
+Public paths under /sites/{slug}: /services, /services/{topic}, /counselors, /counselors/{id}, /book. Catalogue data from active native categories and topics, public counselor profiles, and published assessments. Counselors filtered and paginated on server. The public profile only exposes explicitly public fields, and unpublished profiles are inaccessible. Existing page builder home, header, footer, services/assessment/counselor and booking widgets work on the same runtime.
+
+Booking selects service, active branch, permitted mode and public assigned counselor; reads native appointment slots with availability and price engines. Authenticated linked clients can generate bounded slots from native shifts. Hold uses existing transactional resource locking, scope and pricing, and a short duplicate-request lock. No client-supplied identity, price, return URL or confirmation flag is accepted. Native checkout uses the branch Zarinpal merchant and existing verified callback/ledger reconciler. Only server-verified payments confirm a booking. Native ownership includes site and client; legacy WordPress checkout/receipt/cancel rejects native holds. The app URL must be canonical HTTPS and the branch must have Zarinpal configured. Callback receipt shows the user's own status, session time, branch and telephone number for phone sessions. Payment and availability are not mocked in the production code; tests fake only the bank HTTP calls. No production host or actual bank operation is executed.
+
+Current limitation: native booking needs an existing authenticated client record in the centre; self-service identity and separate external Laravel package are later stages. Assessment page teasers use published catalogue data, not the later test purchase/execution flow. Native phone SMS reuses the existing telephone workflow; generalized messaging is later scope.

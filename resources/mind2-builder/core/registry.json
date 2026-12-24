@@ -1,53 +1,452 @@
 {
   "version": 1,
   "widgets": {
-    "section":{"label":"بخش","container":true,"fields":{}},
-    "row":{"label":"ردیف","container":true,"fields":{}},
-    "column":{"label":"ستون","container":true,"fields":{"width":{"type":"integer","min":1,"max":12,"default":12}}},
-    "heading":{"label":"عنوان","fields":{"text":{"type":"text","default":"عنوان جدید"},"level":{"type":"enum","values":["h1","h2","h3","h4"],"default":"h2"}}},
-    "text":{"label":"متن","fields":{"text":{"type":"text","default":"متن خود را وارد کنید"}}},
-    "hero":{"label":"قهرمان صفحه","fields":{"eyebrow":{"type":"text","default":""},"title":{"type":"text","default":"به مرکز ما خوش آمدید"},"text":{"type":"text","default":""},"buttonLabel":{"type":"text","default":"مشاهده خدمات"},"buttonUrl":{"type":"url","default":"#services"},"mediaId":{"type":"media","default":""}}},
-    "services":{"label":"خدمات","fields":{"items":{"type":"text","default":""},"count":{"type":"integer","min":1,"max":100,"default":12}}},
-    "product_grid":{"label":"محصولات","fields":{"count":{"type":"integer","min":1,"max":100,"default":8},"columns":{"type":"integer","min":1,"max":6,"default":4}}},
-    "faq":{"label":"سوالات متداول","fields":{"items":{"type":"text","default":"پرسش|پاسخ"}}},
-    "contact_cta":{"label":"دعوت به تماس","fields":{"title":{"type":"text","default":"تماس با ما"},"text":{"type":"text","default":""},"buttonLabel":{"type":"text","default":"تماس"},"buttonUrl":{"type":"url","default":"#contact"}}},
-    "button":{"label":"دکمه","fields":{"text":{"type":"text","default":"بیشتر"},"url":{"type":"url","default":"/"}}},
-    "image":{"label":"تصویر","fields":{"mediaId":{"type":"media","default":""},"alt":{"type":"text","default":""}}},
-    "logo":{"label":"لوگو","fields":{"text":{"type":"text","default":"مرکز مشاوره"},"mediaId":{"type":"media","default":""},"width":{"type":"integer","min":32,"max":320,"default":145}}},
-    "menu":{"label":"منو","fields":{"items":{"type":"text","default":"خانه|/\nدرباره مرکز|/about"},"mobileDrawer":{"type":"boolean","default":true}}},
-    "account":{"label":"حساب کاربری","fields":{"label":{"type":"text","default":"ورود"}}},
-    "contact":{"label":"اطلاعات تماس","fields":{"text":{"type":"text","default":"تماس با مرکز"}}},
-    "social":{"label":"شبکه‌های اجتماعی","fields":{"items":{"type":"text","default":""}}},
-    "copyright":{"label":"حق نشر","fields":{"text":{"type":"text","default":"© {year} {site_name}"}}},
-    "cart":{"label":"سبد خرید","fields":{"label":{"type":"text","default":"سبد خرید"},"showCount":{"type":"boolean","default":false}}},
-    "newsletter":{"label":"خبرنامه","fields":{"title":{"type":"text","default":"خبرنامه"},"placeholder":{"type":"text","default":"ایمیل"}}},
-    "spacer":{"label":"فاصله","fields":{"height":{"type":"integer","min":0,"max":300,"default":24}}},
-    "divider":{"label":"جداکننده","fields":{}},
-    "counselors":{"label":"مشاوران","fields":{"title":{"type":"text","default":"مشاوران"}}},
-    "assessments":{"label":"آزمون‌ها","fields":{"title":{"type":"text","default":"آزمون‌ها"}}},
-    "booking":{"label":"رزرو نوبت","fields":{"title":{"type":"text","default":"رزرو نوبت"}}}
+    "section": {
+      "label": "بخش",
+      "container": true,
+      "fields": {}
+    },
+    "row": {
+      "label": "ردیف",
+      "container": true,
+      "fields": {}
+    },
+    "column": {
+      "label": "ستون",
+      "container": true,
+      "fields": {
+        "width": {
+          "type": "integer",
+          "min": 1,
+          "max": 12,
+          "default": 12
+        }
+      }
+    },
+    "heading": {
+      "label": "عنوان",
+      "fields": {
+        "text": {
+          "type": "text",
+          "default": "عنوان جدید"
+        },
+        "level": {
+          "type": "enum",
+          "values": [
+            "h1",
+            "h2",
+            "h3",
+            "h4"
+          ],
+          "default": "h2"
+        }
+      }
+    },
+    "text": {
+      "label": "متن",
+      "fields": {
+        "text": {
+          "type": "text",
+          "default": "متن خود را وارد کنید"
+        },
+        "binding": {
+          "type": "enum",
+          "values": [
+            "none",
+            "site.title",
+            "site.description"
+          ],
+          "default": "none"
+        }
+      }
+    },
+    "hero": {
+      "label": "قهرمان صفحه",
+      "fields": {
+        "eyebrow": {
+          "type": "text",
+          "default": ""
+        },
+        "title": {
+          "type": "text",
+          "default": "به مرکز ما خوش آمدید"
+        },
+        "text": {
+          "type": "text",
+          "default": ""
+        },
+        "buttonLabel": {
+          "type": "text",
+          "default": "مشاهده خدمات"
+        },
+        "buttonUrl": {
+          "type": "url",
+          "default": "#services"
+        },
+        "mediaId": {
+          "type": "media",
+          "default": ""
+        }
+      }
+    },
+    "services": {
+      "label": "خدمات",
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": ""
+        },
+        "count": {
+          "type": "integer",
+          "min": 1,
+          "max": 100,
+          "default": 12
+        }
+      }
+    },
+    "product_grid": {
+      "label": "محصولات",
+      "fields": {
+        "count": {
+          "type": "integer",
+          "min": 1,
+          "max": 100,
+          "default": 8
+        },
+        "columns": {
+          "type": "integer",
+          "min": 1,
+          "max": 6,
+          "default": 4
+        }
+      }
+    },
+    "faq": {
+      "label": "سوالات متداول",
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": "پرسش|پاسخ"
+        }
+      }
+    },
+    "contact_cta": {
+      "label": "دعوت به تماس",
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "تماس با ما"
+        },
+        "text": {
+          "type": "text",
+          "default": ""
+        },
+        "buttonLabel": {
+          "type": "text",
+          "default": "تماس"
+        },
+        "buttonUrl": {
+          "type": "url",
+          "default": "#contact"
+        }
+      }
+    },
+    "button": {
+      "label": "دکمه",
+      "fields": {
+        "text": {
+          "type": "text",
+          "default": "بیشتر"
+        },
+        "url": {
+          "type": "url",
+          "default": "/"
+        }
+      }
+    },
+    "image": {
+      "label": "تصویر",
+      "fields": {
+        "mediaId": {
+          "type": "media",
+          "default": ""
+        },
+        "alt": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "logo": {
+      "label": "لوگو",
+      "fields": {
+        "text": {
+          "type": "text",
+          "default": "مرکز مشاوره"
+        },
+        "mediaId": {
+          "type": "media",
+          "default": ""
+        },
+        "width": {
+          "type": "integer",
+          "min": 32,
+          "max": 320,
+          "default": 145
+        }
+      }
+    },
+    "menu": {
+      "label": "منو",
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": "خانه|/\nدرباره مرکز|/about"
+        },
+        "mobileDrawer": {
+          "type": "boolean",
+          "default": true
+        },
+        "menuId": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "account": {
+      "label": "حساب کاربری",
+      "fields": {
+        "label": {
+          "type": "text",
+          "default": "ورود"
+        }
+      }
+    },
+    "contact": {
+      "label": "اطلاعات تماس",
+      "fields": {
+        "text": {
+          "type": "text",
+          "default": "تماس با مرکز"
+        }
+      }
+    },
+    "social": {
+      "label": "شبکه‌های اجتماعی",
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "copyright": {
+      "label": "حق نشر",
+      "fields": {
+        "text": {
+          "type": "text",
+          "default": "© {year} {site_name}"
+        }
+      }
+    },
+    "cart": {
+      "label": "سبد خرید",
+      "fields": {
+        "label": {
+          "type": "text",
+          "default": "سبد خرید"
+        },
+        "showCount": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "newsletter": {
+      "label": "خبرنامه",
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "خبرنامه"
+        },
+        "placeholder": {
+          "type": "text",
+          "default": "ایمیل"
+        }
+      }
+    },
+    "spacer": {
+      "label": "فاصله",
+      "fields": {
+        "height": {
+          "type": "integer",
+          "min": 0,
+          "max": 300,
+          "default": 24
+        }
+      }
+    },
+    "divider": {
+      "label": "جداکننده",
+      "fields": {}
+    },
+    "counselors": {
+      "label": "مشاوران",
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "مشاوران"
+        }
+      }
+    },
+    "assessments": {
+      "label": "آزمون‌ها",
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "آزمون‌ها"
+        }
+      }
+    },
+    "booking": {
+      "label": "رزرو نوبت",
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "رزرو نوبت"
+        }
+      }
+    },
+    "site_intro": {
+      "label": "معرفی مرکز",
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "درباره مرکز"
+        }
+      }
+    }
   },
-  "styles":{
-    "display":{"type":"enum","values":["block","flex","grid"],"default":"block"},
-    "direction":{"type":"enum","values":["row","column"],"default":"column"},
-    "align":{"type":"enum","values":["start","center","end","stretch"],"default":"stretch"},
-    "justify":{"type":"enum","values":["start","center","end","between","around"],"default":"start"},
-    "gap":{"type":"integer","min":0,"max":100,"default":12},
-    "padding":{"type":"integer","min":0,"max":160,"default":12},
-    "margin":{"type":"integer","min":0,"max":100,"default":0},
-    "background":{"type":"color","default":""},
-    "color":{"type":"color","default":""},
-    "radius":{"type":"integer","min":0,"max":80,"default":0},
-    "fontSize":{"type":"integer","min":0,"max":100,"default":16},
-    "fontWeight":{"type":"integer","min":100,"max":900,"default":400},
-    "maxWidth":{"type":"integer","min":0,"max":2000,"default":0},
-    "minHeight":{"type":"integer","min":0,"max":1200,"default":0}
+  "styles": {
+    "display": {
+      "type": "enum",
+      "values": [
+        "block",
+        "flex",
+        "grid"
+      ],
+      "default": "block"
+    },
+    "direction": {
+      "type": "enum",
+      "values": [
+        "row",
+        "column"
+      ],
+      "default": "column"
+    },
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "stretch"
+      ],
+      "default": "stretch"
+    },
+    "justify": {
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "between",
+        "around"
+      ],
+      "default": "start"
+    },
+    "gap": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 12
+    },
+    "padding": {
+      "type": "integer",
+      "min": 0,
+      "max": 160,
+      "default": 12
+    },
+    "margin": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    "background": {
+      "type": "color",
+      "default": ""
+    },
+    "color": {
+      "type": "color",
+      "default": ""
+    },
+    "radius": {
+      "type": "integer",
+      "min": 0,
+      "max": 80,
+      "default": 0
+    },
+    "fontSize": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 16
+    },
+    "fontWeight": {
+      "type": "integer",
+      "min": 100,
+      "max": 900,
+      "default": 400
+    },
+    "maxWidth": {
+      "type": "integer",
+      "min": 0,
+      "max": 2000,
+      "default": 0
+    },
+    "minHeight": {
+      "type": "integer",
+      "min": 0,
+      "max": 1200,
+      "default": 0
+    }
   },
-  "settings":{
-    "sticky":{"type":"boolean","default":false},
-    "stickyMobile":{"type":"boolean","default":false},
-    "priority":{"type":"integer","min":0,"max":1000,"default":50},
-    "contentWidth":{"type":"integer","min":320,"max":2000,"default":1180},
-    "background":{"type":"color","default":""}
+  "settings": {
+    "sticky": {
+      "type": "boolean",
+      "default": false
+    },
+    "stickyMobile": {
+      "type": "boolean",
+      "default": false
+    },
+    "priority": {
+      "type": "integer",
+      "min": 0,
+      "max": 1000,
+      "default": 50
+    },
+    "contentWidth": {
+      "type": "integer",
+      "min": 320,
+      "max": 2000,
+      "default": 1180
+    },
+    "background": {
+      "type": "color",
+      "default": ""
+    }
   }
 }

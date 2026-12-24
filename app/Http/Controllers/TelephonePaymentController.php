@@ -28,7 +28,7 @@ class TelephonePaymentController extends Controller
         $intent = CommerceBookingIntent::with('appointment.branch','appointment.counselor')
             ->where('centre_id',$centre->id)->where('public_id',$data['booking_id'])
             ->where('wordpress_user_id',$data['wordpress_user_id'])->firstOrFail();
-        abort_unless(data_get($intent->metadata,'booking_channel')==='telephone_stage01',404);
+        abort_unless(data_get($intent->metadata,'booking_channel')==='telephone_stage01' && !data_get($intent->metadata,'native_site_id'),404);
         $attempt = TelephonePaymentAttempt::where('intent_id',$intent->id)->first();
         $a = $intent->appointment;
         return response()->json(['data'=>[

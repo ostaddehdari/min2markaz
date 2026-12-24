@@ -128,7 +128,7 @@ class WordPressMarketplaceController extends Controller
         $data = $request->validate(['wordpress_user_id'=>'required|string|max:120']);
         abort_unless((int)$intent->centre_id === (int)$centre->id &&
             hash_equals($intent->wordpress_user_id,$data['wordpress_user_id']) &&
-            data_get($intent->metadata,'booking_channel') === 'telephone_stage01',404);
+            data_get($intent->metadata,'booking_channel') === 'telephone_stage01' && !data_get($intent->metadata,'native_site_id'),404);
         abort_if(\App\Models\TelephonePaymentAttempt::where('intent_id',$intent->id)->exists(),409,
             'پس از آغاز ارتباط بانکی، لغو خودکار مجاز نیست؛ ابتدا وضعیت وجه را بررسی کنید.');
         $cancelled = $booking->cancel($intent,$centre,$this->managerActor($centre),
@@ -151,6 +151,7 @@ class WordPressMarketplaceController extends Controller
 
     public function cancelBooking(Request $request, Centre $centre, CommerceBookingIntent $intent, CommerceBookingService $booking)
     {
+        abort_if(data_get($intent->metadata,'native_site_id'),404);
         $data = $request->validate(['wordpress_user_id' => 'required|string|max:120', 'reason' => 'required|string|max:500']);
         $intent = $booking->cancel($intent, $centre, $this->managerActor($centre), $data['wordpress_user_id'], $data['reason']);
 
@@ -323,3 +324,4 @@ class WordPressMarketplaceController extends Controller
         return User::findOrFail($id);
     }
 }
+

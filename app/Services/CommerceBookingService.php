@@ -13,21 +13,21 @@ use Illuminate\Validation\ValidationException;
 
 class CommerceBookingService
 {
-    public function create(Centre $centre, Client $client, AppointmentSlot $slot, User $actor, string $wordpressUserId, ?string $notes = null, bool $telephoneHold = false): CommerceBookingIntent
+    public function create(Centre $centre, Client $client, AppointmentSlot $slot, User $actor, string $wordpressUserId, ?string $notes = null, bool $telephoneHold = false, ?int $nativeSiteId = null): CommerceBookingIntent
     {
         // Every new checkout also releases every expired hold in this centre,
         // so a buyer never has to wait for the original customer to return.
         $this->expirePending($centre, null, $actor);
         abort_unless((int) $slot->centre_id === (int) $centre->id, 404);
 
-        return DB::transaction(function () use ($centre, $client, $slot, $actor, $wordpressUserId, $notes, $telephoneHold) {
+        return DB::transaction(function () use ($centre, $client, $slot, $actor, $wordpressUserId, $notes, $telephoneHold, $nativeSiteId) {
             $appointment = app(AppointmentBookingService::class)->book(
                 $slot->id,
                 $client->id,
                 null,
                 $actor->id,
                 $notes,
-                ['source' => $telephoneHold ? 'wordpress_telephone_hold' : 'wordpress_checkout'],
+                ['source' => $nativeSiteId && $slot->mode !== 'phone' ? 'mind2_native_hold' : ($telephoneHold ? 'wordpress_telephone_hold' : 'wordpress_checkout')],
             );
 
             return CommerceBookingIntent::create([
@@ -42,7 +42,7 @@ class CommerceBookingService
                 'currency' => $appointment->currency ?: 'IRR',
                 'expires_at' => now()->addMinutes($telephoneHold ? 20 : 45),
                 'metadata' => ['appointment_number' => $appointment->appointment_number,
-                    'booking_channel' => $telephoneHold ? 'telephone_stage01' : 'woocommerce'],
+                    'booking_channel' => $telephoneHold ? 'telephone_stage01' : 'woocommerce', 'native_site_id'=>$nativeSiteId],
             ])->fresh(['appointment.topic', 'appointment.counselor']);
         }, 3);
     }
