@@ -15,12 +15,18 @@ jobs:
           php-version: '8.3'
           extensions: mbstring, pdo_mysql, dom, curl, zip
           tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - run: |
           composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
           find app config database routes public -name '*.php' -not -path 'public/assets/*' -print0 | xargs -0 -n1 php -l > /tmp/php-lint.log
       - run: |
           mkdir -p /tmp/min2-build/min2markaz
-          rsync -a --exclude=.git --exclude=.github --exclude=.env --exclude=INSTALL-KEY.txt ./ /tmp/min2-build/min2markaz/
+          rsync -a --exclude=.git --exclude=.github --exclude=node_modules --exclude=.env --exclude=INSTALL-KEY.txt ./ /tmp/min2-build/min2markaz/
           printf "CREATE YOUR OWN PRIVATE RANDOM KEY (at least 32 characters)\n" > /tmp/min2-build/min2markaz/INSTALL-KEY.example.txt
           cd /tmp/min2-build
           zip -qr min2markaz-directadmin-v1.0.0.zip min2markaz
@@ -28,3 +34,4 @@ jobs:
         with:
           name: min2markaz-directadmin-v1.0.0
           path: /tmp/min2-build/min2markaz-directadmin-v1.0.0.zip
+

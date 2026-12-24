@@ -1,0 +1,30 @@
+name: Mind2 foundation tests
+on:
+  push:
+    branches: ['work/mind2-r2-s01-foundation']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, dom, curl, zip
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --prefer-dist --no-interaction
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: |
+          find app config database routes -name '*.php' -print0 | xargs -0 -n1 php -l >/tmp/mind2-php-lint.log
+          php artisan test --filter=Mind2SiteFoundationTest

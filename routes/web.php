@@ -505,3 +505,5 @@ Route::middleware('auth')->group(function () {
 Route::get("/reports/personality-043/{client}",[\App\Http\Controllers\PersonalityAnalysis043Controller::class,"show"])->middleware(["auth","password.changed"])->name("reports.personality043");
 
 require __DIR__.'/voip_web.php';
+
+require __DIR__.'/mind2_web.php';

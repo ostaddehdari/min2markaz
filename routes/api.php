@@ -57,3 +57,6 @@ Route::prefix('v1/centres/{centre}')->middleware(['throttle:300,1', 'wordpress.b
 });
 
 require __DIR__.'/voip_api.php';
+
+
+require __DIR__.'/mind2_api.php';

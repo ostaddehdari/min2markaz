@@ -28,6 +28,8 @@ class Centre extends Model
         return ['is_active' => 'boolean', 'settings' => 'array'];
     }
 
+    public function sites(): HasMany { return $this->hasMany(CentreSite::class); }
+
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
@@ -60,3 +62,4 @@ class Centre extends Model
     public function payrollRuns(): HasMany { return $this->hasMany(StaffPayrollRun::class); }
     public function assessments(): HasMany { return $this->hasMany(Assessment::class); }
 }
+
