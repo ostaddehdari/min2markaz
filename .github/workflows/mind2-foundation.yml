@@ -38,8 +38,18 @@ jobs:
       - run: |
           mkdir /tmp/mind2-fresh-site
           unzip -q /tmp/mind2-ci-site.zip -d /tmp/mind2-fresh-site
-          php tools/test-mind2-standalone.php /tmp/mind2-fresh-site
+          php -S 127.0.0.1:8123 -t /tmp/mind2-fresh-site/public /tmp/mind2-fresh-site/public/index.php >/tmp/mind2-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8123/install | grep -q "نصب سایت مرکز"
+          set -o pipefail
+          php tools/test-mind2-standalone.php /tmp/mind2-fresh-site | tee /tmp/mind2-runtime-smoke.log
+          grep -qx STANDALONE_SMOKE_COMPLETE /tmp/mind2-runtime-smoke.log
       - uses: actions/upload-artifact@v4
         with:
           name: mind2-standalone-runtime-template
           path: storage/app/private/mind2-standalone-template.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind2-synthetic-site-install-test-only
+          path: /tmp/mind2-ci-site.zip
