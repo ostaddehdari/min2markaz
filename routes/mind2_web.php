@@ -10,6 +10,7 @@ Route::middleware(['auth','password.changed','throttle:30,1'])->prefix('centres/
     Route::put('/{site}',[CentreSiteController::class,'update'])->whereNumber('site')->name('mind2.site.update');
     Route::post('/{site}/domain',[SiteCredentialController::class,'start'])->whereNumber('site')->name('mind2.site.domain.start');
     Route::post('/{site}/domain/verify',[SiteCredentialController::class,'verify'])->whereNumber('site')->name('mind2.site.domain.verify');
+    Route::post('/{site}/enrollment',[SiteCredentialController::class,'enrollment'])->whereNumber('site')->name('mind2.site.enrollment');
     Route::post('/{site}/token',[SiteCredentialController::class,'issue'])->whereNumber('site')->name('mind2.site.token.issue');
     Route::delete('/{site}/token',[SiteCredentialController::class,'revoke'])->whereNumber('site')->name('mind2.site.token.revoke');
 });
@@ -88,3 +89,15 @@ Route::middleware(['auth','password.changed','throttle:60,1'])->prefix('centres/
  Route::get('/',[\App\Http\Controllers\Mind2\PortalController::class,'inbox'])->name('mind2.portal.inbox');
  Route::post('/{message}/read',[\App\Http\Controllers\Mind2\PortalController::class,'acknowledge'])->whereNumber('message')->name('mind2.portal.inbox.read');
 });
+Route::middleware(['auth','password.changed','throttle:60,1'])->prefix('centres/{centre}/site-management')->group(function(){
+ $c=\App\Http\Controllers\Mind2\SiteDeliveryController::class;
+ Route::get('/',[$c,'index'])->name('mind2.delivery.index');
+ Route::get('/{site}/details',[$c,'details'])->whereNumber('site')->name('mind2.delivery.details');
+ Route::get('/{site}/preview-data',[$c,'previewData'])->whereNumber('site')->name('mind2.delivery.preview.data');
+ Route::get('/{site}/preview/{page?}',[$c,'preview'])->whereNumber('site')->where('page','(?:about|p/[a-z0-9-]+)')->name('mind2.delivery.preview');
+ Route::post('/{site}/publish',[$c,'publish'])->whereNumber('site')->name('mind2.delivery.publish');
+ Route::post('/{site}/rollback',[$c,'rollback'])->whereNumber('site')->name('mind2.delivery.rollback');
+ Route::get('/{site}/export',[$c,'export'])->whereNumber('site')->middleware('throttle:5,1')->name('mind2.delivery.export');
+});
+Route::get('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'authorize'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware('throttle:20,1')->name('mind2.external.authorize');
+Route::post('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'approve'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware(['auth','password.changed','throttle:20,1'])->name('mind2.external.approve');

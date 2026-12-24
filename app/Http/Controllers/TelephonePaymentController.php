@@ -51,8 +51,15 @@ class TelephonePaymentController extends Controller
             if (!$attempt->callback_seen_at) $attempt->update(['callback_seen_at'=>now()]);
             $service->verify($attempt);
         }
-        $separator = str_contains($attempt->return_url,'?') ? '&' : '?';
-        return redirect()->away($attempt->return_url.$separator.http_build_query([
+        $destination=$attempt->return_url;
+        if($id=data_get($attempt->intent->metadata,'native_site_id')){
+            $site=\App\Models\CentreSite::whereKey($id)->where('centre_id',$attempt->intent->centre_id)->firstOrFail();
+            $central=rtrim(config('app.url'),'/').route('mind2.site.book',['slug'=>$site->slug],false);
+            $credential=$site->credential()->first();
+            if($destination!==$central&&(!$credential?->verified_at||!$credential->token_hash||!$credential->token_expires_at?->isFuture()||$destination!=='https://'.$credential->domain.'/book'))$destination=$central;
+        }
+        $separator = str_contains($destination,'?') ? '&' : '?';
+        return redirect()->away($destination.$separator.http_build_query([
             'ensha_phone_receipt'=>$attempt->intent->public_id], '', '&', PHP_QUERY_RFC3986))
             ->header('Cache-Control','no-store')->header('Referrer-Policy','no-referrer');
     }

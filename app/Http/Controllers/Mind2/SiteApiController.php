@@ -11,7 +11,7 @@ class SiteApiController extends Controller
     private function site(string $slug): CentreSite {
         return CentreSite::query()->publiclyVisible()->with('centre')->where('slug',$slug)->firstOrFail();
     }
-    private function payload(CentreSite $site): array {
+    public function payload(CentreSite $site): array {
         // Explicit allowlist: never serialize Centre, Client, User or internal settings.
         $catalog=app(\App\Services\Mind2\PublicCatalogue::class);
         return ['apiVersion'=>1,'site'=>$site->publicSettings(),'options'=>app(\App\Services\Mind2\SiteDesignOptions::class)->published($site),'design'=>app(\App\Services\Mind2\DesignLibrary::class)->published($site),
@@ -24,11 +24,8 @@ class SiteApiController extends Controller
     }
     public function connection(Request $request,string $slug) {
         $site=$this->site($slug);
-        $token=$request->bearerToken();
-        abort_unless(is_string($token)&&preg_match('/^[a-f0-9]{64}$/D',$token),401);
-        $credential=$site->credential()->first();
-        abort_unless($credential?->verified_at && $credential->token_hash && $credential->token_expires_at?->isFuture()
-            && hash_equals($credential->token_hash,hash('sha256',$token)),401);
+        $credential=app(\App\Services\Mind2\SiteDelivery::class)->credential($site,(string)$request->bearerToken(),$request->header('X-Mind2-Domain'));
+        $credential->update(['last_connected_at'=>now()]);
         return response()->json(['connected'=>true,'scope'=>'catalogue:read','domain'=>$credential->domain]+$this->payload($site))->header('Cache-Control','no-store');
     }
 }

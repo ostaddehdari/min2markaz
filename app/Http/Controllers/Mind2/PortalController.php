@@ -67,6 +67,7 @@ final class PortalController extends Controller {
  public function receipt(Request $r,string $slug,int $payment){
   [, $c]=$this->account($r,$slug);
   $p=PaymentTransaction::where('centre_id',$c->centre_id)->where('client_id',$c->id)->where('status','posted')->findOrFail($payment);
+  if($r->attributes->has('mind2.external_site'))return $this->json(['id'=>$p->id,'amount'=>$p->amount,'currency'=>$p->currency,'kind'=>$p->kind,'date'=>$p->occurred_at?->toIso8601String(),'reference'=>$p->receipt?->reference_number]);
   return response()->view('client-portal.receipt',['payment'=>$p->load('receipt','appointment')])->header('Cache-Control','private, no-store');
  }
  public function change(Request $r,string $slug,string $appointment){

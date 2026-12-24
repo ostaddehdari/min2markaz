@@ -1,0 +1,1 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>نصب تکمیل شد</title><h1>اتصال ثبت شد</h1><p>کلید بازیابی را همین حالا در محل امن نگه دارید؛ دوباره نمایش داده نمی‌شود.</p><code dir="ltr">{{ $recovery }}</code><p><a href="/">نمایش سایت</a> | <a href="/health">وضعیت اتصال</a></p></html>

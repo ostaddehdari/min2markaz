@@ -1,0 +1,1 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>رسید</title><h1>رسید پرداخت</h1><dl>@foreach($data as $key=>$value)@if(is_scalar($value))<dt>{{ $key }}</dt><dd>{{ $value }}</dd>@endif @endforeach</dl><a href="/account">بازگشت</a></html>

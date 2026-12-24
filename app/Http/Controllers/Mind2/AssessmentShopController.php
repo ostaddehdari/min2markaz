@@ -50,15 +50,15 @@ final class AssessmentShopController extends Controller {
  }
  public function checkout(Request $r,string $slug){
   $s=$this->identity->site($slug);$this->identity->live($s);$c=$this->identity->client($r,$s);
-  $d=$r->validate(['items'=>'required|array|min:1|max:10','items.*'=>'required|uuid|distinct','key'=>'required|uuid']);sort($d['items']);
-  return Cache::lock('mind2-shop:'.$s->id.':'.$c->id.':'.$d['key'],60)->block(5,function()use($s,$c,$d){
+  $d=$r->validate(['items'=>'required|array|min:1|max:10','items.*'=>'required|uuid|distinct','key'=>'required|uuid']);sort($d['items']);$domain=$r->attributes->get('mind2.external_credential')?->domain;
+  return Cache::lock('mind2-shop:'.$s->id.':'.$c->id.':'.$d['key'],60)->block(5,function()use($s,$c,$d,$domain){
    $old=Mind2AssessmentOrder::where('site_id',$s->id)->where('client_id',$c->id)->where('idempotency_key',$d['key'])->first();
    if($old){abort_unless(array_column($old->items,'id')===$d['items'],409);return $this->json($this->payload($old));}
    $items=$this->snapshot($s->centre_id,$d['items']);$amount=array_sum(array_column($items,'price'));abort_if($amount>10000000000,422);
    $branch=CentreBranch::where('centre_id',$s->centre_id)->where('is_default',true)->where('is_active',true)->first();
    $merchant=$amount?BranchIntegration::where('centre_id',$s->centre_id)->where('branch_id',$branch?->id)->where('category','payment')->where('driver','zarinpal')->where('is_active',true)->first()?->secret('merchant_id'):null;
    abort_if($amount&&!filled($merchant),422,'درگاه پرداخت فروشگاه فعال نیست.');
-   $o=Mind2AssessmentOrder::create(['public_id'=>(string)Str::uuid(),'centre_id'=>$s->centre_id,'site_id'=>$s->id,'client_id'=>$c->id,'idempotency_key'=>$d['key'],'items'=>$items,'amount'=>$amount,'currency'=>'IRR','status'=>'requesting','merchant_snapshot'=>$merchant]);
+   $o=Mind2AssessmentOrder::create(['public_id'=>(string)Str::uuid(),'centre_id'=>$s->centre_id,'site_id'=>$s->id,'client_id'=>$c->id,'idempotency_key'=>$d['key'],'items'=>$items,'amount'=>$amount,'currency'=>'IRR','status'=>'requesting','merchant_snapshot'=>$merchant,'external_domain'=>$domain]);
    if(!$amount){
     DB::transaction(function()use($o,$c){$this->grant($o,$c);$o->update(['status'=>'paid','paid_at'=>now()]);},3);
     return $this->json($this->payload($o),201);
@@ -78,6 +78,8 @@ final class AssessmentShopController extends Controller {
   $site=CentreSite::whereKey($o->site_id)->where('centre_id',$o->centre_id)->with('centre')->firstOrFail();
   $this->identity->live($site);
   $destination=rtrim(config('app.url'),'/').route('mind2.shop.page',['slug'=>$site->slug],false).'?receipt='.$o->public_id;
+  $credential=$site->credential()->first();
+  if($o->external_domain&&$credential?->verified_at&&$credential->token_hash&&$credential->token_expires_at?->isFuture()&&hash_equals($credential->domain,$o->external_domain))$destination='https://'.$credential->domain.'/shop?receipt='.$o->public_id;
   abort_unless($o->authority&&is_string($r->query('Authority'))&&hash_equals($o->authority,$r->query('Authority')),404);
   Cache::lock('mind2-shop-callback:'.$o->id,60)->block(5,function()use($o,$r){
    $o->refresh();if(in_array($o->status,['paid','paid_review'],true))return;

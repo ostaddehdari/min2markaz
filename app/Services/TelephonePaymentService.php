@@ -21,11 +21,12 @@ final class TelephonePaymentService
     private const VERIFY_URL = 'https://api.zarinpal.com/pg/v4/payment/verify.json';
     private const START_URL = 'https://www.zarinpal.com/pg/StartPay/';
 
-    public function checkout(Centre $centre, CommerceBookingIntent $intent, string $wpUserId, string $returnUrl, ?\App\Models\CentreSite $nativeSite = null): array
+    public function checkout(Centre $centre, CommerceBookingIntent $intent, string $wpUserId, string $returnUrl, ?\App\Models\CentreSite $nativeSite = null, ?string $externalDomain = null): array
     {
         if($nativeSite){
             abort_unless((int)$nativeSite->centre_id===(int)$centre->id && (int)data_get($intent->metadata,'native_site_id')===(int)$nativeSite->id,404);
             $expected=rtrim((string)config('app.url'),'/').route('mind2.site.book',['slug'=>$nativeSite->slug],false);
+            if($externalDomain){$c=$nativeSite->credential()->first();abort_unless($c?->verified_at&&$c->token_hash&&$c->token_expires_at?->isFuture()&&hash_equals($c->domain,$externalDomain),422);$expected='https://'.$externalDomain.'/book';}
             abort_unless($returnUrl===$expected && filter_var($expected,FILTER_VALIDATE_URL) && parse_url($expected,PHP_URL_SCHEME)==='https',422,'نشانی HTTPS سایت اصلی تنظیم نشده است.');
         }else{
             abort_if(data_get($intent->metadata,'native_site_id'),404);

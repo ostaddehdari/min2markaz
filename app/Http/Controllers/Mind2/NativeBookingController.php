@@ -57,8 +57,9 @@ class NativeBookingController extends Controller{
  }
  public function checkout(Request $r,string $slug,string $booking,TelephonePaymentService $payment){
   $s=$this->site($slug);abort_if($s->centre->is_demo,403);$c=$this->client($r,$s);$intent=$this->intent($s,$c,$booking);
-  $return=rtrim((string)config('app.url'),'/').route('mind2.site.book',['slug'=>$s->slug],false);
-  return response()->json($payment->checkout($s->centre,$intent,$this->owner($s,$c),$return,$s))->header('Cache-Control','no-store');
+  $domain=$r->attributes->get('mind2.external_credential')?->domain;
+  $return=$domain?'https://'.$domain.'/book':rtrim((string)config('app.url'),'/').route('mind2.site.book',['slug'=>$s->slug],false);
+  return response()->json($payment->checkout($s->centre,$intent,$this->owner($s,$c),$return,$s,$domain))->header('Cache-Control','no-store');
  }
  public function receipt(Request $r,string $slug,string $booking){$s=$this->site($slug);return response()->json($this->payload($this->intent($s,$this->client($r,$s),$booking)))->header('Cache-Control','private, no-store');}
 }

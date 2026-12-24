@@ -1,7 +1,7 @@
 name: Mind2 foundation tests
 on:
   push:
-    branches: ['work/mind2-r2-s01-foundation', 'work/mind2-r2-s02-builder', 'work/mind2-r2-s03-public-booking', 'work/mind2-r2-s04-portal-shop-demo']
+    branches: ['work/mind2-r2-s01-foundation', 'work/mind2-r2-s02-builder', 'work/mind2-r2-s03-public-booking', 'work/mind2-r2-s04-portal-shop-demo', 'work/mind2-r2-s04-final-delivery']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -24,6 +24,7 @@ jobs:
       - run: composer install --prefer-dist --no-interaction
       - run: npm ci
       - run: npm run build
+      - run: php tools/build-mind2-standalone.php
       - run: npm test
       - run: node tests/js/mind2-browser-smoke.mjs
       - run: node tests/js/mind2-builder-browser-smoke.mjs
@@ -31,6 +32,14 @@ jobs:
       - run: node tests/js/mind2-portal-browser-smoke.mjs
       - run: touch .env
       - run: |
-          find app config database routes -name '*.php' -print0 | xargs -0 -n1 php -l >/tmp/mind2-php-lint.log
-          php artisan test --filter='Mind2(SiteFoundation|Builder|DesignOptions|PublicBooking|PortalShopDemo)Test|TelephoneBookingStage02Test' --display-warnings --fail-on-warning
+          find app config database routes standalone/runtime tools -name '*.php' -print0 | xargs -0 -n1 php -l >/tmp/mind2-php-lint.log
+          MIND2_CI_EXPORT_PATH=/tmp/mind2-ci-site.zip php artisan test --filter='Mind2(SiteFoundation|Builder|DesignOptions|PublicBooking|PortalShopDemo|SiteDelivery)Test|TelephoneBookingStage02Test' --display-warnings --fail-on-warning
 
+      - run: |
+          mkdir /tmp/mind2-fresh-site
+          unzip -q /tmp/mind2-ci-site.zip -d /tmp/mind2-fresh-site
+          php tools/test-mind2-standalone.php /tmp/mind2-fresh-site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mind2-standalone-runtime-template
+          path: storage/app/private/mind2-standalone-template.zip

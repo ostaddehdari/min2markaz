@@ -24,7 +24,7 @@ final class NativeAssessmentController extends Controller {
   [, $a]=$this->assigned($r,$slug,$assignment);
   abort_unless($this->payload($a)['can_take'],410);
   $expiry=now()->addHours(24);if($a->expires_at&&$a->expires_at->lt($expiry))$expiry=$a->expires_at;
-  return $this->json(['url'=>URL::temporarySignedRoute('mind2.tests.link',$expiry,['slug'=>$slug,'assignment'=>$assignment],false)]);
+  $url=URL::temporarySignedRoute('mind2.tests.link',$expiry,['slug'=>$slug,'assignment'=>$assignment],false);if($r->attributes->has('mind2.external_site'))$url=rtrim(config('app.url'),'/').$url;return $this->json(['url'=>$url]);
  }
  public function openLink(Request $r,string $slug,string $assignment){
   abort_unless($r->hasValidSignature(false),403);

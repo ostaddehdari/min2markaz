@@ -24,6 +24,7 @@ jobs:
       - run: |
           composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
           find app config database routes public -name '*.php' -not -path 'public/assets/*' -print0 | xargs -0 -n1 php -l > /tmp/php-lint.log
+      - run: php tools/build-mind2-standalone.php
       - run: |
           mkdir -p /tmp/min2-build/min2markaz
           rsync -a --exclude=.git --exclude=.github --exclude=node_modules --exclude=.env --exclude=INSTALL-KEY.txt ./ /tmp/min2-build/min2markaz/
