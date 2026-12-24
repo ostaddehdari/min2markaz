@@ -35,6 +35,8 @@ class Mind2PortalShopDemoTest extends TestCase {
   $this->postJson($base.'/account/message',['body'=>'Test message'])->assertOk();
   $this->getJson($base.'/account/data')->assertJsonPath('messages.0.body','Test message')->assertJsonPath('intake.presenting_concern','Test intake');
   $this->actingAs($v)->getJson($base.'/account/data')->assertOk()->assertJsonCount(0,'messages')->assertJsonPath('intake',null);
+  $this->get('/centres/'.$c->id.'/portal-inbox')->assertForbidden();
+  $m=$this->user($c,'09120003406','manager');$this->actingAs($m)->get('/centres/'.$c->id.'/portal-inbox')->assertOk()->assertSee('Test message');
  }
  public function test_catalog_checkout_callback_owner_and_assessment_final_submission():void{
   $c=$this->centre('SHOP');$s=$this->site($c,'shop-test');$base='/sites/'.$s->slug;
@@ -64,6 +66,9 @@ class Mind2PortalShopDemoTest extends TestCase {
   $this->postJson($test.'/submit',['answers'=>[$q->public_id=>['yes']]])->assertOk()->assertJsonPath('status','submitted');
   $this->postJson($test.'/submit',['answers'=>[]])->assertOk()->assertJsonPath('status','submitted');
   $this->assertDatabaseCount('mind2_assessment_orders',1);
+  $doc=\App\Models\AssessmentReportDocument::create(['public_id'=>(string)Str::uuid(),'centre_id'=>$c->id,'title'=>'Published result','snapshot'=>['title'=>'Published result','score'=>1],'checksum'=>str_repeat('a',64),'created_by'=>$manager->id]);
+  $delivery=\App\Models\AssessmentDelivery::create(['public_id'=>(string)Str::uuid(),'centre_id'=>$c->id,'client_id'=>$assignment->client_id,'assignment_id'=>$assignment->id,'delivery_key'=>'assignment:'.$assignment->id,'status'=>'ready','document_id'=>$doc->id]);
+  $report=$base.'/account/reports/'.$delivery->public_id.'/data';$this->getJson($report)->assertOk()->assertJsonPath('snapshot.score',1);$this->actingAs($other)->getJson($report)->assertNotFound();
  }
  public function test_demo_provisions_editable_documents_synthetic_orders_and_expires():void{
   $c=$this->centre('DEMO-NATIVE',true);$m=$this->user($c,'00012345678','manager',true);$u=$this->user($c,'00012345679','client',true);
@@ -75,5 +80,18 @@ class Mind2PortalShopDemoTest extends TestCase {
   $this->actingAs($u)->postJson($base.'/shop/checkout',['items'=>[]])->assertForbidden();
   $s->update(['demo_expires_at'=>now()->subMinute()]);
   $this->app['auth']->logout();$this->get($base)->assertNotFound();
+ }
+ public function test_admin_demo_provisions_and_renews_without_external_services():void{
+  $role=Role::where('slug','super_admin')->firstOrFail();
+  $admin=User::create(['name'=>'Deployment admin','first_name'=>'Deployment','last_name'=>'Admin','phone'=>'09120003407','password'=>'Testing*Password123','role'=>'super_admin','role_id'=>$role->id,'is_active'=>true,'status'=>'active','must_change_password'=>false]);
+  $admin->roleAssignments()->create(['role_id'=>$role->id,'centre_id'=>null]);$this->actingAs($admin);Http::fake();
+  $d=\App\Models\DemoRequest::create(['name'=>'Demo requester','phone'=>'09120003408','centre_name'=>'Demo business']);
+  $this->post('/admin/demo-requests/'.$d->id.'/provision')->assertRedirect(route('admin.demo-requests.index'));
+  $d->refresh();$this->assertSame('ready',$d->status);$site=$d->centre->sites()->firstOrFail();$this->assertSame(4,$site->documents()->count());
+  $this->assertSame(6,Client::where('centre_id',$d->centre_id)->count());$this->assertSame(6,Mind2AssessmentOrder::where('site_id',$site->id)->count());
+  $this->assertDatabaseMissing('sms_messages',['centre_id'=>$d->centre_id]);Http::assertNothingSent();
+  $site->update(['demo_expires_at'=>now()->subDay()]);$this->get('/sites/'.$site->slug)->assertNotFound();
+  $this->post('/admin/demo-requests/'.$d->id.'/renew',['days'=>14])->assertRedirect();$this->get('/sites/'.$site->slug)->assertOk();
+  $this->post('/admin/demo-requests/'.$d->id.'/close')->assertRedirect();$this->get('/sites/'.$site->slug)->assertNotFound();
  }
 }

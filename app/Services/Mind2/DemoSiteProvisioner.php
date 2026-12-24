@@ -16,13 +16,15 @@ final class DemoSiteProvisioner {
    $d=$site->documents()->create(['kind'=>$kind,'slug'=>$slug,'title'=>$title,'version'=>1,'draft'=>$draft]);
    $rev=$d->revisions()->create(['version'=>1,'title'=>$title,'document'=>$draft]);$d->update(['published_revision_id'=>$rev->id]);
   };
-  $doc('page','home','خانه',[$this->node('hero','section',[],[$this->node('title','heading',['text'=>$centre->name,'level'=>'h1']),$this->node('intro','text',['text'=>'یک سایت نمایشی با اطلاعات ساختگی']),$this->node('book','button',['text'=>'رزرو مشاوره','url'=>'/sites/'.$site->slug.'/book'])])]);
+  $doc('page','home','خانه',[$this->node('hero','section',[],[$this->node('title','heading',['text'=>$centre->name,'level'=>'h1']),$this->node('intro','text',['text'=>'یک سایت نمایشی با اطلاعات ساختگی']),$this->node('book','button',['text'=>'رزرو مشاوره','url'=>'/book']),$this->node('services','services',['count'=>8]),$this->node('counselors','counselors',['title'=>'مشاوران نمونه']),$this->node('assessments','assessments',['title'=>'آزمون‌های نمایشی'])])]);
   $doc('page','about','درباره مرکز',[$this->node('about','heading',['text'=>'معرفی مرکز نمونه','level'=>'h1']),$this->node('intro','text',['text'=>'تمام اطلاعات این دمو آزمایشی هستند.'])]);
   foreach(['header'=>'سایت نمونه','footer'=>'محیط نمایشی – بدون پرداخت واقعی'] as $kind=>$label){
    $children=[$this->node('label','heading',['text'=>$label,'level'=>'h3'])];
-   if($kind==='header')foreach([''=>'خانه','/services'=>'خدمات','/counselors'=>'مشاوران','/shop'=>'آزمون‌ها','/book'=>'رزرو','/account'=>'حساب'] as $path=>$name)$children[]=$this->node('nav-'.count($children),'button',['text'=>$name,'url'=>'/sites/'.$site->slug.$path]);
+   if($kind==='header'){ $children[]=$this->node('navigation','menu',['menuId'=>'main','mobileDrawer'=>true]);$children[]=$this->node('account','account',['label'=>'ورود / ثبت‌نام']); }
    $doc($kind,$kind,$label,[$this->node('row','row',[],[$this->node('column','column',['width'=>12],$children)])]);
   }
+  $options=app(SiteDesignOptions::class)->defaults();$menu=[];foreach(['/'=>'خانه','/about'=>'درباره مرکز','/services'=>'خدمات','/counselors'=>'مشاوران','/shop'=>'آزمون‌ها','/book'=>'رزرو','/account'=>'حساب'] as $path=>$name)$menu[]=['id'=>'item-'.count($menu),'parent'=>null,'label'=>$name,'url'=>$path];
+  $options['menus']=[['id'=>'main','title'=>'منوی مرکز','items'=>$menu]];app(SiteDesignOptions::class)->save($site,0,$options);
   $test=Assessment::create(['centre_id'=>$centre->id,'public_id'=>(string)Str::uuid(),'code'=>'DEMO-SAMPLE','title'=>'آزمون نمایشی (غیرتشخیصی)','category'=>'آزمایشی','description'=>'تنها برای نمایش فرم آزمون؛ نتیجه بالینی ندارد.','status'=>'published','created_by'=>$manager->id,'sale_price'=>0,'currency'=>'IRR','sale_enabled'=>true,'commerce_configured'=>true]);
   $version=$test->versions()->create(['version_number'=>1,'status'=>'published','instructions'=>'یک گزینه نمونه انتخاب کنید.','estimated_minutes'=>2,'scoring_method'=>'sum','minimum_score'=>0,'maximum_score'=>1,'created_by'=>$manager->id,'published_by'=>$manager->id,'published_at'=>now()]);
   $section=$version->sections()->create(['title'=>'نمونه سؤال','sort_order'=>1]);

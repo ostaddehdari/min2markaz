@@ -47,17 +47,19 @@ class DemoRequestController extends Controller {
             }
             $category=\App\Models\ServiceCategory::create(['centre_id'=>$centre->id,'name'=>'خدمات نمایشی']);
             $topic=\App\Models\ServiceTopic::create(['category_id'=>$category->id,'name'=>'مشاوره فردی نمونه','minimum_minutes'=>45,'session_minutes'=>45,'price'=>3000000,'color'=>'#187d66','requires_room'=>false,'is_active'=>true,'allowed_modes'=>['in_person']]);
+            $samplePassword=Str::random(24).'!aA1';$samplePhone=null;
+            foreach($counselors as $counselor)DB::table('counselor_topics')->insertOrIgnore(['centre_id'=>$centre->id,'user_id'=>$counselor->id,'topic_id'=>$topic->id,'is_active'=>true]);
             for($i=1;$i<=6;$i++){
-                $u=$makeUser('مراجع','فرضی '.$i,'client',Str::random(48));
+                $u=$makeUser('مراجع','فرضی '.$i,'client',$i===1?$samplePassword:Str::random(48));if($i===1)$samplePhone=$u->phone;
                 $client=Client::create(['user_id'=>$u->id,'centre_id'=>$centre->id,'client_code'=>'DEMO-'.$centre->id.'-'.$i,'status'=>'active','date_of_birth'=>now()->subYears(22+$i)->toDateString(),'notes'=>'اطلاعات ساختگی برای نمایش سامانه','created_by'=>$manager->id]);
-                $starts=now()->startOfDay()->addHours(8+$i);
+                $starts=now()->addDays($i)->startOfDay()->addHours(8+$i);
                 $ends=$starts->copy()->addMinutes(45); $counselor=$counselors[$i%2];
                 $slot=\App\Models\AppointmentSlot::create(['centre_id'=>$centre->id,'branch_id'=>$branch->id,'topic_id'=>$topic->id,'counselor_id'=>$counselor->id,'slot_date'=>$starts->toDateString(),'starts_at'=>$starts,'ends_at'=>$ends,'mode'=>'in_person','capacity'=>1,'booked_count'=>1,'status'=>'booked','source'=>'manual']);
                 \App\Models\Appointment::create(['appointment_number'=>'DEMO-'.$centre->id.'-'.$i,'centre_id'=>$centre->id,'branch_id'=>$branch->id,'client_id'=>$client->id,'topic_id'=>$topic->id,'counselor_id'=>$counselor->id,'slot_id'=>$slot->id,'seat_number'=>1,'mode'=>'in_person','starts_at'=>$starts,'ends_at'=>$ends,'status'=>'pending','price'=>3000000,'base_price'=>3000000,'final_price'=>3000000,'balance_amount'=>3000000,'duration_minutes'=>45,'created_by'=>$manager->id,'notes'=>'نوبت فرضی نمایشی']);
             }
             $site=app(\App\Services\Mind2\DemoSiteProvisioner::class)->provision($centre,$manager);
             $d->update(['status'=>'ready','centre_id'=>$centre->id,'demo_user_id'=>$manager->id,'reviewed_by'=>$r->user()->id,'reviewed_at'=>now()]);
-            return ['phone'=>$manager->phone,'password'=>$password,'centre'=>$centre->name,'site'=>route('mind2.site.show',['slug'=>$site->slug])];
+            return ['phone'=>$manager->phone,'password'=>$password,'centre'=>$centre->name,'site'=>route('mind2.site.show',['slug'=>$site->slug]),'sample_phone'=>$samplePhone,'sample_password'=>$samplePassword];
         });
         return redirect()->route('admin.demo-requests.index')->with('demo_credentials',$credential);
     }

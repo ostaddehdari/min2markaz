@@ -43,7 +43,7 @@ final class SiteDesignOptions {
  }
  private function link(CentreSite $site,string $url):bool {
   if(strlen($url)>1000||preg_match('/[\x00-\x20\x7f]/',$url)||str_contains($url,chr(92)))return false;
-  if(in_array($url,['/','/about','/services','/counselors','/book'],true))return true;
+  if(in_array($url,['/','/about','/services','/counselors','/book','/shop','/account'],true))return true;
   if(preg_match('~^/p/([a-z0-9]+(?:-[a-z0-9]+)*)$~D',$url,$m))return $site->documents()->where('kind','page')->where('slug',$m[1])->whereNull('archived_at')->whereNotNull('published_revision_id')->exists();
   if(preg_match('~^/services/([1-9][0-9]*)$~D',$url,$m))return \App\Models\ServiceTopic::whereKey($m[1])->where('is_active',true)->whereHas('category',fn($q)=>$q->where('centre_id',$site->centre_id)->where('is_general',false))->exists();
   if(preg_match('~^/counselors/([1-9][0-9]*)$~D',$url,$m))return app(PublicCatalogue::class)->counselorQuery($site)->whereKey($m[1])->exists();

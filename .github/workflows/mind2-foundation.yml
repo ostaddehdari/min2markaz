@@ -28,6 +28,7 @@ jobs:
       - run: node tests/js/mind2-browser-smoke.mjs
       - run: node tests/js/mind2-builder-browser-smoke.mjs
       - run: node tests/js/mind2-public-browser-smoke.mjs
+      - run: node tests/js/mind2-portal-browser-smoke.mjs
       - run: touch .env
       - run: |
           find app config database routes -name '*.php' -print0 | xargs -0 -n1 php -l >/tmp/mind2-php-lint.log

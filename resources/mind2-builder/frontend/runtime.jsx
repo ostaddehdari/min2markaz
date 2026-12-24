@@ -28,7 +28,7 @@ const Renderers={
  site_intro:({p,ctx})=><article><h2>{p.title}</h2><h3>{ctx.site?.title}</h3><p>{ctx.site?.description}</p></article>,
  hero:({p,ctx})=><div className="m2-hero"><div>{p.eyebrow&&<small>{p.eyebrow}</small>}<h1>{p.title}</h1><p>{p.text}</p>{p.buttonLabel&&<TextLink className="m2-button" url={p.buttonUrl} ctx={ctx}>{p.buttonLabel}</TextLink>}</div><Image mediaId={p.mediaId} alt="" ctx={ctx}/></div>,
  services:({p,ctx})=><div id="services" className="m2-cards">{p.items?pairLines(p.items).slice(0,p.count??12).map(([a,b],i)=><article key={i}><h3>{a}</h3><p>{b}</p></article>):(ctx.categories??[]).slice(0,p.count??12).map(c=><article key={c.id}><h3>{c.name}</h3><ul>{(c.topics??[]).map(t=><li key={t.id}><TextLink url={'/services/'+t.id} ctx={ctx}>{t.name}</TextLink></li>)}</ul></article>)}</div>,
- product_grid:()=> <Unavailable title="محصولات"/>,
+ product_grid:({p,ctx})=><section className="m2-cards">{(ctx.assessments??[]).slice(0,p.count??12).map(a=><article key={a.id}><TextLink url={'/shop/'+a.id} ctx={ctx}>{a.title}</TextLink><p>{a.price?.toLocaleString('fa-IR')} {a.currency}</p></article>)}</section>,
  faq:({p})=><div>{pairLines(p.items).map(([a,b],i)=><details key={i} className="m2-faq"><summary>{a}</summary><p>{b}</p></details>)}</div>,
  contact_cta:({p,ctx})=><div id="contact"><h2>{p.title}</h2><p>{p.text}</p><TextLink className="m2-button" url={p.buttonUrl} ctx={ctx}>{p.buttonLabel}</TextLink></div>,
  button:({p,ctx})=><TextLink className="m2-button" url={p.url} ctx={ctx}>{p.text}</TextLink>,
@@ -39,12 +39,12 @@ const Renderers={
  social:({p,ctx,bp})=><Links items={p.items} ctx={ctx} bp={bp}/>,
  account:({p,ctx})=>ctx.login?<a className="m2-button" href={ctx.login}>{ctx.account?.authenticated?ctx.account.name:p.label}</a>:<span>{p.label}</span>,
  copyright:({p,ctx})=><p>{(p.text??'').replaceAll('{year}',String(new Date().getFullYear())).replaceAll('{site_name}',ctx.site?.title??'')}</p>,
- cart:({p})=><Unavailable title={p.label}/>,
+ cart:({p,ctx})=><TextLink url="/shop" ctx={ctx}>{p.label}</TextLink>,
  newsletter:({p})=><Unavailable title={p.title}/>,
  spacer:({p})=><div aria-hidden="true" style={{height:p.height}}/>,
  divider:()=> <hr/>,
  counselors:({p,ctx})=><section><h2>{p.title}</h2><div className="m2-cards">{(ctx.counselors??[]).map(u=><article key={u.id}><TextLink url={'/counselors/'+u.id} ctx={ctx}>{u.name}</TextLink><p>{u.specialty}</p></article>)}</div><TextLink url="/counselors" ctx={ctx}>همه مشاوران</TextLink></section>,
- assessments:({p,ctx})=><section><h2>{p.title}</h2><div className="m2-cards">{(ctx.assessments??[]).map(a=><article key={a.id}><h3>{a.title}</h3><p>{a.description}</p><p>{a.price?.toLocaleString('fa-IR')} {a.currency}</p></article>)}</div>{!ctx.assessments?.length&&<p>آزمونی منتشر نشده است.</p>}</section>,
+ assessments:({p,ctx})=><section><h2>{p.title}</h2><div className="m2-cards">{(ctx.assessments??[]).map(a=><article key={a.id}><h3><TextLink url={'/shop/'+a.id} ctx={ctx}>{a.title}</TextLink></h3><p>{a.description}</p><p>{a.price?.toLocaleString('fa-IR')} {a.currency}</p></article>)}</div>{!ctx.assessments?.length&&<p>آزمونی منتشر نشده است.</p>}</section>,
  booking:({p,ctx})=><TextLink className="m2-button" url="/book" ctx={ctx}>{p.title}</TextLink>
 };
 function nodeStyle(n,bp){
