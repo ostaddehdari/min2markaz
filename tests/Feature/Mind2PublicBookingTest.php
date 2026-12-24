@@ -16,6 +16,7 @@ class Mind2PublicBookingTest extends TelephoneBookingStage01Test {
   $base='/sites/'.$site->slug;$u=$this->nativeUser($centre,'09120003201');$v=$this->nativeUser($centre,'09120003202');
   BranchIntegration::create(['centre_id'=>$centre->id,'branch_id'=>$branch->id,'category'=>'payment','driver'=>'zarinpal','is_active'=>true,'secret_payload'=>['merchant_id'=>'11111111-1111-4111-8111-111111111111']]);
   $this->getJson($base.'/data/counselors?topic='.$topic.'&mode=phone')->assertOk()->assertJsonPath('data.0.id',$counselor->id)->assertJsonMissingPath('data.0.phone');
+  $this->getJson($base.'/data/counselors?topic='.$topic.'&branch='.$other->id)->assertOk()->assertJsonCount(0,'data');
   $this->getJson($base.'/data/counselors/'.$counselor->id)->assertOk()->assertJsonPath('id',$counselor->id)->assertJsonMissingPath('email');
   $this->get($base.'/services/'.$topic)->assertOk();$this->get($base.'/services/999999')->assertNotFound();
   $this->get($base.'/counselors/'.$counselor->id)->assertOk();

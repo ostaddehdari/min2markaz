@@ -14,7 +14,7 @@ class SiteApiController extends Controller
     private function payload(CentreSite $site): array {
         // Explicit allowlist: never serialize Centre, Client, User or internal settings.
         $catalog=app(\App\Services\Mind2\PublicCatalogue::class);
-        return ['apiVersion'=>1,'site'=>$site->publicSettings(),'options'=>app(\App\Services\Mind2\SiteDesignOptions::class)->get($site)['options'],'design'=>app(\App\Services\Mind2\DesignLibrary::class)->published($site),
+        return ['apiVersion'=>1,'site'=>$site->publicSettings(),'options'=>app(\App\Services\Mind2\SiteDesignOptions::class)->published($site),'design'=>app(\App\Services\Mind2\DesignLibrary::class)->published($site),
             'categories'=>$catalog->categories($site),'assessments'=>$catalog->assessments($site),
             'counselors'=>$catalog->counselorRows($site)->limit(12)->get()->map(fn($u)=>$catalog->profile($site,$u))->values(),
             'branches'=>\App\Models\CentreBranch::where('centre_id',$site->centre_id)->where('is_active',true)->orderBy('name')->get(['id','name'])->map(fn($b)=>['id'=>$b->id,'name'=>$b->name])->values()];

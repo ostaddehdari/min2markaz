@@ -8,7 +8,15 @@ final class SiteDesignOptions {
  public function defaults():array{return ['theme'=>['primary'=>'#125f5b','background'=>'#f4f8f7','text'=>'#183637','font'=>'Tahoma','fontSize'=>16,'mobile'=>768,'tablet'=>1024],'menus'=>[]];}
  public function get(CentreSite $site):array {
   $row=DB::table('mind2_site_design_options')->where('centre_site_id',$site->id)->first();
-  return $row?['version'=>(int)$row->version,'options'=>json_decode($row->options,true,512,JSON_THROW_ON_ERROR)]:['version'=>0,'options'=>$this->defaults()];
+  $defaults=$this->defaults();$defaults['theme']['primary']=$site->publicSettings()['primaryColor'];
+  return $row?['version'=>(int)$row->version,'options'=>json_decode($row->options,true,512,JSON_THROW_ON_ERROR)]:['version'=>0,'options'=>$defaults];
+ }
+ public function published(CentreSite $site):array {
+  $options=$this->get($site)['options'];
+  foreach($options['menus'] as &$menu){
+   $map=[];foreach($menu['items'] as $item)if($this->link($site,$item['url']))$map[$item['id']]=$item;
+   $menu['items']=array_values(array_filter($map,function($item)use($map){$parent=$item['parent'];$seen=[];while($parent!==null){if(!isset($map[$parent])||isset($seen[$parent]))return false;$seen[$parent]=true;$parent=$map[$parent]['parent'];}return true;}));
+  }unset($menu);return $options;
  }
  private function ensure(bool $ok,string $msg):void{if(!$ok)throw ValidationException::withMessages(['options'=>$msg]);}
  private function slug(mixed $v):bool{return is_string($v)&&strlen($v)<=80&&preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$v)===1;}

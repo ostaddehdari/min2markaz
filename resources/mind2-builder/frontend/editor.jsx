@@ -1,6 +1,6 @@
 import React,{useEffect,useState,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {registry,newDocument,makeNode,validateDocument,validateValue,isSlug} from '../core/schema.mjs';
+import {registry,newDocument,newHomeDocument,makeNode,validateDocument,validateValue,isSlug} from '../core/schema.mjs';
 import {importWoact} from '../core/import.mjs';
 import {findNode,insert,remove,move,patchNode,history,change,undo,redo} from '../core/tree.mjs';
 import {LayoutRenderer,DocumentRenderer} from './runtime.jsx';
@@ -56,7 +56,7 @@ function Editor({config}){
  const drop=(parent,index,e)=>{e.stopPropagation();try{const id=e.dataTransfer.getData('application/mind2-node'),type=e.dataTransfer.getData('application/mind2-widget');if(id)apply(move(doc,id,parent,index));else if(type){let n=type==='row'?makeNode('row',{},[makeNode('column',{width:6}),makeNode('column',{width:6})]):makeNode(type);apply(insert(doc,n,parent,index));setSel(n.id);}}catch(error){setStatus(error.message);}};
  const save=async()=>{if(!record)return;const r=await api('/documents/'+record.id,'PUT',{version:record.version,title,document:doc});setRecord(r);setTitle(r.title);await refresh();return r;};
  const publish=()=>run(async()=>{const r=dirty?await save():record;const p=await api('/documents/'+r.id+'/publish','POST',{version:r.version});setRecord(p);await refresh();});
- const create=()=>run(async()=>{if(!isSlug(slug))throw Error('شناسه لاتین معتبر وارد کنید');const r=await api('/documents','POST',{kind,slug,title:newTitle,document:newDocument(kind)});activate(r);setShowNew(false);await refresh();});
+ const create=()=>run(async()=>{if(!isSlug(slug))throw Error('شناسه لاتین معتبر وارد کنید');const r=await api('/documents','POST',{kind,slug,title:newTitle,document:kind==='page'&&slug==='home'?newHomeDocument():newDocument(kind)});activate(r);setShowNew(false);await refresh();});
  const upload=async f=>run(async()=>{if(!f)return;const data=new FormData();data.append('file',f);await api('/media','POST',data);await refresh();});
  const ctx={theme:options.options.theme,menus:options.options.menus,site:{title:config.title},base:config.public,login:config.login,media:Object.fromEntries(media.map(m=>[m.id,config.api+'/media/'+m.id]))};
  const updateSettings=(settings)=>apply({...doc,settings});

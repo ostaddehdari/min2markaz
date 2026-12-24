@@ -27,7 +27,7 @@ const Renderers={
  text:({p,ctx})=><p className="m2-text">{resolveBinding(p.binding,ctx,p.text)}</p>,
  site_intro:({p,ctx})=><article><h2>{p.title}</h2><h3>{ctx.site?.title}</h3><p>{ctx.site?.description}</p></article>,
  hero:({p,ctx})=><div className="m2-hero"><div>{p.eyebrow&&<small>{p.eyebrow}</small>}<h1>{p.title}</h1><p>{p.text}</p>{p.buttonLabel&&<TextLink className="m2-button" url={p.buttonUrl} ctx={ctx}>{p.buttonLabel}</TextLink>}</div><Image mediaId={p.mediaId} alt="" ctx={ctx}/></div>,
- services:({p,ctx})=><div id="services" className="m2-cards">{(p.items?pairLines(p.items):((ctx.categories??[]).map(c=>[c.name,(c.topics??[]).map(t=>t.name).join('، ')]))).slice(0,p.count??12).map(([a,b],i)=><article key={i}><h3>{a}</h3><p>{b}</p></article>)}</div>,
+ services:({p,ctx})=><div id="services" className="m2-cards">{p.items?pairLines(p.items).slice(0,p.count??12).map(([a,b],i)=><article key={i}><h3>{a}</h3><p>{b}</p></article>):(ctx.categories??[]).slice(0,p.count??12).map(c=><article key={c.id}><h3>{c.name}</h3><ul>{(c.topics??[]).map(t=><li key={t.id}><TextLink url={'/services/'+t.id} ctx={ctx}>{t.name}</TextLink></li>)}</ul></article>)}</div>,
  product_grid:()=> <Unavailable title="محصولات"/>,
  faq:({p})=><div>{pairLines(p.items).map(([a,b],i)=><details key={i} className="m2-faq"><summary>{a}</summary><p>{b}</p></details>)}</div>,
  contact_cta:({p,ctx})=><div id="contact"><h2>{p.title}</h2><p>{p.text}</p><TextLink className="m2-button" url={p.buttonUrl} ctx={ctx}>{p.buttonLabel}</TextLink></div>,

@@ -16,10 +16,11 @@ final class PublicCatalogue {
    ->whereHas('staffProfile',fn($q)=>$q->where('is_public',true))
    ->whereHas('roleAssignments',fn($q)=>$q->where('centre_id',$site->centre_id)->whereHas('role',fn($r)=>$r->where('slug','counselor')->where('is_active',true)));
  }
- public function counselorRows(CentreSite $site,?int $topic=null,?string $q=null,?string $mode=null):Builder{
+ public function counselorRows(CentreSite $site,?int $topic=null,?string $q=null,?string $mode=null,?int $branch=null):Builder{
   return $this->counselorQuery($site)->with('staffProfile')
    ->when($topic,fn($b)=>$b->whereExists(fn($m)=>$m->selectRaw('1')->from('counselor_topics')->whereColumn('user_id','users.id')->where('centre_id',$site->centre_id)->where('topic_id',$topic)->where('is_active',true)))
    ->when($q,fn($b)=>$b->where(fn($w)=>$w->where('name','like','%'.$q.'%')->orWhere('first_name','like','%'.$q.'%')->orWhere('last_name','like','%'.$q.'%')))
+   ->when($branch,fn($b)=>$b->whereHas('roleAssignments',fn($r)=>$r->where('centre_id',$site->centre_id)->where(fn($w)=>$w->whereNull('branch_id')->orWhere('branch_id',$branch))->whereHas('role',fn($w)=>$w->where('slug','counselor')->where('is_active',true))))
    ->when($mode,fn($b)=>$b->whereHas('staffProfile',fn($p)=>$p->whereJsonContains('session_modes',$mode)))->orderBy('users.id');
  }
  public function profile(CentreSite $site,User $u,bool $detail=false):array{

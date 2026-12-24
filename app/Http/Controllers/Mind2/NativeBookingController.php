@@ -30,7 +30,7 @@ class NativeBookingController extends Controller{
   $from=\Carbon\CarbonImmutable::parse($d['from']);$to=\Carbon\CarbonImmutable::parse($d['to']);abort_if($from->diffInDays($to)>14||$from->lt(today()->subDay())||$to->gt(today()->addDays(90)),422);
   // Generation is a bounded authenticated operation; anonymous visitors see materialized slots only.
   if($r->user()){$this->client($r,$s);$generator->generate($s->centre_id,$d['branch_id'],$d['topic_id'],$d['counselor_id'],$d['from'],$d['to'],$d['mode']);}
-  $slots=$this->slotQuery($s,$d)->where('status','available')->whereColumn('booked_count','<','capacity')->whereBetween('slot_date',[$d['from'],$d['to']])->with('topic')->orderBy('starts_at')->limit(250)->get();
+  $slots=$this->slotQuery($s,$d)->where('status','available')->whereColumn('booked_count','<','capacity')->whereDate('slot_date','>=',$d['from'])->whereDate('slot_date','<=',$d['to'])->with('topic')->orderBy('starts_at')->limit(250)->get();
   $public=[];foreach($slots as $slot){
    try{$availability->assertBookable($slot,null);}catch(ValidationException $e){continue;}
    $tariff=ServiceTariff::effectiveOn($slot->slot_date->toDateString())->where('centre_id',$slot->centre_id)->where('topic_id',$slot->topic_id)->where(fn($q)=>$q->whereNull('branch_id')->orWhere('branch_id',$slot->branch_id))->where(fn($q)=>$q->whereNull('counselor_id')->orWhere('counselor_id',$slot->counselor_id))->orderByRaw('counselor_id IS NULL')->orderByRaw('branch_id IS NULL')->orderByDesc('version')->first();

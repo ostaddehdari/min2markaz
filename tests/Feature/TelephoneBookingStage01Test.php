@@ -82,8 +82,10 @@ class TelephoneBookingStage01Test extends TestCase
             ->assertCreated()->assertJsonPath('booking.id', $id);
         $this->assertDatabaseCount('commerce_booking_intents', 1);
         $this->assertSame(1, $slot->fresh()->booked_count);
-        $this->assertTrue(now()->addMinutes(11)->greaterThan(
-            \App\Models\CommerceBookingIntent::where('public_id', $id)->firstOrFail()->expires_at));
+        $expires=\App\Models\CommerceBookingIntent::where('public_id',$id)->firstOrFail()->expires_at;
+        // Current engine policy is 20 minutes; retain a strict upper and lower bound.
+        $this->assertTrue(now()->addMinutes(19)->lt($expires));
+        $this->assertTrue(now()->addMinutes(21)->gt($expires));
         $this->signedPost($base.'/commerce/bookings/'.$id.'/confirm',
             ['wordpress_user_id'=>'wp-phone-1','order_id'=>'FAKE-PAID'], 'telephone-fake-payment-0001')
             ->assertStatus(409);

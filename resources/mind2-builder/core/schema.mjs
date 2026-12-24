@@ -52,3 +52,5 @@ export const bpFor=(width,theme)=>width<(theme?.mobile??768)?'mobile':width<(the
 export const styleAt=(n,bp)=>({...n.style,...(bp==='desktop'?{}:n.responsive?.[bp])});
 export function matchesConditions(doc,page){const cs=doc.conditions??[];const matches=c=>c.scope==='entire_site'||c.scope==='page'&&c.value===page;if(cs.some(c=>c.exclude&&matches(c)))return false;const includes=cs.filter(c=>!c.exclude);return !includes.length||includes.some(matches);}
 export function chooseLayout(items,kind,page){return items.filter(x=>x.kind===kind&&matchesConditions(x.document,page)).sort((a,b)=>(b.document.settings.priority??50)-(a.document.settings.priority??50)||a.slug.localeCompare(b.slug,'en'))[0]?.document??null;}
+
+export function newHomeDocument(){const doc=newDocument('page');doc.nodes=[makeNode('section',{},[makeNode('hero'),makeNode('services'),makeNode('counselors'),makeNode('assessments'),makeNode('booking')])];return validateDocument(doc);}
