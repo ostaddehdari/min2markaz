@@ -8,7 +8,8 @@ use App\Models\User;
 final class CentreSiteAccess
 {
     public function manage(User $user, Centre $centre): bool {
-        if (!$user->isActive() || !$centre->is_active || ($user->metadata['demo_account']??false)) return false;
+        if (!$user->isActive() || !$centre->is_active ) return false;
+        if(data_get($user->metadata,'demo_account') && (!$centre->is_demo || $user->centre_id!=$centre->id || !CentreSite::publiclyVisible()->where('centre_id',$centre->id)->exists()))return false;
         // Reuse the current role selected by ApplyActiveRole; never accept a browser-asserted role.
         return $user->isSuperAdmin() || ((int)$user->centre_id === (int)$centre->id
             && $user->role === 'manager');

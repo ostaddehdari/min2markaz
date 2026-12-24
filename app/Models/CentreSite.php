@@ -10,9 +10,9 @@ use InvalidArgumentException;
 
 class CentreSite extends Model
 {
-    protected $fillable = ['slug','status','settings','published_at'];
+    protected $fillable = ['slug','status','settings','published_at','demo_expires_at'];
     protected $attributes = ['status'=>'draft'];
-    protected function casts(): array { return ['settings'=>'array','published_at'=>'datetime']; }
+    protected function casts(): array { return ['settings'=>'array','published_at'=>'datetime','demo_expires_at'=>'datetime']; }
     public const RESERVED = ['admin','api','account','login','logout','dashboard','register','assets','storage','sites','up','new','edit','preview'];
     public static function validSlug(string $slug): bool {
         return strlen($slug) >= 3 && strlen($slug) <= 80
@@ -33,7 +33,7 @@ class CentreSite extends Model
     public function centre(): BelongsTo { return $this->belongsTo(Centre::class); }
     public function scopePubliclyVisible(Builder $query): Builder {
         return $query->where('status','published')->whereNotNull('published_at')
-            ->where('published_at','<=',now())->whereHas('centre',fn($q)=>$q->where('is_active',true));
+            ->where('published_at','<=',now())->whereHas('centre',fn($q)=>$q->where('is_active',true))->where(fn($q)=>$q->whereHas('centre',fn($c)=>$c->where('is_demo',false))->orWhere('demo_expires_at','>',now()));
     }
     public function publicSettings(): array {
         $settings=$this->settings ?? [];

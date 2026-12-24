@@ -1,7 +1,7 @@
 name: Mind2 foundation tests
 on:
   push:
-    branches: ['work/mind2-r2-s01-foundation', 'work/mind2-r2-s02-builder', 'work/mind2-r2-s03-public-booking']
+    branches: ['work/mind2-r2-s01-foundation', 'work/mind2-r2-s02-builder', 'work/mind2-r2-s03-public-booking', 'work/mind2-r2-s04-portal-shop-demo']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -31,4 +31,5 @@ jobs:
       - run: touch .env
       - run: |
           find app config database routes -name '*.php' -print0 | xargs -0 -n1 php -l >/tmp/mind2-php-lint.log
-          php artisan test --filter='Mind2(SiteFoundation|Builder|DesignOptions|PublicBooking)Test|TelephoneBookingStage02Test' --display-warnings --fail-on-warning
+          php artisan test --filter='Mind2(SiteFoundation|Builder|DesignOptions|PublicBooking|PortalShopDemo)Test|TelephoneBookingStage02Test' --display-warnings --fail-on-warning
+

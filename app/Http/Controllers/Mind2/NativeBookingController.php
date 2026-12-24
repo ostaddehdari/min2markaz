@@ -44,7 +44,7 @@ class NativeBookingController extends Controller{
   return ['id'=>$intent->public_id,'status'=>$attempt?->status??($intent->status==='pending'&&$intent->expires_at->isPast()?'expired':$intent->status),'appointmentStatus'=>$a->status,'paymentStatus'=>$a->payment_status,'mode'=>$a->mode,'amount'=>(int)$intent->amount,'currency'=>$intent->currency,'expiresAt'=>$intent->expires_at->toIso8601String(),'start'=>$a->starts_at->toIso8601String(),'end'=>$a->ends_at->toIso8601String(),'branch'=>$a->branch?->name,'phone'=>$a->branch?->phone,'topic'=>$a->topic?->name,'counselor'=>$a->counselor?->display_name,'number'=>$a->appointment_number,'reference'=>$attempt?->status==='paid'?$attempt->bank_reference:null];
  }
  public function hold(Request $r,string $slug,PublicCatalogue $cat,CommerceBookingService $booking){
-  $s=$this->site($slug);$client=$this->client($r,$s);$d=$r->validate($this->rules()+['slot_id'=>'required|integer|min:1']);
+  $s=$this->site($slug);abort_if($s->centre->is_demo,403);$client=$this->client($r,$s);$d=$r->validate($this->rules()+['slot_id'=>'required|integer|min:1']);
   $this->validateSelection($s,$d,$cat);
   abort_unless(BranchIntegration::where('centre_id',$s->centre_id)->where('branch_id',$d['branch_id'])->where('category','payment')->where('driver','zarinpal')->where('is_active',true)->exists(),422,'درگاه پرداخت شعبه فعال نیست.');
   $owner=$this->owner($s,$client);
@@ -56,7 +56,7 @@ class NativeBookingController extends Controller{
   return response()->json($this->payload($intent),201)->header('Cache-Control','no-store');
  }
  public function checkout(Request $r,string $slug,string $booking,TelephonePaymentService $payment){
-  $s=$this->site($slug);$c=$this->client($r,$s);$intent=$this->intent($s,$c,$booking);
+  $s=$this->site($slug);abort_if($s->centre->is_demo,403);$c=$this->client($r,$s);$intent=$this->intent($s,$c,$booking);
   $return=rtrim((string)config('app.url'),'/').route('mind2.site.book',['slug'=>$s->slug],false);
   return response()->json($payment->checkout($s->centre,$intent,$this->owner($s,$c),$return,$s))->header('Cache-Control','no-store');
  }

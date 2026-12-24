@@ -50,3 +50,41 @@ Route::prefix('sites/{slug}/booking')->where(['slug'=>'[a-z0-9-]+'])->middleware
   Route::get('/{booking}/receipt',[$c,'receipt'])->whereUuid('booking');
  });
 });
+Route::get('/assessment-shop/payment-return/{order}',[\App\Http\Controllers\Mind2\AssessmentShopController::class,'callback'])->whereUuid('order')->middleware('throttle:30,1')->name('mind2.shop.callback');
+Route::prefix('sites/{slug}')->where(['slug'=>'[a-z0-9-]+'])->group(function(){
+ $p=\App\Http\Controllers\Mind2\PortalController::class;
+ $a=\App\Http\Controllers\Mind2\NativeAssessmentController::class;
+ $s=\App\Http\Controllers\Mind2\AssessmentShopController::class;
+ Route::get('/account/sign-in',[$p,'entry'])->middleware('throttle:30,1')->name('mind2.portal.entry');
+ Route::get('/account/sign-up',[$p,'entry'])->middleware('throttle:30,1');
+ Route::get('/shop',[\App\Http\Controllers\Mind2\PublicPagesController::class,'page'])->name('mind2.shop.page');
+ Route::get('/shop/{product}',[\App\Http\Controllers\Mind2\PublicPagesController::class,'page'])->whereUuid('product');
+ Route::get('/data/shop',[$s,'catalogue'])->middleware('throttle:60,1');
+ Route::get('/data/shop/{product}',[$s,'product'])->whereUuid('product')->middleware('throttle:60,1');
+ Route::middleware(['auth','password.changed','throttle:60,1'])->group(function()use($p,$a,$s){
+  Route::get('/account',[$p,'page'])->name('mind2.portal.page');
+  Route::get('/account/tests/{assignment}',[$p,'page'])->whereUuid('assignment')->name('mind2.tests.page');
+  Route::get('/account/reports/{report}',[$p,'page'])->whereUuid('report');
+  Route::get('/account/data',[$p,'dashboard']);
+  Route::post('/account/profile',[$p,'profile']);
+  Route::post('/account/intake',[$p,'intake']);
+  Route::post('/account/message',[$p,'message']);
+  Route::get('/account/receipt/{payment}',[$p,'receipt'])->whereNumber('payment');
+  Route::get('/account/appointments/{appointment}/slots',[$p,'alternatives'])->whereUuid('appointment');
+  Route::post('/account/appointments/{appointment}',[$p,'change'])->whereUuid('appointment');
+  Route::get('/account/tests/{assignment}/data',[$a,'show'])->whereUuid('assignment');
+  Route::get('/account/tests/{assignment}/link',[$a,'link'])->whereUuid('assignment');
+  Route::get('/account/tests/{assignment}/open',[$a,'openLink'])->whereUuid('assignment')->name('mind2.tests.link');
+  Route::post('/account/tests/{assignment}/save',[$a,'save'])->whereUuid('assignment');
+  Route::post('/account/tests/{assignment}/submit',[$a,'submit'])->whereUuid('assignment');
+  Route::post('/account/tests/{assignment}/upload',[$a,'upload'])->whereUuid('assignment');
+  Route::get('/account/reports/{report}/data',[$a,'report'])->whereUuid('report');
+  Route::post('/shop/checkout',[$s,'checkout']);
+  Route::get('/shop/orders',[$s,'orders']);
+  Route::get('/shop/orders/{order}',[$s,'receipt'])->whereUuid('order');
+ });
+});
+Route::middleware(['auth','password.changed','throttle:60,1'])->prefix('centres/{centre}/portal-inbox')->group(function(){
+ Route::get('/',[\App\Http\Controllers\Mind2\PortalController::class,'inbox'])->name('mind2.portal.inbox');
+ Route::post('/{message}/read',[\App\Http\Controllers\Mind2\PortalController::class,'acknowledge'])->whereNumber('message')->name('mind2.portal.inbox.read');
+});

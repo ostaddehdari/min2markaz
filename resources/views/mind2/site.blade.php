@@ -31,7 +31,7 @@
   data-base="{{ parse_url(route('mind2.site.show',['slug'=>$site->slug]),PHP_URL_PATH) }}"
   data-catalog="{{ route('mind2.api.catalog',['slug'=>$site->slug]) }}"
   data-session="{{ route('mind2.site.session',['slug'=>$site->slug]) }}"
-  data-login="{{ route('login') }}">
+  data-login="{{ route('mind2.portal.entry',['slug'=>$site->slug]) }}">
   <main><h1>{{ $site->publicSettings()['title'] }}</h1><p>{{ $entry?'در حال بارگذاری سایت…':'نسخه نمایشی فرانت هنوز ساخته نشده است.' }}</p></main>
 </div>
 @if($entry)

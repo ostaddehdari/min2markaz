@@ -79,6 +79,7 @@ Route::middleware('auth')->group(function () {
         Route::prefix('admin/demo-requests')->name('admin.demo-requests.')->middleware(\App\Http\Middleware\AuthorizeDeployment::class)->group(function(){
             Route::get('/', [\App\Http\Controllers\DemoRequestController::class,'index'])->name('index');
             Route::post('/{demoRequest}/provision', [\App\Http\Controllers\DemoRequestController::class,'provision'])->middleware('throttle:sensitive')->name('provision');
+            Route::post('/{demoRequest}/renew', [\App\Http\Controllers\DemoRequestController::class,'renew'])->middleware('throttle:sensitive')->name('renew');
             Route::post('/{demoRequest}/close', [\App\Http\Controllers\DemoRequestController::class,'close'])->middleware('throttle:sensitive')->name('close');
         });
         Route::get('/account/roles', [ActiveRoleController::class, 'index'])->name('account.roles');

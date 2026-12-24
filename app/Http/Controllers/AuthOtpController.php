@@ -12,6 +12,7 @@ final class AuthOtpController extends Controller {
         $request->headers->set('Accept','application/json');
         $request->merge(['phone'=>PhoneNormalizer::normalize((string)$request->input('phone'))]);
         $data=$request->validate(['phone'=>['required',new IranianMobile],'centre_id'=>'nullable|integer','channel'=>'nullable|in:sms,eitaa']);$phone=$data['phone'];
+        if($target=$request->session()->get('mind2.registration_centre')) $data['centre_id']=(int)$target;
         $stage='identity';$challenge=null;
         AuthOtpDiagnostics::record($phone,'processing',$stage,null);
         try {
@@ -113,3 +114,4 @@ final class AuthOtpController extends Controller {
         return $row;
     }
 }
+

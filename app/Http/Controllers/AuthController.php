@@ -60,7 +60,7 @@ class AuthController extends Controller
 
     public function finishLogin(Request $request): RedirectResponse
     {
-        $request->session()->forget(['auth_otp_token','auth_otp_verified']);
+        $request->session()->forget(['auth_otp_token','auth_otp_verified','mind2.registration_centre']);
         $request->session()->regenerate();
         SessionRegistry::putRevision($request, $request->user());
         $request->user()->forceFill([
@@ -103,6 +103,7 @@ class AuthController extends Controller
         if(empty($data['password'])) $data['password']=Str::random(64);
         $clientRole = Role::query()->where('slug', 'client')->where('is_active',true)->firstOrFail();
         $defaultCentre = Centre::query()->where('is_active', true)->findOrFail($verified->centre_id);
+        abort_if($request->session()->has('mind2.registration_centre') && (int)$request->session()->get('mind2.registration_centre')!==(int)$defaultCentre->id,409);
 
         $user = DB::transaction(function() use($verified,$data,$clientRole,$defaultCentre) {
         $settings=AuthSmsSetting::whereKey($verified->setting_id)->lockForUpdate()->firstOrFail()->resolved();
@@ -128,14 +129,14 @@ class AuthController extends Controller
         ]);
         return $user;
         });
-        $request->session()->forget(['auth_otp_token','auth_otp_verified']);
+        $request->session()->forget(['auth_otp_token','auth_otp_verified','mind2.registration_centre']);
         Auth::login($user);
         $request->session()->regenerate();
         SessionRegistry::putRevision($request, $user);
         SessionRegistry::record($request, $user);
         Audit::record('ثبت‌نام مراجعه‌کننده', $request, 'info', ['user_id' => $user->id], $user, 'auth.register');
 
-        return redirect()->route('dashboard')->with('success', 'حساب مراجعه‌کننده با موفقیت ساخته شد.');
+        return redirect()->intended(route('dashboard'))->with('success', 'حساب مراجعه‌کننده با موفقیت ساخته شد.');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -154,3 +155,4 @@ class AuthController extends Controller
         return PhoneNormalizer::normalize($phone);
     }
 }
+
