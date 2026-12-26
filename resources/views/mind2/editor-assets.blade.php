@@ -1,5 +1,5 @@
 @php
-  $manifestFile=public_path('mind2-build/manifest.json');
+  $manifestFile=public_path(\App\Support\Mind2ReleaseAssets::buildDirectory().'/manifest.json');
   $manifest=is_file($manifestFile)?(json_decode(file_get_contents($manifestFile),true)??[]):[];
   $entry=$manifest['resources/mind2-builder/frontend/'.($mind2Entry??'editor').'.jsx']??null;
   $styles=[];$seen=[];
@@ -13,5 +13,5 @@
   if($entry)$collect($entry);
 @endphp
 @if($entry)
-@foreach($styles as $style)<link rel="stylesheet" href="{{ asset('mind2-build/'.$style) }}">@endforeach
+@foreach($styles as $style)<link rel="stylesheet" href="{{ asset(\App\Support\Mind2ReleaseAssets::buildDirectory().'/'.$style) }}">@endforeach
 @endif

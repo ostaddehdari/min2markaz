@@ -26,3 +26,8 @@ database/database.sqlite
 
 /public/mind2-build
 
+
+# Generated DirectAdmin staging assets, never commit compiled bundles or template ZIP.
+/public/assets/mind2-build/
+/resources/mind2-builder/runtime-template.zip
+/resources/mind2-builder/runtime-template.version

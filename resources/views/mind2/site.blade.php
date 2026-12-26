@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $site->publicSettings()['title'] }}</title>
 @php
-  $manifestFile=public_path('mind2-build/manifest.json');
+  $manifestFile=public_path(\App\Support\Mind2ReleaseAssets::buildDirectory().'/manifest.json');
   $manifest=is_file($manifestFile)?(json_decode(file_get_contents($manifestFile),true)??[]):[];
   $entry=$manifest['resources/mind2-builder/frontend/main.jsx']??null;
   $styles=[];$seen=[];
@@ -21,7 +21,7 @@
 @endphp
 @if($entry)
 @foreach($styles as $style)
-<link rel="stylesheet" href="{{ asset('mind2-build/'.$style) }}">
+<link rel="stylesheet" href="{{ asset(\App\Support\Mind2ReleaseAssets::buildDirectory().'/'.$style) }}">
 @endforeach
 @endif
 </head>
@@ -37,7 +37,7 @@
   <main><h1>{{ $site->publicSettings()['title'] }}</h1><p>{{ $entry?'در حال بارگذاری سایت…':'نسخه نمایشی فرانت هنوز ساخته نشده است.' }}</p></main>
 </div>
 @if($entry)
-<script type="module" src="{{ asset('mind2-build/'.$entry['file']) }}"></script>
+<script type="module" src="{{ asset(\App\Support\Mind2ReleaseAssets::buildDirectory().'/'.$entry['file']) }}"></script>
 @endif
 </body>
 </html>
