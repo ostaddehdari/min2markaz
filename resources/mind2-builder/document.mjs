@@ -3,7 +3,7 @@
  * Not a renderer/sanitizer: props/styles are untrusted, and legacy widgets
  * must be mapped to native, server-authorized components before publishing.
  */
-const pageTypes = new Set(['section','heading','hero','services','product_grid','faq','contact_cta','text','image','button','spacer','divider','container','counselors','assessments','booking','account']);
+const pageTypes = new Set(['section','heading','hero','services','product_grid','faq','contact_cta','text','image','button','spacer','divider','container','flex_container','grid_container','logo','menu','contact','social','copyright','cart','newsletter','counselors','assessments','booking','account']);
 const layoutTypes = new Set(['contact','social','logo','menu','account','cart','text','newsletter','copyright','button','image']);
 const forbidden = new Set(['__proto__','prototype','constructor']);
 const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);

@@ -34,7 +34,7 @@ const Renderers={
  button:({p,ctx})=><TextLink className="m2-button" url={p.url} ctx={ctx}>{p.text}</TextLink>,
  image:({p,ctx})=><Image mediaId={p.mediaId} alt={p.alt} ctx={ctx}/>,
  logo:({p,ctx})=><TextLink url="/" ctx={ctx}><Image mediaId={p.mediaId} alt={p.text} width={p.width} ctx={ctx}/>{!ctx.media?.[p.mediaId]&&<strong>{p.text||ctx.site?.title}</strong>}</TextLink>,
- menu:({p,ctx,bp})=>p.menuId?<MenuTree items={(ctx.menus??[]).find(m=>m.id===p.menuId)?.items??[]} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>:<Links items={p.items} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>,
+ menu:({p,ctx,bp})=>p.menuId?<MenuTree items={(ctx.menus??[]).find(m=>m.id===(p.menuId==='primary'?(ctx.primaryMenu??'primary'):p.menuId))?.items??[]} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>:<Links items={p.items} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>,
  contact:({p})=><p>{p.text}</p>,
  social:({p,ctx,bp})=><Links items={p.items} ctx={ctx} bp={bp}/>,
  account:({p,ctx})=>ctx.login?<a className="m2-button" href={ctx.login}>{ctx.account?.authenticated?ctx.account.name:p.label}</a>:<span>{p.label}</span>,
@@ -52,6 +52,8 @@ function nodeStyle(n,bp){
  for(const [k,to] of Object.entries({background:'backgroundColor',color:'color',radius:'borderRadius',fontSize:'fontSize',fontWeight:'fontWeight',padding:'padding',margin:'margin',gap:'gap',minHeight:'minHeight',maxWidth:'maxWidth'}))if(s[k]!==undefined&&s[k]!==''&&!(k==='fontSize'&&s[k]===0)&&!(k==='maxWidth'&&s[k]===0))out[to]=s[k];
  if(s.display)out.display=s.display;
  if(s.direction)out.flexDirection=s.direction;
+ if(s.wrap)out.flexWrap=s.wrap;
+ if(s.display==='grid'&&n.type!=='row')out.gridTemplateColumns='repeat('+ (bp==='mobile'?1:(s.gridColumns??2))+',minmax(0,1fr))';
  if(s.align)out.alignItems={start:'flex-start',end:'flex-end',center:'center',stretch:'stretch'}[s.align];
  if(s.justify)out.justifyContent={start:'flex-start',end:'flex-end',center:'center',between:'space-between',around:'space-around'}[s.justify];
  if(n.type==='column')out.gridColumn=bp==='mobile'?'span 12':'span '+(n.props.width??12);
@@ -83,8 +85,8 @@ export function LayoutRenderer({document:doc,context,width,onSelect,selected}){
  const sticky=doc.kind==='header'&&doc.settings.sticky&&(bp!=='mobile'||doc.settings.stickyMobile);
  return <div ref={ref} className={'m2-layout'+(sticky?' m2-sticky':'')} data-sticky={sticky?'yes':'no'}><DocumentRenderer document={doc} context={context} width={width??measured} onSelect={onSelect} selected={selected}/></div>;
 }
-export function RuntimeDesign({design,page='home',context={},width,headerFallback=null,footerFallback=null,pageFallback=null}){
+export function RuntimeDesign({design,page='home',layoutPage=page,context={},width,headerFallback=null,footerFallback=null,pageFallback=null}){
  const docs=design?.documents??[];
- const header=chooseLayout(docs,'header',page),footer=chooseLayout(docs,'footer',page),body=docs.find(x=>x.kind==='page'&&x.slug===page)?.document;
+ const header=chooseLayout(docs,'header',layoutPage),footer=chooseLayout(docs,'footer',layoutPage),body=docs.find(x=>x.kind==='page'&&x.slug===page)?.document;
  return <>{header?<LayoutRenderer document={header} context={context} width={width}/>:headerFallback}<div className="m2-page">{body?<DocumentRenderer document={body} context={context} width={width}/>:pageFallback}</div>{footer?<LayoutRenderer document={footer} context={context} width={width}/>:footerFallback}</>;
 }

@@ -15,6 +15,12 @@ final class SiteDeliveryController extends Controller{
   if($r->expectsJson())return response()->json(['data'=>$rows])->header('Cache-Control','private,no-store');
   return response()->view('mind2.sites',compact('centre','rows'))->header('Cache-Control','private,no-store');
  }
+ public function workspace(Request $r,Centre $centre,string $section='overview'){
+  $this->owned($r,$centre);$sites=$centre->sites()->orderBy('id')->get();
+  $selected=$r->query('site');abort_if($selected!==null&&(!is_string($selected)||!ctype_digit($selected)),404);
+  $site=$selected===null?$sites->first():$sites->firstWhere('id',(int)$selected);abort_if($selected!==null&&!$site,404);
+  return response()->view('mind2.workspace',compact('centre','sites','site','section'))->header('Cache-Control','private,no-store');
+ }
  public function details(Request $r,Centre $centre,int $site){
   $s=$this->owned($r,$centre,$site);
   return response()->json(['site'=>['id'=>$s->id,'slug'=>$s->slug,'title'=>$s->publicSettings()['title'],'status'=>$s->status,'settings'=>$s->settings],'connection'=>$this->delivery->status($s),'documents'=>$s->documents()->whereNull('archived_at')->get(['id','title','slug','kind','version','published_revision_id']),'releases'=>DB::table('mind2_site_releases')->where('centre_site_id',$s->id)->latest('sequence')->limit(50)->get(['sequence','created_at']),'events'=>DB::table('mind2_site_events')->where('centre_site_id',$s->id)->latest('id')->limit(30)->get(['event','domain','created_at'])])->header('Cache-Control','private,no-store');

@@ -23,7 +23,7 @@ class BuilderController extends Controller
  }
  private function data(Mind2Document $d):array {
   return ['id'=>$d->id,'kind'=>$d->kind,'slug'=>$d->slug,'title'=>$d->title,'version'=>$d->version,
-   'draft'=>$d->draft,'published_revision_id'=>$d->published_revision_id,
+   'draft'=>$d->draft,'published_document'=>$d->published_revision_id?$d->revisions()->find($d->published_revision_id)?->document:null,'published_revision_id'=>$d->published_revision_id,
    'revisions'=>$d->revisions()->latest('version')->limit(100)->get(['id','version','title','created_at'])];
  }
  public function editor(Request $r,Centre $centre,int $site){
@@ -32,7 +32,7 @@ class BuilderController extends Controller
  }
  public function index(Request $r,Centre $centre,int $site){
   $record=$this->site($r,$centre,$site);
-  return response()->json(['documents'=>$record->documents()->whereNull('archived_at')->orderBy('kind')->orderBy('title')->get(['id','kind','slug','title','version','published_revision_id']),
+  return response()->json(['documents'=>$record->documents()->whereNull('archived_at')->orderBy('kind')->orderBy('title')->get(['id','kind','slug','title','version','published_revision_id','updated_at']),
     'media'=>$record->media()->latest()->get(['id','mime','size'])])->header('Cache-Control','no-store');
  }
  public function store(Request $r,Centre $centre,int $site){

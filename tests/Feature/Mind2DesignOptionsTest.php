@@ -27,4 +27,19 @@ class Mind2DesignOptionsTest extends TestCase{
   $o['menus']=[$o['menus'][1]];$this->putJson($uri,['version'=>1,'options'=>$o])->assertOk()->assertJsonPath('version',2)->assertJsonCount(1,'options.menus');
   $this->actingAs($other)->putJson($uri,['version'=>2,'options'=>$o])->assertForbidden();
  }
+
+ public function test_website_workspace_manager_scope_and_primary_menu():void{
+  [$a,$manager,$uri]=$this->site('WorkspaceOne','09120003111');[$b,$other,$uri2]=$this->site('WorkspaceTwo','09120003112');$centre=$a->centre;
+  $this->actingAs($manager)->get(route('dashboard'))->assertOk()->assertSee('مدیریت وب‌سایت مرکز');
+  foreach(['overview','pages','headers','footers','menus','ai','export'] as $section){
+   $this->get(route('mind2.website',[$centre,$section]))->assertOk()->assertSee('mind2-management');
+  }
+  $this->get(route('mind2.website',[$centre,'pages','site'=>$b->id]))->assertNotFound();
+  $this->get(route('mind2.website',[$b->centre,'pages']))->assertForbidden();
+  $o=app(SiteDesignOptions::class)->defaults();$o['menus']=[['id'=>'main','title'=>'Main','items'=>[['id'=>'root','parent'=>null,'label'=>'Root','url'=>'/']]]];$o['primaryMenu']='main';
+  $this->putJson($uri,['version'=>0,'options'=>$o])->assertOk()->assertJsonPath('options.primaryMenu','main');
+  $this->getJson(route('mind2.api.catalog',['slug'=>$a->slug]))->assertOk()->assertJsonPath('options.primaryMenu','main');
+  $o['primaryMenu']='missing';$this->putJson($uri,['version'=>1,'options'=>$o])->assertUnprocessable();
+  $this->actingAs($other)->get(route('mind2.website',[$centre,'pages']))->assertForbidden();
+ }
 }

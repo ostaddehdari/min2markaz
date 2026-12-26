@@ -35,7 +35,14 @@
     }
     $items=\App\Support\SidebarNavigation::arrange($items,$role,
         $role==='manager' && (bool)auth()->user()->centre_id && auth()->user()->hasPermission('integrations.manage'));
+    if ($role==='manager' && auth()->user()->centre_id) {
+        $items=array_merge([['section'=>'مدیریت وب‌سایت مرکز'],
+            ...array_map(fn($section,$label)=>['slug'=>'website-'.$section,'label'=>$label,'website'=>$section,'icon'=>'ki-filled ki-element-11'],
+                ['overview','pages','headers','footers','menus','ai','export'],
+                ['نمایش سایت','مدیریت برگه‌ها','هدرساز','فوترساز','منوساز','راهنمای هوش مصنوعی و JSON','دانلود فرانت مستقل'])],$items);
+    }
     $activeFor = function (string $slug): bool {
+        if(str_starts_with($slug,'website-'))return request()->routeIs('mind2.website') && ($slug==='website-'.(request()->route('section')??'overview'));
         return match ($slug) {
             'dashboard' => request()->routeIs('dashboard'),
             'audit-logs' => request()->routeIs('audit-logs.*'),
@@ -99,7 +106,8 @@
                     @endif
                     @php
                         $href = '#';
-                        if (($item['slug'] ?? '') === 'dashboard') $href = route('dashboard');
+                        if (isset($item['website'])) $href=route('mind2.website',[auth()->user()->centre_id,$item['website']]);
+                        elseif (($item['slug'] ?? '') === 'dashboard') $href = route('dashboard');
                         elseif (($item['slug'] ?? '') === 'profile') $href = route('profile.show');
                         elseif (($item['slug'] ?? '') === 'users') $href = route('users.index');
                         elseif (($item['slug'] ?? '') === 'roles') $href = route('roles.index');

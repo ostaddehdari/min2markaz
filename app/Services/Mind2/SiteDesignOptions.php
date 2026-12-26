@@ -22,7 +22,7 @@ final class SiteDesignOptions {
  private function slug(mixed $v):bool{return is_string($v)&&strlen($v)<=80&&preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$v)===1;}
  private function exact(array $v,array $keys):bool{return count($v)===count($keys)&&!array_diff(array_keys($v),$keys);}
  public function validate(CentreSite $site,array $options):array{
-  $this->ensure($this->exact($options,['theme','menus']),'Invalid options');
+  $this->ensure(($this->exact($options,['theme','menus'])||$this->exact($options,['theme','menus','primaryMenu'])),'Invalid options');
   $t=$options['theme'];$menus=$options['menus'];
   $this->ensure(is_array($t)&&$this->exact($t,['primary','background','text','font','fontSize','mobile','tablet']),'Invalid theme');
   foreach(['primary','background','text'] as $k)$this->ensure(is_string($t[$k])&&preg_match('/^#[a-f0-9]{6}$/iD',$t[$k])===1,'Invalid color');
@@ -39,7 +39,7 @@ final class SiteDesignOptions {
    foreach($map as $i){$seen=[$i['id']=>true];$parent=$i['parent'];$depth=0;while($parent!==null){
     $this->ensure(isset($map[$parent])&&!isset($seen[$parent])&&++$depth<=5,'Invalid menu hierarchy');$seen[$parent]=true;$parent=$map[$parent]['parent'];
    }}
-  }return $options;
+  }if(array_key_exists('primaryMenu',$options))$this->ensure($options['primaryMenu']===null||(is_string($options['primaryMenu'])&&isset($ids[$options['primaryMenu']])),'Invalid primary menu');return $options;
  }
  private function link(CentreSite $site,string $url):bool {
   if(strlen($url)>1000||preg_match('/[\x00-\x20\x7f]/',$url)||str_contains($url,chr(92)))return false;
