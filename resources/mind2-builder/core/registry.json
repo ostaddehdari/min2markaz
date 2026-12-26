@@ -421,6 +421,20 @@
       "min": 0,
       "max": 1200,
       "default": 0
+    },
+    "wrap": {
+      "type": "enum",
+      "values": [
+        "wrap",
+        "nowrap"
+      ],
+      "default": "wrap"
+    },
+    "gridColumns": {
+      "type": "integer",
+      "min": 1,
+      "max": 12,
+      "default": 2
     }
   },
   "settings": {

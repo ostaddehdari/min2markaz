@@ -82,5 +82,7 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
   }
  }
+ options.options.primaryMenu='footer-new';options.options.menus.find(m=>m.id==='footer-new').items[0].label='منوی اصلی جایگزین';
+ await page.setViewportSize({width:1200,height:900});await page.goto(address+'/sites/sample');await page.locator('.m2-layout').first().getByRole('link',{name:'منوی اصلی جایگزین',exact:true}).waitFor();
  assert.deepEqual(errors,[]);console.log('Builder browser PASS: inspector, undo/redo, DOM drag/drop, save/publish, 3 breakpoints, sticky/mobile, persisted menu editor, keyboard nested menu, shared runtime central/external paths.');
 }finally{await browser?.close();server.close();}

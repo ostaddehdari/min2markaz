@@ -101,3 +101,5 @@ Route::middleware(['auth','password.changed','throttle:60,1'])->prefix('centres/
 });
 Route::get('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'consent'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware('throttle:20,1')->name('mind2.external.authorize');
 Route::post('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'approve'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware(['auth','password.changed','throttle:20,1'])->name('mind2.external.approve');
+
+Route::middleware(['auth','password.changed','throttle:120,1'])->get('/centres/{centre}/website/{section?}',[\App\Http\Controllers\Mind2\SiteDeliveryController::class,'workspace'])->where('section','overview|pages|headers|footers|menus|ai|export')->name('mind2.website');
