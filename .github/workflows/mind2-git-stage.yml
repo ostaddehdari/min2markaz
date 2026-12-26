@@ -1,0 +1,37 @@
+name: Mind2 DirectAdmin staging package
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, zip, gd, dom
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: php tools/build-mind2-standalone.php
+      - name: Build verified full staging source
+        run: |
+          version="$(tr -d '\r\n' <VERSION)"
+          python3 tools/build-git-stage.py --output "$RUNNER_TEMP/min2markaz-git-v$version.zip"
+      - name: Upload DirectAdmin staging release
+        uses: actions/upload-artifact@v4
+        with:
+          name: mind2-directadmin-git-stage
+          path: ${{ runner.temp }}/min2markaz-git-v*.zip
+          if-no-files-found: error

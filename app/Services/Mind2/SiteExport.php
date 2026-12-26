@@ -6,7 +6,7 @@ use ZipArchive;
 final class SiteExport{
  public function build(CentreSite $site):string{
   abort_unless(CentreSite::publiclyVisible()->whereKey($site->id)->exists(),409);
-  $template=storage_path('app/private/mind2-standalone-template.zip');abort_unless(is_file($template),503,'بسته Runtime هنوز ساخته نشده است.');
+  $template=\App\Support\Mind2ReleaseAssets::runtimeTemplate();abort_unless(is_file($template),503,'بسته Runtime هنوز ساخته نشده است.');
   $base=rtrim(config('app.url'),'/');abort_unless(filter_var($base,FILTER_VALIDATE_URL)&&parse_url($base,PHP_URL_SCHEME)==='https'&&!parse_url($base,PHP_URL_USER)&&!parse_url($base,PHP_URL_QUERY)&&!parse_url($base,PHP_URL_FRAGMENT),503,'نشانی HTTPS سامانه مادر را تنظیم کنید.');
   $design=app(DesignLibrary::class)->published($site);
   $path=tempnam(storage_path('app/private'),'mind2-export-');abort_unless($path&&copy($template,$path),500);chmod($path,0600);$zip=new ZipArchive;
