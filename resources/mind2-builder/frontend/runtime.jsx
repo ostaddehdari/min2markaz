@@ -34,7 +34,7 @@ const Renderers={
  button:({p,ctx})=><TextLink className="m2-button" url={p.url} ctx={ctx}>{p.text}</TextLink>,
  image:({p,ctx})=><Image mediaId={p.mediaId} alt={p.alt} ctx={ctx}/>,
  logo:({p,ctx})=><TextLink url="/" ctx={ctx}><Image mediaId={p.mediaId} alt={p.text} width={p.width} ctx={ctx}/>{!ctx.media?.[p.mediaId]&&<strong>{p.text||ctx.site?.title}</strong>}</TextLink>,
- menu:({p,ctx,bp})=>p.menuId?<MenuTree items={(ctx.menus??[]).find(m=>m.id===(p.menuId==='primary'?(ctx.primaryMenu??'primary'):p.menuId))?.items??[]} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>:<Links items={p.items} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>,
+ menu:({p,ctx,bp})=>p.menuId?<MenuTree items={(ctx.menus??[]).find(m=>m.id===(p.menuId==='primary'?(ctx.primaryMenu??(ctx.menus??[]).find(m=>m.id==='primary')?.id??'main'):(ctx.layoutKind==='header'&&p.menuId==='main'&&ctx.primaryMenu?ctx.primaryMenu:p.menuId)))?.items??[]} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>:<Links items={p.items} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp}/>,
  contact:({p})=><p>{p.text}</p>,
  social:({p,ctx,bp})=><Links items={p.items} ctx={ctx} bp={bp}/>,
  account:({p,ctx})=>ctx.login?<a className="m2-button" href={ctx.login}>{ctx.account?.authenticated?ctx.account.name:p.label}</a>:<span>{p.label}</span>,
@@ -83,7 +83,7 @@ export function LayoutRenderer({document:doc,context,width,onSelect,selected}){
  if(!doc)return null;
  const bp=bpFor(width??measured,context?.theme);
  const sticky=doc.kind==='header'&&doc.settings.sticky&&(bp!=='mobile'||doc.settings.stickyMobile);
- return <div ref={ref} className={'m2-layout'+(sticky?' m2-sticky':'')} data-sticky={sticky?'yes':'no'}><DocumentRenderer document={doc} context={context} width={width??measured} onSelect={onSelect} selected={selected}/></div>;
+ return <div ref={ref} className={'m2-layout'+(sticky?' m2-sticky':'')} data-sticky={sticky?'yes':'no'}><DocumentRenderer document={doc} context={{...context,layoutKind:doc.kind}} width={width??measured} onSelect={onSelect} selected={selected}/></div>;
 }
 export function RuntimeDesign({design,page='home',layoutPage=page,context={},width,headerFallback=null,footerFallback=null,pageFallback=null}){
  const docs=design?.documents??[];
