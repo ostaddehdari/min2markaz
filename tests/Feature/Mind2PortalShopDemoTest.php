@@ -111,4 +111,65 @@ class Mind2PortalShopDemoTest extends TestCase {
   $this->postJson($test.'/save',['answers'=>[$q->public_id=>['yes']]],$headers)->assertOk();
   $this->postJson($test.'/submit',['answers'=>[$q->public_id=>['yes']]],$headers)->assertOk()->assertJsonPath('status','submitted');Http::assertSentCount(2);
  }
+
+ public function test_tarannom_fresh_install_builds_owned_demo_and_safe_executable_tests():void {
+  \Illuminate\Support\Carbon::setTestNow(\Illuminate\Support\Carbon::parse('2026-12-26 19:00:00','Asia/Tehran'));
+  try {
+   Http::fake();
+   $install=app(\App\Services\FreshInstallProvisioner::class)->provision('Demo Admin','09121112233','Temp*pass8','Synthetic!2026Only');
+   $admin=$install['admin'];$site=$install['site'];$centre=$site->centre;
+   $this->assertTrue($admin->isSuperAdmin());$this->assertTrue($admin->must_change_password);
+   $this->assertTrue(\Illuminate\Support\Facades\Hash::check('Temp*pass8',$admin->password));
+   $this->assertSame('tarannom-behesht',$site->slug);$this->assertTrue((bool)$centre->is_demo);
+   $this->assertSame(8,User::where('centre_id',$centre->id)->count());
+   $this->assertSame(4,User::where('centre_id',$centre->id)->where('role','counselor')->count());
+   $this->assertSame(2,Client::where('centre_id',$centre->id)->count());
+   $this->assertDatabaseCount('counselor_topics',16);
+   $this->assertSame(14,$site->documents()->whereNotNull('published_revision_id')->count());
+   $this->assertCount(14,app(\App\Services\Mind2\DesignLibrary::class)->published($site)['documents']);
+   $this->assertCount(2,app(\App\Services\Mind2\SiteDesignOptions::class)->published($site)['menus']);
+   $this->assertSame(8,\App\Models\Appointment::where('centre_id',$centre->id)->count());
+   $this->assertSame(2,Assessment::where('centre_id',$centre->id)->count());
+   $this->assertSame(4,AssessmentAssignment::where('centre_id',$centre->id)->count());
+   $this->assertSame(4,Mind2AssessmentOrder::where('centre_id',$centre->id)->where('status','demo_paid')->count());
+   $base='/sites/'.$site->slug;
+   $this->get($base)->assertOk();$this->get($base.'/p/contact')->assertOk();
+   $this->getJson($base.'/data/counselors')->assertOk()->assertJsonCount(4,'data');
+   $this->getJson($base.'/data/shop')->assertOk()->assertJsonCount(2,'data');
+   $u=User::where('phone','09120000006')->firstOrFail();
+   $v=User::where('phone','09120000007')->firstOrFail();
+   $this->assertSame('demo_password_only',\App\Services\AuthSmsScope::decision($u->phone)['reason']);
+   foreach ([$u,$v] as $clientUser) {
+    $client=$clientUser->client;
+    $this->assertSame(4,$client->appointments()->count());
+    $this->assertSame(4,$client->appointments()->distinct()->count('topic_id'));
+    foreach($client->appointments as $appointment){$this->assertTrue($appointment->starts_at->isFuture());$this->assertSame('2027-01-01',$appointment->starts_at->copy()->endOfWeek(\Illuminate\Support\Carbon::FRIDAY)->toDateString());}
+    $this->actingAs($clientUser)->getJson($base.'/account/data')->assertOk()->assertJsonCount(4,'appointments')->assertJsonCount(2,'tests');
+    foreach($client->assessmentAssignments as $assignment){
+     $test=$base.'/account/tests/'.$assignment->public_id;
+     $data=$this->getJson($test.'/data')->assertOk()->json();
+     $answers=[];foreach($data['sections'] as $section)foreach($section['questions'] as $q)$answers[$q['id']]=['3'];
+     $this->assertContains(count($answers),[10,12]);
+     $this->postJson($test.'/save',['answers'=>$answers])->assertOk()->assertJsonPath('status','in_progress');
+     $this->postJson($test.'/submit',['answers'=>$answers])->assertOk()->assertJsonPath('status','submitted');
+     $this->postJson($test.'/upload',[])->assertForbidden();
+     $this->actingAs($clientUser->id===$u->id?$v:$u)->getJson($test.'/data')->assertNotFound();
+     $this->actingAs($clientUser);
+    }
+    $this->postJson($base.'/shop/checkout',['items'=>[]])->assertForbidden();
+   }
+   $this->assertDatabaseMissing('sms_messages',['centre_id'=>$centre->id]);Http::assertNothingSent();
+   // Manager can open the actual builder, and admin can export the same design.
+   $manager=User::where('phone','09120000000')->firstOrFail();
+   $this->actingAs($manager)->get('/centres/'.$centre->id.'/sites/'.$site->id.'/builder')->assertOk();
+   if(is_file(storage_path('app/private/mind2-standalone-template.zip'))){
+    config(['app.url'=>'https://markaz.example.test']);
+    $zip=app(\App\Services\Mind2\SiteExport::class)->build($site);
+    $z=new \ZipArchive; $this->assertTrue($z->open($zip)===true);
+    $data=json_decode($z->getFromName('site.json'),true);
+    $this->assertSame('tarannom-behesht',$data['slug']);$this->assertCount(14,$data['design']['documents']);
+    $this->assertFalse($z->getFromName('.env'));$z->close();unlink($zip);
+   }
+  } finally {\Illuminate\Support\Carbon::setTestNow();}
+ }
 }

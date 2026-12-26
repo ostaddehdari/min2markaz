@@ -76,8 +76,8 @@ Route::prefix('sites/{slug}')->where(['slug'=>'[a-z0-9-]+'])->group(function(){
   Route::get('/account/tests/{assignment}/data',[$a,'show'])->whereUuid('assignment');
   Route::get('/account/tests/{assignment}/link',[$a,'link'])->whereUuid('assignment');
   Route::get('/account/tests/{assignment}/open',[$a,'openLink'])->whereUuid('assignment')->name('mind2.tests.link');
-  Route::post('/account/tests/{assignment}/save',[$a,'save'])->whereUuid('assignment');
-  Route::post('/account/tests/{assignment}/submit',[$a,'submit'])->whereUuid('assignment');
+  Route::post('/account/tests/{assignment}/save',[$a,'save'])->whereUuid('assignment')->name('mind2.tests.save');
+  Route::post('/account/tests/{assignment}/submit',[$a,'submit'])->whereUuid('assignment')->name('mind2.tests.submit');
   Route::post('/account/tests/{assignment}/upload',[$a,'upload'])->whereUuid('assignment');
   Route::get('/account/reports/{report}/data',[$a,'report'])->whereUuid('report');
   Route::post('/shop/checkout',[$s,'checkout']);
