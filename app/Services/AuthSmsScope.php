@@ -33,6 +33,7 @@ final class AuthSmsScope {
         if(in_array($identity['reason'],['invalid_phone','ambiguous_phone'],true))return $result(null,$identity['reason']);
         if($user){
             if(!$user->isActive())return $result(null,'inactive');
+            if(data_get($user->metadata,'demo_account'))return $result(null,'demo_password_only');
             $assignments=$user->roleAssignments()->with('role')->get();
             if($assignments->isEmpty() || !$assignments->contains(fn($a)=>$a->role?->is_active))return $result(null,'no_role');
             $ids=$assignments->pluck('centre_id')->filter()->map(fn($id)=>(int)$id)->unique()->values();

@@ -13,6 +13,15 @@ final class NativeAssessmentController extends Controller {
   $s=$this->identity->site($slug);$c=$this->identity->client($r,$s);
   return [$s,AssessmentAssignment::where('centre_id',$s->centre_id)->where('client_id',$c->id)->where('public_id',$assignment)->firstOrFail()];
  }
+ /** Only preassigned, synthetic, non-clinical assessments can be answered in this demo.
+  * assigned() already checks the client, tenant and account ownership. All other demo
+  * writes (including uploads, payments and real tests) stay disabled. */
+ private function writableAssignment($site,$assignment):void {
+  if(!$site->centre->is_demo)return;
+  abort_unless($assignment->source===\App\Services\Mind2\TarannomDemoProvisioner::SOURCE
+   && ($assignment->metadata['non_clinical_demo']??false)===true
+   && (int)($assignment->metadata['native_site_id']??0)===(int)$site->id,403);
+ }
  private function json($data){return response()->json($data)->header('Cache-Control','private, no-store')->header('Referrer-Policy','no-referrer');}
  private function payload($a,bool $questions=false):array {
   $data=$this->portal->assignmentPayload($a,$questions);
@@ -33,12 +42,12 @@ final class NativeAssessmentController extends Controller {
   return redirect()->route('mind2.tests.page',['slug'=>$slug,'assignment'=>$assignment])->header('Referrer-Policy','no-referrer');
  }
  public function save(Request $r,string $slug,string $assignment){
-  [$s,$a]=$this->assigned($r,$slug,$assignment);$this->identity->live($s);
+  [$s,$a]=$this->assigned($r,$slug,$assignment);$this->writableAssignment($s,$a);
   $d=$r->validate(['answers'=>'present|array|max:500']);
   return $this->json($this->payload($this->portal->save($a,$d['answers'])));
  }
  public function submit(Request $r,string $slug,string $assignment){
-  [$s,$a]=$this->assigned($r,$slug,$assignment);$this->identity->live($s);
+  [$s,$a]=$this->assigned($r,$slug,$assignment);$this->writableAssignment($s,$a);
   $d=$r->validate(['answers'=>'present|array|max:500']);
   $a=DB::transaction(function()use($a,$d){$locked=AssessmentAssignment::whereKey($a->id)->lockForUpdate()->firstOrFail();return $locked->status==='submitted'?$locked:$this->portal->submit($locked,$d['answers']);},3);
   return $this->json($this->payload($a));

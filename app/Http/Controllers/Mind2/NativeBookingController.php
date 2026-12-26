@@ -29,7 +29,7 @@ class NativeBookingController extends Controller{
   $this->validateSelection($s,$d,$cat);
   $from=\Carbon\CarbonImmutable::parse($d['from']);$to=\Carbon\CarbonImmutable::parse($d['to']);abort_if($from->diffInDays($to)>14||$from->lt(today()->subDay())||$to->gt(today()->addDays(90)),422);
   // Generation is a bounded authenticated operation; anonymous visitors see materialized slots only.
-  if($r->user()){$this->client($r,$s);$generator->generate($s->centre_id,$d['branch_id'],$d['topic_id'],$d['counselor_id'],$d['from'],$d['to'],$d['mode']);}
+  if($r->user()&&!$s->centre->is_demo){$this->client($r,$s);$generator->generate($s->centre_id,$d['branch_id'],$d['topic_id'],$d['counselor_id'],$d['from'],$d['to'],$d['mode']);}
   $slots=$this->slotQuery($s,$d)->where('status','available')->whereColumn('booked_count','<','capacity')->whereDate('slot_date','>=',$d['from'])->whereDate('slot_date','<=',$d['to'])->with('topic')->orderBy('starts_at')->limit(250)->get();
   $public=[];foreach($slots as $slot){
    try{$availability->assertBookable($slot,null);}catch(ValidationException $e){continue;}
