@@ -38,8 +38,8 @@
     if ($role==='manager' && auth()->user()->centre_id) {
         $items=array_merge([['section'=>'مدیریت وب‌سایت مرکز'],
             ...array_map(fn($section,$label)=>['slug'=>'website-'.$section,'label'=>$label,'website'=>$section,'icon'=>'ki-filled ki-element-11'],
-                ['overview','pages','headers','footers','menus','ai','export'],
-                ['نمایش سایت','مدیریت برگه‌ها','هدرساز','فوترساز','منوساز','راهنمای هوش مصنوعی و JSON','دانلود فرانت مستقل'])],$items);
+                ['overview','pages','headers','footers','templates','menus','ai','export'],
+                ['نمایش سایت','مدیریت برگه‌ها','هدرساز','فوترساز','سازنده قالب و دمو','منوساز','راهنمای هوش مصنوعی و JSON','دانلود فرانت مستقل'])],$items);
     }
     $activeFor = function (string $slug): bool {
         if(str_starts_with($slug,'website-'))return request()->routeIs('mind2.website') && ($slug==='website-'.(request()->route('section')??'overview'));

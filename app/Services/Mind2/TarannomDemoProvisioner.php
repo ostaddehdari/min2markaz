@@ -248,7 +248,11 @@ final class TarannomDemoProvisioner
         }
         // Publish once so menu links to custom documents are valid, then save the complete site release.
         app(SiteDelivery::class)->saveRelease($site,$versions,$manager->id);
-        app(SiteDesignOptions::class)->save($site,0,$data['options']);
+        $designOptions=app(SiteDesignOptions::class);$defaults=$designOptions->defaults();$provided=$data['options']??[];
+        $provided['theme']=array_replace($defaults['theme'],$provided['theme']??[]);
+        $provided['menus']=$provided['menus']??[];$provided['primaryMenu']=$provided['primaryMenu']??null;
+        $provided['site']=array_replace($defaults['site'],$provided['site']??[]);
+        $designOptions->save($site,0,$provided);
         app(SiteDelivery::class)->saveRelease($site,$versions,$manager->id);
     }
 }

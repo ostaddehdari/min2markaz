@@ -23,6 +23,10 @@ export function aiRequest({kind='page',title='',slug='new-page',brief='',pages=[
  outputContract:documentEnvelope(title||'عنوان جدید',slug,example),currentDocument:currentDocument?validateDocument(currentDocument):null};
 }
 export function decodeDesign(input,kind){
+ if(input?.product==='mind2-site-demo'){
+  if(input.schemaVersion!==1||!Array.isArray(input.documents)||input.documents.length<1||input.documents.length>30)throw Error('بسته دمو نامعتبر است');
+  const result=input.documents.map(x=>decodeDesign({...x,product:'mind2-document-export',schemaVersion:1})[0]);if(new Set(result.map(x=>x.document.kind+':'+x.slug)).size!==result.length)throw Error('شناسه تکراری در بسته دمو');return kind?result.filter(d=>d.document.kind===kind):result;
+ }
  if(input?.product==='mind2-document-export'){
   if(input.schemaVersion!==1||typeof input.title!=='string'||!input.title.trim()||input.title.length>140||!isSlug(input.slug))throw Error('عنوان یا شناسه خروجی نامعتبر است');
   const doc=validateDocument(input.document);if(kind&&doc.kind!==kind)throw Error('نوع سند هم‌خوان نیست');return [{title:input.title,slug:input.slug,document:doc}];

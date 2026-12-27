@@ -69,7 +69,8 @@ final class DocumentSchema
             $this->check(is_array($children)&&(($widget['container']??false)||count($children)===0),'Leaf cannot contain children');
             $this->check($parent==='row'?$type==='column':$type!=='column','Column must be inside row');
             if($kind!=='page'&&$parent===null) $this->check($type==='row','Layout root must be row');
-            if($n['props']['mediaId']??false) $this->media[$n['props']['mediaId']]=true;
+            foreach($n['props'] as $key=>$value) if($value && ($widget['fields'][$key]['type']??null)==='media') $this->media[$value]=true;
+            foreach([$n['style'],...array_values($n['responsive'])] as $styles) foreach($styles as $key=>$value) if($value && ($this->registry['styles'][$key]['type']??null)==='media') $this->media[$value]=true;
             $this->nodes($children,$kind,$type,$depth+1);
         }
     }

@@ -15,12 +15,16 @@ Route::middleware(['auth','password.changed','throttle:30,1'])->prefix('centres/
     Route::delete('/{site}/token',[SiteCredentialController::class,'revoke'])->whereNumber('site')->name('mind2.site.token.revoke');
 });
 Route::get('/sites/{slug}/p/{page}',[CentreSiteController::class,'page'])->where(['slug'=>'[a-z0-9-]+','page'=>'[a-z0-9-]+'])->name('mind2.site.page');
+Route::get('/sites/{slug}/libraries/{library}',[\App\Http\Controllers\Mind2\LocalLibrariesController::class,'asset'])->where(['slug'=>'[a-z0-9-]+','library'=>'[a-z0-9-]+'])->name('mind2.site.library');
 Route::get('/sites/{slug}/media/{media}',[\App\Http\Controllers\Mind2\BuilderController::class,'publicMedia'])->where(['slug'=>'[a-z0-9-]+','media'=>'[a-f0-9-]{36}'])->middleware('throttle:120,1')->name('mind2.site.media');
 Route::middleware(['auth','password.changed','throttle:120,1'])->prefix('centres/{centre}/sites/{site}/builder')->where(['site'=>'[0-9]+'])->group(function(){
  $controller=\App\Http\Controllers\Mind2\BuilderController::class;
  Route::get('/',$controller.'@editor')->name('mind2.builder.editor');
+ Route::get('/libraries',[\App\Http\Controllers\Mind2\LocalLibrariesController::class,'index']);
+ Route::post('/libraries/{library}',[\App\Http\Controllers\Mind2\LocalLibrariesController::class,'upload'])->where('library','[a-z0-9-]+');
  Route::get('/options',[\App\Http\Controllers\Mind2\DesignOptionsController::class,'show']);
  Route::put('/options',[\App\Http\Controllers\Mind2\DesignOptionsController::class,'update']);
+ Route::get('/menu-catalog',[\App\Http\Controllers\Mind2\DesignOptionsController::class,'menuCatalog'])->name('mind2.builder.menu-catalog');
  Route::get('/documents',$controller.'@index')->name('mind2.builder.index');
  Route::post('/documents',$controller.'@store')->name('mind2.builder.store');
  Route::get('/documents/{document}',$controller.'@show')->whereNumber('document');
@@ -102,4 +106,4 @@ Route::middleware(['auth','password.changed','throttle:60,1'])->prefix('centres/
 Route::get('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'consent'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware('throttle:20,1')->name('mind2.external.authorize');
 Route::post('/sites/{slug}/external/authorize/{request}',[\App\Http\Controllers\Mind2\ExternalAuthorizationController::class,'approve'])->where(['slug'=>'[a-z0-9-]+','request'=>'[a-f0-9]{64}'])->middleware(['auth','password.changed','throttle:20,1'])->name('mind2.external.approve');
 
-Route::middleware(['auth','password.changed','throttle:120,1'])->get('/centres/{centre}/website/{section?}',[\App\Http\Controllers\Mind2\SiteDeliveryController::class,'workspace'])->where('section','overview|pages|headers|footers|menus|ai|export')->name('mind2.website');
+Route::middleware(['auth','password.changed','throttle:120,1'])->get('/centres/{centre}/website/{section?}',[\App\Http\Controllers\Mind2\SiteDeliveryController::class,'workspace'])->where('section','overview|pages|headers|footers|menus|ai|export|templates')->name('mind2.website');

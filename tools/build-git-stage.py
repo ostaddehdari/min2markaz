@@ -79,6 +79,8 @@ def build(root: pathlib.Path, output: pathlib.Path):
                     add_file(p, rel)
     for f in sorted(assets | {"manifest.json"}):
         add_file(build_dir / f, BUILD_DEST + "/" + f)
+    for src, dst in [('editor-enhancer.js','editor-enhancer-v1.0.3.js'),('editor-enhancer.css','editor-enhancer-v1.0.3.css'),('site-settings-runtime.js','site-settings-runtime-v1.0.5.js')]:
+        add_file(root/'resources/mind2-builder/frontend'/src, BUILD_DEST+'/assets/'+dst)
     add_file(template, TEMPLATE_DEST)
     literal = {
         BUILD_DEST + "/release-version.txt": (version+"\n").encode(),
