@@ -19,6 +19,7 @@ final class DocumentSchema
     private function slug(mixed $s): bool { return is_string($s)&&strlen($s)<=80&&preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$s)===1; }
     private function value(mixed $v,array $def): bool {
         return match($def['type']){
+            'repeater'=>$this->repeater($v,$def),
             'text'=>is_string($v)&&mb_strlen($v)<=10000,
             'url'=>is_string($v)&&($v===''||strlen($v)<=1000&&!str_contains($v,chr(92))&&!preg_match('/[\x00-\x20\x7f]/',$v)
                 && (preg_match('~^(?:#[A-Za-z0-9_-]+|/(?!/)[A-Za-z0-9/_-]*(?:#[A-Za-z0-9_-]+)?)$~D',$v)===1||preg_match('~^https?://[A-Za-z0-9][^\s]*$~iD',$v)===1)),
@@ -29,6 +30,23 @@ final class DocumentSchema
             'enum'=>in_array($v,$def['values'],true),
             default=>false,
         };
+    }
+    private function repeater(mixed $value,array $def): bool {
+        if(!is_array($value)||!array_is_list($value)||count($value)>$def['max'])return false;
+        $ids=[];
+        foreach($value as $item){
+            if(!is_array($item)||!is_string($item['id']??null)||!preg_match('/^[A-Za-z0-9_-]{1,128}$/D',$item['id'])||isset($ids[$item['id']]))return false;
+            $ids[$item['id']]=true;
+            foreach($item as $k=>$v)if($k!=='id'&&(!isset($def['fields'][$k])||!$this->value($v,$def['fields'][$k])))return false;
+        }
+        return true;
+    }
+    private function collectMedia(array $values,array $defs): void {
+        foreach($values as $key=>$value){
+            $def=$defs[$key]??[];
+            if($value&&($def['type']??null)==='media')$this->media[$value]=true;
+            if(($def['type']??null)==='repeater'&&is_array($value))foreach($value as $item)$this->collectMedia($item,$def['fields']);
+        }
     }
     private function fields(mixed $value,array $defs): void {
         $this->map($value,array_keys($defs));
@@ -69,7 +87,7 @@ final class DocumentSchema
             $this->check(is_array($children)&&(($widget['container']??false)||count($children)===0),'Leaf cannot contain children');
             $this->check($parent==='row'?$type==='column':$type!=='column','Column must be inside row');
             if($kind!=='page'&&$parent===null) $this->check($type==='row','Layout root must be row');
-            foreach($n['props'] as $key=>$value) if($value && ($widget['fields'][$key]['type']??null)==='media') $this->media[$value]=true;
+            $this->collectMedia($n['props'],$widget['fields']);
             foreach([$n['style'],...array_values($n['responsive'])] as $styles) foreach($styles as $key=>$value) if($value && ($this->registry['styles'][$key]['type']??null)==='media') $this->media[$value]=true;
             $this->nodes($children,$kind,$type,$depth+1);
         }

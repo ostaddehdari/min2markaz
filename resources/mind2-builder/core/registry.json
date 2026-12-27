@@ -101,6 +101,30 @@
           "min": 1,
           "max": 100,
           "default": 12
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "خدمات دستی",
+          "titleKey": "title",
+          "max": 100,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "خدمت جدید"
+            },
+            "text": {
+              "type": "text",
+              "default": ""
+            },
+            "mediaId": {
+              "type": "media",
+              "default": ""
+            },
+            "url": {
+              "type": "url",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -127,6 +151,22 @@
         "items": {
           "type": "text",
           "default": "پرسش|پاسخ"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "پرسش‌ها",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "پرسش جدید"
+            },
+            "text": {
+              "type": "text",
+              "default": "پاسخ"
+            }
+          }
         }
       }
     },
@@ -255,6 +295,22 @@
             "left"
           ],
           "default": "right"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "پیوندهای دستی",
+          "titleKey": "title",
+          "max": 100,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "پیوند جدید"
+            },
+            "url": {
+              "type": "url",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -282,6 +338,77 @@
         "items": {
           "type": "text",
           "default": ""
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "شبکه‌های اجتماعی",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "شبکه اجتماعی"
+            },
+            "network": {
+              "type": "enum",
+              "values": [
+                "custom",
+                "instagram",
+                "telegram",
+                "eitaa",
+                "whatsapp",
+                "linkedin",
+                "youtube",
+                "facebook",
+                "x",
+                "website"
+              ],
+              "default": "custom"
+            },
+            "url": {
+              "type": "url",
+              "default": ""
+            },
+            "color": {
+              "type": "color",
+              "default": ""
+            },
+            "background": {
+              "type": "color",
+              "default": ""
+            }
+          }
+        },
+        "showLabels": {
+          "type": "boolean",
+          "default": true
+        },
+        "iconSize": {
+          "type": "integer",
+          "min": 12,
+          "max": 64,
+          "default": 22
+        },
+        "itemGap": {
+          "type": "integer",
+          "min": 0,
+          "max": 80,
+          "default": 12
+        },
+        "itemPadding": {
+          "type": "integer",
+          "min": 0,
+          "max": 40,
+          "default": 8
+        },
+        "iconShape": {
+          "type": "enum",
+          "values": [
+            "none",
+            "rounded",
+            "circle"
+          ],
+          "default": "rounded"
         }
       }
     },
@@ -431,6 +558,56 @@
           "min": 2,
           "max": 15,
           "default": 5
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "اسلایدها",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "اسلاید جدید"
+            },
+            "text": {
+              "type": "text",
+              "default": "متن اسلاید"
+            },
+            "mediaId": {
+              "type": "media",
+              "default": ""
+            },
+            "alt": {
+              "type": "text",
+              "default": ""
+            },
+            "buttonLabel": {
+              "type": "text",
+              "default": ""
+            },
+            "buttonUrl": {
+              "type": "url",
+              "default": ""
+            },
+            "imagePosition": {
+              "type": "enum",
+              "values": [
+                "inherit",
+                "start",
+                "end",
+                "full"
+              ],
+              "default": "inherit"
+            },
+            "background": {
+              "type": "color",
+              "default": ""
+            },
+            "color": {
+              "type": "color",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -509,6 +686,22 @@
         "items": {
           "type": "text",
           "default": "معرفی|توضیحات\nخدمات|توضیحات خدمات"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "زبانه‌ها",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "زبانه جدید"
+            },
+            "text": {
+              "type": "text",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -519,6 +712,30 @@
         "items": {
           "type": "text",
           "default": "نمونه متن|نام نویسنده"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "نظرها",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "نام نویسنده"
+            },
+            "text": {
+              "type": "text",
+              "default": "متن نظر"
+            },
+            "mediaId": {
+              "type": "media",
+              "default": ""
+            },
+            "subtitle": {
+              "type": "text",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -543,6 +760,34 @@
           "min": 1,
           "max": 3,
           "default": 3
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "تصاویر",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "تصویر جدید"
+            },
+            "mediaId": {
+              "type": "media",
+              "default": ""
+            },
+            "alt": {
+              "type": "text",
+              "default": ""
+            },
+            "url": {
+              "type": "url",
+              "default": ""
+            },
+            "text": {
+              "type": "text",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -553,6 +798,22 @@
         "items": {
           "type": "text",
           "default": "عنوان|توضیح\nخدمت|اطلاعات"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "ردیف‌های جدول",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "عنوان"
+            },
+            "text": {
+              "type": "text",
+              "default": "مقدار"
+            }
+          }
         }
       }
     },
@@ -567,6 +828,28 @@
         "items": {
           "type": "text",
           "default": "الف|40\nب|70\nج|55"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "داده‌های نمودار",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "داده جدید"
+            },
+            "value": {
+              "type": "integer",
+              "min": 0,
+              "max": 1000000,
+              "default": 0
+            },
+            "color": {
+              "type": "color",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -577,6 +860,30 @@
         "items": {
           "type": "text",
           "default": "خدمت اول|تماس بگیرید\nخدمت دوم|تماس بگیرید"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "تعرفه‌ها",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "خدمت جدید"
+            },
+            "text": {
+              "type": "text",
+              "default": "قیمت"
+            },
+            "description": {
+              "type": "text",
+              "default": ""
+            },
+            "url": {
+              "type": "url",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -611,6 +918,40 @@
         "items": {
           "type": "text",
           "default": "خدمت اول|/services\nرزرو|/book"
+        },
+        "itemsData": {
+          "type": "repeater",
+          "label": "آیتم‌های فهرست",
+          "titleKey": "title",
+          "max": 50,
+          "fields": {
+            "title": {
+              "type": "text",
+              "default": "آیتم جدید"
+            },
+            "url": {
+              "type": "url",
+              "default": ""
+            },
+            "icon": {
+              "type": "enum",
+              "values": [
+                "check",
+                "heart",
+                "star",
+                "phone",
+                "clock",
+                "user",
+                "book",
+                "shield"
+              ],
+              "default": "check"
+            },
+            "color": {
+              "type": "color",
+              "default": ""
+            }
+          }
         }
       }
     }
@@ -775,13 +1116,14 @@
         "Arial",
         "system-ui",
         "serif",
-        "monospace"
+        "monospace",
+        "site"
       ],
       "default": "inherit"
     },
     "lineHeight": {
       "type": "integer",
-      "min": 100,
+      "min": 8,
       "max": 300,
       "default": 170
     },
@@ -1015,6 +1357,71 @@
       "min": 1,
       "max": 12,
       "default": 12
+    },
+    "wordSpacing": {
+      "type": "integer",
+      "min": -4,
+      "max": 30,
+      "default": 0
+    },
+    "textDecoration": {
+      "type": "enum",
+      "values": [
+        "none",
+        "underline",
+        "line-through"
+      ],
+      "default": "none"
+    },
+    "textStrokeWidth": {
+      "type": "integer",
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    "textStrokeColor": {
+      "type": "color",
+      "default": ""
+    },
+    "textShadow": {
+      "type": "enum",
+      "values": [
+        "none",
+        "soft",
+        "medium",
+        "strong"
+      ],
+      "default": "none"
+    },
+    "hoverColor": {
+      "type": "color",
+      "default": ""
+    },
+    "hoverBackground": {
+      "type": "color",
+      "default": ""
+    },
+    "hoverBorderColor": {
+      "type": "color",
+      "default": ""
+    },
+    "fontSizeUnit": {
+      "type": "enum",
+      "values": [
+        "px",
+        "rem",
+        "em",
+        "vw"
+      ],
+      "default": "px"
+    },
+    "lineHeightUnit": {
+      "type": "enum",
+      "values": [
+        "percent",
+        "px"
+      ],
+      "default": "percent"
     }
   },
   "settings": {
