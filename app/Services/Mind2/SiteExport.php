@@ -23,7 +23,7 @@ final class SiteExport{
    abort_unless(count($media)===count($mediaIds),409);
    $libs=app(LocalLibraries::class);foreach(($options['site']['libraries']??[]) as $selection){$entry=$libs->entry($selection['id']);if(!$entry)continue;$file=$libs->path($site,$entry);$disk=Storage::disk('local');if($disk->exists($file))$zip->addFromString('public/mind2-libraries/'.$entry['id'].'.'.$entry['kind'],$disk->get($file));}
    $siteInfo=$site->publicSettings();if(trim((string)($options['site']['name']??''))!=='')$siteInfo['title']=$options['site']['name'];if(trim((string)($options['site']['description']??''))!=='')$siteInfo['description']=$options['site']['description'];
-   $json=['format'=>1,'runtimeVersion'=>'1.0.5','slug'=>$site->slug,'parentBase'=>$base,'site'=>$siteInfo,'design'=>$design,'options'=>$options,'media'=>(object)$media];
+   $json=['format'=>1,'runtimeVersion'=>'1.0.6','slug'=>$site->slug,'parentBase'=>$base,'site'=>$siteInfo,'design'=>$design,'options'=>$options,'media'=>(object)$media];
    $zip->addFromString('site.json',json_encode($json,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
    $zip->addFromString('SETUP-KEY.txt',bin2hex(random_bytes(32))."\n");
    abort_unless($zip->close(),500);abort_unless($zip->open($path)===true,500);

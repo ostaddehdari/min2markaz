@@ -1,6 +1,7 @@
 import React,{useState,useLayoutEffect,useRef} from 'react';
 import {registry,validateDocument,styleAt,bpFor,safeUrl,chooseLayout} from '../core/schema.mjs';
 import './runtime.css';
+import {readItems} from '../core/repeaters.mjs';
 import {Shape,Drawer,ProWidget} from './pro-widgets.jsx';
 import {menuTree,resolveBinding,themeStyle} from '../core/site-design.mjs';
 
@@ -13,7 +14,7 @@ export function hrefFor(value,base=''){
 const TextLink=({url,ctx,children,className})=>{const href=hrefFor(url,ctx.base);return href?<a className={className} href={href}>{children}</a>:<span>{children}</span>;};
 function Links({items,ctx,mobileDrawer=false,bp,p={}}){
  const mobile=mobileDrawer&&p.drawerAt!=='never'&&(bp==='mobile'||(bp==='tablet'&&p.drawerAt!=='mobile'));
- const content=<nav aria-label="منو" className={'m2-links '+(mobile?'vertical':p.orientation||'horizontal')} style={{gap:p.itemGap??12,'--m2-menu-pad':(p.itemPadding??6)+'px'}}>{pairLines(items).map(([title,url],i)=><TextLink key={i} url={url} ctx={ctx}>{title}</TextLink>)}</nav>;
+ const content=<nav aria-label="منو" className={'m2-links '+(mobile?'vertical':p.orientation||'horizontal')} style={{gap:p.itemGap??12,'--m2-menu-pad':(p.itemPadding??6)+'px'}}>{(Array.isArray(items)?items:pairLines(items).map(([title,url],i)=>({id:i,title,url}))).map(item=><TextLink key={item.id} url={item.url} ctx={ctx}>{item.title}</TextLink>)}</nav>;
  return <Drawer mobile={mobile} side={p.drawerSide}>{content}</Drawer>;
 }
 function MenuTree({items,ctx,bp,mobileDrawer,p={}}){
@@ -30,16 +31,16 @@ const Renderers={
  text:({p,ctx})=><p className="m2-text">{resolveBinding(p.binding,ctx,p.text)}</p>,
  site_intro:({p,ctx})=><article><h2>{p.title}</h2><h3>{ctx.site?.title}</h3><p>{ctx.site?.description}</p></article>,
  hero:({p,ctx})=><div className="m2-hero"><div>{p.eyebrow&&<small>{p.eyebrow}</small>}<h1>{p.title}</h1><p>{p.text}</p>{p.buttonLabel&&<TextLink className="m2-button" url={p.buttonUrl} ctx={ctx}>{p.buttonLabel}</TextLink>}</div><Image mediaId={p.mediaId} alt="" ctx={ctx}/></div>,
- services:({p,ctx})=><div id="services" className="m2-cards">{p.items?pairLines(p.items).slice(0,p.count??12).map(([a,b],i)=><article key={i}><h3>{a}</h3><p>{b}</p></article>):(ctx.categories??[]).slice(0,p.count??12).map(c=><article key={c.id}><h3>{c.name}</h3><ul>{(c.topics??[]).map(t=><li key={t.id}><TextLink url={'/services/'+t.id} ctx={ctx}>{t.name}</TextLink></li>)}</ul></article>)}</div>,
+ services:({p,ctx})=><div id="services" className="m2-cards">{readItems('services',p).length?readItems('services',p).slice(0,p.count??12).map(item=><article key={item.id}><Image mediaId={item.mediaId} alt={item.title} ctx={ctx}/><h3><TextLink url={item.url} ctx={ctx}>{item.title}</TextLink></h3><p>{item.text}</p></article>):(ctx.categories??[]).slice(0,p.count??12).map(c=><article key={c.id}><h3>{c.name}</h3><ul>{(c.topics??[]).map(t=><li key={t.id}><TextLink url={'/services/'+t.id} ctx={ctx}>{t.name}</TextLink></li>)}</ul></article>)}</div>,
  product_grid:({p,ctx})=><section className="m2-cards">{(ctx.assessments??[]).slice(0,p.count??12).map(a=><article key={a.id}><TextLink url={'/shop/'+a.id} ctx={ctx}>{a.title}</TextLink><p>{a.price?.toLocaleString('fa-IR')} {a.currency}</p></article>)}</section>,
- faq:({p})=><div>{pairLines(p.items).map(([a,b],i)=><details key={i} className="m2-faq"><summary>{a}</summary><p>{b}</p></details>)}</div>,
+ faq:({p})=><div>{readItems('faq',p).map(item=><details key={item.id} className="m2-faq"><summary>{item.title}</summary><p>{item.text}</p></details>)}</div>,
  contact_cta:({p,ctx})=><div id="contact"><h2>{p.title}</h2><p>{p.text}</p><TextLink className="m2-button" url={p.buttonUrl} ctx={ctx}>{p.buttonLabel}</TextLink></div>,
  button:({p,ctx})=><TextLink className="m2-button" url={p.url} ctx={ctx}>{p.text}</TextLink>,
  image:({p,ctx})=><Image mediaId={p.mediaId} alt={p.alt} ctx={ctx}/>,
  logo:({p,ctx})=>{const id=p.mediaId||ctx.siteOptions?.logoMediaId;return <TextLink url="/" ctx={ctx}><Image mediaId={id} alt={ctx.siteOptions?.name||p.text||ctx.site?.title} width={p.width} ctx={ctx}/>{!ctx.media?.[id]&&<strong>{ctx.siteOptions?.name||p.text||ctx.site?.title}</strong>}</TextLink>},
- menu:({p,ctx,bp})=>p.menuId?<MenuTree items={(ctx.menus??[]).find(m=>m.id===(p.menuId==='primary'?(ctx.primaryMenu??(ctx.menus??[]).find(m=>m.id==='primary')?.id??'main'):(ctx.layoutKind==='header'&&p.menuId==='main'&&ctx.primaryMenu?ctx.primaryMenu:p.menuId)))?.items??[]} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp} p={p}/>:<Links items={p.items} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp} p={p}/>,
+ menu:({p,ctx,bp})=>p.menuId?<MenuTree items={(ctx.menus??[]).find(m=>m.id===(p.menuId==='primary'?(ctx.primaryMenu??(ctx.menus??[]).find(m=>m.id==='primary')?.id??'main'):(ctx.layoutKind==='header'&&p.menuId==='main'&&ctx.primaryMenu?ctx.primaryMenu:p.menuId)))?.items??[]} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp} p={p}/>:<Links items={readItems('menu',p)} ctx={ctx} mobileDrawer={p.mobileDrawer} bp={bp} p={p}/>,
  contact:({p})=><p>{p.text}</p>,
- social:({p,ctx,bp})=><Links items={p.items} ctx={ctx} bp={bp}/>,
+
  account:({p,ctx})=>ctx.login?<a className="m2-button" href={ctx.login}>{ctx.account?.authenticated?ctx.account.name:p.label}</a>:<span>{p.label}</span>,
  copyright:({p,ctx})=><p>{(p.text??'').replaceAll('{year}',String(new Date().getFullYear())).replaceAll('{site_name}',ctx.site?.title??'')}</p>,
  cart:({p,ctx})=><TextLink url="/shop" ctx={ctx}>{p.label}</TextLink>,
@@ -63,8 +64,14 @@ function nodeStyle(n,bp,ctx){
  if(n.type==='row'&&s.display==='flex'){out.display='flex';out.flexDirection=s.direction??'row';out.flexWrap=s.wrap??'wrap';}
  for(const k of ['paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft','borderWidth','borderColor','borderStyle','letterSpacing','fontStyle','textAlign','textTransform','zIndex','position','top','overflow'])if(s[k]!==undefined)out[k]=s[k];
  if(s.widthPercent!==undefined)out.width=s.widthPercent+'%';
- if(s.fontFamily&&s.fontFamily!=='inherit')out.fontFamily=s.fontFamily;
- if(s.lineHeight!==undefined){out.lineHeight=s.lineHeight/100;out['--m2-line-height']=s.lineHeight/100;}
+ if(s.fontFamily&&s.fontFamily!=='inherit')out.fontFamily=s.fontFamily==='site'?'var(--m2-site-font,Tahoma,sans-serif)':s.fontFamily;
+ if(s.fontSize!==undefined&&s.fontSize>0){out.fontSize=s.fontSizeUnit==='rem'||s.fontSizeUnit==='em'?String(s.fontSize/10)+s.fontSizeUnit:s.fontSizeUnit==='vw'?String(s.fontSize/10)+'vw':s.fontSize+'px';out['--m2-explicit-font-size']=out.fontSize;}
+ if(s.lineHeight!==undefined){out.lineHeight=s.lineHeightUnit==='px'?s.lineHeight+'px':s.lineHeight/100;out['--m2-line-height']=out.lineHeight;}
+ if(s.wordSpacing!==undefined)out.wordSpacing=s.wordSpacing;
+ if(s.textDecoration!==undefined)out.textDecoration=s.textDecoration;
+ if(s.textStrokeWidth!==undefined){out.WebkitTextStrokeWidth=s.textStrokeWidth+'px';out.WebkitTextStrokeColor=s.textStrokeColor||'currentColor';}
+ if(s.textShadow&&s.textShadow!=='none')out.textShadow={soft:'0 1px 3px #0003',medium:'1px 2px 5px #0006',strong:'2px 3px 8px #0009'}[s.textShadow];
+ for(const [key,name] of [['hoverColor','--m2-hover-color'],['hoverBackground','--m2-hover-bg'],['hoverBorderColor','--m2-hover-border']])if(s[key])out[name]=s[key];
  if(s.opacity!==undefined)out.opacity=s.opacity/100;
  if(s.shadow&&s.shadow!=='none')out.boxShadow={soft:'0 4px 18px #173b3220',medium:'0 8px 32px #173b3233',strong:'0 14px 45px #173b3255'}[s.shadow];
  if(s.backgroundType==='gradient')out.backgroundImage='linear-gradient('+(s.gradientAngle??135)+'deg,'+(s.background||'#edf7f4')+','+(s.backgroundColor2||'#d8ede8')+')';
@@ -73,31 +80,31 @@ function nodeStyle(n,bp,ctx){
  if(s.shapeTop&&s.shapeTop!=='none'||s.shapeBottom&&s.shapeBottom!=='none')out.position='relative';
  return out;
 }
-function Node({node:n,ctx,bp,onSelect,selected}){
+function Node({node:n,ctx,bp,onSelect,selected,onInsert,onDropNode}){
  if(n.visibility?.[bp]===false)return null;
  const widget=registry.widgets[n.type];if(!widget)return null;
  const p={...Object.fromEntries(Object.entries(widget.fields).map(([k,v])=>[k,v.default])),...n.props};
- const Render=Renderers[n.type],s=styleAt(n,bp);
- return <div data-node={n.id} data-widget={n.type} className={'m2-node m2-'+n.type+(selected===n.id?' m2-selected':'')} style={nodeStyle(n,bp,ctx)} id={s.anchor&&/^[a-zA-Z][a-zA-Z0-9_-]{0,80}$/.test(s.anchor)?s.anchor:undefined} data-motion={onSelect?'none':s.motion} data-hover={s.hoverEffect} onClick={onSelect?e=>{e.preventDefault();e.stopPropagation();onSelect(n.id)}:undefined}>
- {s.shapeTop&&<Shape type={s.shapeTop} color={s.shapeColor} height={s.shapeHeight} top/>}{Render?<Render p={p} ctx={ctx} bp={bp}/>:!widget.container&&<ProWidget type={n.type} p={p} ctx={ctx} bp={bp} hrefFor={hrefFor} editing={!!onSelect}/>}
- {n.children.map(c=><Node key={c.id} node={c} ctx={ctx} bp={bp} onSelect={onSelect} selected={selected}/>)}{s.shapeBottom&&<Shape type={s.shapeBottom} color={s.shapeColor} height={s.shapeHeight}/>}
+ const Render=Renderers[n.type],s=styleAt(n,bp);const nodeCtx={...ctx,nodeId:n.id};
+ return <div data-node={n.id} data-widget={n.type} className={'m2-node m2-'+n.type+(selected===n.id?' m2-selected':'')} style={nodeStyle(n,bp,ctx)} id={s.anchor&&/^[a-zA-Z][a-zA-Z0-9_-]{0,80}$/.test(s.anchor)?s.anchor:undefined} data-motion={onSelect?'none':s.motion} data-hover={s.hoverEffect} data-hover-color={s.hoverColor?'true':undefined} data-hover-background={s.hoverBackground?'true':undefined} data-hover-border={s.hoverBorderColor?'true':undefined} onClick={onSelect?e=>{e.preventDefault();e.stopPropagation();onSelect(n.id)}:undefined}>
+ {s.shapeTop&&<Shape type={s.shapeTop} color={s.shapeColor} height={s.shapeHeight} top/>}{Render?<Render p={p} ctx={nodeCtx} bp={bp}/>:!widget.container&&<ProWidget type={n.type} p={p} ctx={nodeCtx} bp={bp} hrefFor={hrefFor} editing={!!onSelect}/>}
+ {n.children.map(c=><Node key={c.id} node={c} ctx={ctx} bp={bp} onSelect={onSelect} selected={selected} onInsert={onInsert} onDropNode={onDropNode}/>)}{onInsert&&widget.container&&n.type!=='row'&&!n.children.length&&<button type="button" className="studio-empty-container" aria-label="افزودن عنصر به این بخش" onClick={e=>{e.preventDefault();e.stopPropagation();onInsert(n.id)}} onDragOver={e=>e.preventDefault()} onDrop={e=>onDropNode?.(n.id,null,e)}>＋</button>}{s.shapeBottom&&<Shape type={s.shapeBottom} color={s.shapeColor} height={s.shapeHeight}/>}
  </div>;
 }
-export function DocumentRenderer({document:doc,context={},width,onSelect,selected}){
+export function DocumentRenderer({document:doc,context={},width,onSelect,selected,onInsert,onDropNode}){
  const ref=useRef(null),[measured,setMeasured]=useState(width??1024);
  useLayoutEffect(()=>{if(width!==undefined){setMeasured(width);return;}const el=ref.current;if(!el)return;const ro=new ResizeObserver(([entry])=>setMeasured(entry.contentRect.width));ro.observe(el);return()=>ro.disconnect();},[width]);
  try{validateDocument(doc);}catch{return <p role="alert">سند نامعتبر است.</p>;}
  const bp=bpFor(width??measured,context?.theme);
  return <div ref={ref} dir="rtl" data-breakpoint={bp} data-kind={doc.kind} className="m2-document" style={{...themeStyle(context.theme),...(doc.settings.background?{backgroundColor:doc.settings.background}:{})}}>
- <div className="m2-doc-inner" style={{maxWidth:doc.settings.layoutFullWidth?'none':doc.settings.contentWidth??1180}}>{doc.nodes.map(n=><Node key={n.id} node={n} ctx={context} bp={bp} onSelect={onSelect} selected={selected}/>)}</div></div>;
+ <div className="m2-doc-inner" style={{maxWidth:doc.settings.layoutFullWidth?'none':doc.settings.contentWidth??1180}}>{doc.nodes.map(n=><Node key={n.id} node={n} ctx={context} bp={bp} onSelect={onSelect} selected={selected} onInsert={onInsert} onDropNode={onDropNode}/>)}</div></div>;
 }
-export function LayoutRenderer({document:doc,context,width,onSelect,selected}){
+export function LayoutRenderer({document:doc,context,width,onSelect,selected,onInsert,onDropNode}){
  const ref=useRef(null),[measured,setMeasured]=useState(width??1024);
  useLayoutEffect(()=>{if(width!==undefined){setMeasured(width);return;}if(!ref.current)return;const ro=new ResizeObserver(([entry])=>setMeasured(entry.contentRect.width));ro.observe(ref.current);return()=>ro.disconnect();},[width]);
  if(!doc)return null;
  const bp=bpFor(width??measured,context?.theme);
  const sticky=doc.kind==='header'&&doc.settings.sticky&&(bp==='desktop'||(bp==='tablet'&&(doc.settings.stickyTablet??true))||(bp==='mobile'&&doc.settings.stickyMobile));
- return <div ref={ref} className={'m2-layout'+(sticky?' m2-sticky':'')} data-sticky={sticky?'yes':'no'} style={sticky?{top:doc.settings.stickyOffset??0}:undefined}><DocumentRenderer document={doc} context={{...context,layoutKind:doc.kind}} width={width??measured} onSelect={onSelect} selected={selected}/></div>;
+ return <div ref={ref} className={'m2-layout'+(sticky?' m2-sticky':'')} data-sticky={sticky?'yes':'no'} style={sticky?{top:doc.settings.stickyOffset??0}:undefined}><DocumentRenderer document={doc} context={{...context,layoutKind:doc.kind}} width={width??measured} onSelect={onSelect} selected={selected} onInsert={onInsert} onDropNode={onDropNode}/></div>;
 }
 export function RuntimeDesign({design,page='home',layoutPage=page,context={},width,headerFallback=null,footerFallback=null,pageFallback=null}){
  const docs=design?.documents??[];

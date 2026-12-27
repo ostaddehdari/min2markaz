@@ -9,6 +9,11 @@ const keys=(obj,allowed)=>{ok(map(obj),'Expected object');for(const k of Object.
 export const isSlug=v=>typeof v==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)&&v.length<=80;
 export const safeUrl=v=>typeof v==='string'&&v.length<=1000&&!/[\\\x00-\x20\x7f]/.test(v)&&(/^(?:#[A-Za-z0-9_-]+|\/(?!\/)[A-Za-z0-9/_-]*(?:#[A-Za-z0-9_-]+)?)$/.test(v)||/^https?:\/\/[A-Za-z0-9][^\s]*$/i.test(v));
 export function validateValue(v,def){
+ if(def.type==='repeater'){
+  if(!Array.isArray(v)||v.length>def.max)return false;
+  const ids=new Set();
+  return v.every(item=>item&&typeof item==='object'&&!Array.isArray(item)&&typeof item.id==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(item.id)&&!ids.has(item.id)&&!!ids.add(item.id)&&Object.keys(item).every(k=>k==='id'||own(def.fields,k)&&validateValue(item[k],def.fields[k])));
+ }
  if(def.type==='text')return typeof v==='string'&&v.length<=10000;
  if(def.type==='url')return v===''||safeUrl(v);
  if(def.type==='media')return v===''||typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(v);
@@ -43,11 +48,11 @@ export function validateDocument(doc){
  }
  visit(doc.nodes,null,0);return doc;
 }
-export const defaults=defs=>Object.fromEntries(Object.entries(defs).map(([k,v])=>[k,v.default]));
+export const defaults=defs=>Object.fromEntries(Object.entries(defs).filter(([,v])=>v.type!=='repeater').map(([k,v])=>[k,v.default]));
 export const newId=()=>globalThis.crypto.randomUUID();
 export function makeNode(type,props={},children=[]){ok(own(registry.widgets,type),'Unknown widget');return {id:newId(),type,props:{...defaults(registry.widgets[type].fields),...props},style:{},responsive:{},visibility:{},children};}
 export function newDocument(kind='page'){ok(kinds.includes(kind),'Bad kind');return {product:'mind2-document',schemaVersion:1,kind,settings:{...defaults(registry.settings)},conditions:[],nodes:kind==='page'?[makeNode('section',{},[makeNode('heading')])]:[makeNode('row',{},[makeNode('column',{},[makeNode(kind==='header'?'logo':'copyright')])])]};}
-export function nodeMedia(doc){let found=new Set();function walk(nodes){for(const n of nodes){for(const [k,v] of Object.entries(n.props))if(v&&registry.widgets[n.type]?.fields[k]?.type==='media')found.add(v);for(const st of [n.style,...Object.values(n.responsive??{})])for(const [k,v] of Object.entries(st))if(v&&registry.styles[k]?.type==='media')found.add(v);walk(n.children);}}walk(doc.nodes);return [...found];}
+export function nodeMedia(doc){const found=new Set();function collect(values,defs){for(const [k,v] of Object.entries(values??{})){const def=defs[k];if(v&&def?.type==='media')found.add(v);if(def?.type==='repeater'&&Array.isArray(v))for(const item of v)collect(item,def.fields);}}function walk(nodes){for(const n of nodes){collect(n.props,registry.widgets[n.type]?.fields??{});collect(n.style,registry.styles);for(const st of Object.values(n.responsive??{}))collect(st,registry.styles);walk(n.children);}}walk(doc.nodes);return [...found];}
 export const bpFor=(width,theme)=>width<(theme?.mobile??768)?'mobile':width<(theme?.tablet??1024)?'tablet':'desktop';
 export const styleAt=(n,bp)=>({...n.style,...(bp==='desktop'?{}:n.responsive?.[bp])});
 export function matchesConditions(doc,page){const cs=doc.conditions??[];const matches=c=>c.scope==='entire_site'||c.scope==='page'&&c.value===page;if(cs.some(c=>c.exclude&&matches(c)))return false;const includes=cs.filter(c=>!c.exclude);return !includes.length||includes.some(matches);}
