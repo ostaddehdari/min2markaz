@@ -2,7 +2,7 @@
   "version": 1,
   "widgets": {
     "section": {
-      "label": "بخش",
+      "label": "کانتینر",
       "container": true,
       "fields": {}
     },
@@ -210,6 +210,51 @@
         "menuId": {
           "type": "text",
           "default": ""
+        },
+        "orientation": {
+          "type": "enum",
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        "drawerAt": {
+          "type": "enum",
+          "values": [
+            "tablet",
+            "mobile",
+            "never"
+          ],
+          "default": "tablet"
+        },
+        "itemGap": {
+          "type": "integer",
+          "min": 0,
+          "max": 80,
+          "default": 16
+        },
+        "itemPadding": {
+          "type": "integer",
+          "min": 0,
+          "max": 40,
+          "default": 6
+        },
+        "indicator": {
+          "type": "enum",
+          "values": [
+            "none",
+            "underline"
+          ],
+          "default": "underline"
+        },
+        "drawerSide": {
+          "type": "enum",
+          "values": [
+            "right",
+            "left"
+          ],
+          "default": "right"
         }
       }
     },
@@ -325,6 +370,249 @@
           "default": "درباره مرکز"
         }
       }
+    },
+    "slider": {
+      "label": "اسلایدر تصویر و متن",
+      "container": false,
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "با آرامش، قدم بعدی را بردارید"
+        },
+        "text": {
+          "type": "text",
+          "default": "برای شروع گفت‌وگو همراه شما هستیم."
+        },
+        "mediaId": {
+          "type": "media",
+          "default": ""
+        },
+        "items": {
+          "type": "text",
+          "default": "آرامش در کنار شما|رزرو جلسه مشاوره\nشناخت بهتر خود|همراهی مشاوران مرکز"
+        },
+        "buttonLabel": {
+          "type": "text",
+          "default": "رزرو نوبت"
+        },
+        "buttonUrl": {
+          "type": "url",
+          "default": "/book"
+        },
+        "imagePosition": {
+          "type": "enum",
+          "values": [
+            "start",
+            "end",
+            "full"
+          ],
+          "default": "end"
+        },
+        "mediaId2": {
+          "type": "media",
+          "default": ""
+        },
+        "mediaId3": {
+          "type": "media",
+          "default": ""
+        },
+        "height": {
+          "type": "integer",
+          "min": 240,
+          "max": 900,
+          "default": 440
+        },
+        "autoPlay": {
+          "type": "boolean",
+          "default": false
+        },
+        "interval": {
+          "type": "integer",
+          "min": 2,
+          "max": 15,
+          "default": 5
+        }
+      }
+    },
+    "icon_box": {
+      "label": "کارت آیکون",
+      "container": false,
+      "fields": {
+        "icon": {
+          "type": "enum",
+          "values": [
+            "heart",
+            "star",
+            "check",
+            "phone",
+            "clock",
+            "user",
+            "book",
+            "shield"
+          ],
+          "default": "heart"
+        },
+        "title": {
+          "type": "text",
+          "default": "همراه شما"
+        },
+        "text": {
+          "type": "text",
+          "default": "توضیح خدمت"
+        },
+        "url": {
+          "type": "url",
+          "default": ""
+        }
+      }
+    },
+    "counter": {
+      "label": "شمارنده",
+      "container": false,
+      "fields": {
+        "number": {
+          "type": "integer",
+          "min": 0,
+          "max": 1000000,
+          "default": 100
+        },
+        "suffix": {
+          "type": "text",
+          "default": "+"
+        },
+        "title": {
+          "type": "text",
+          "default": "تجربه همراهی"
+        }
+      }
+    },
+    "progress": {
+      "label": "نوار پیشرفت",
+      "container": false,
+      "fields": {
+        "value": {
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "default": 75
+        },
+        "title": {
+          "type": "text",
+          "default": "پیشرفت"
+        }
+      }
+    },
+    "tabs": {
+      "label": "زبانه‌ها",
+      "container": false,
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": "معرفی|توضیحات\nخدمات|توضیحات خدمات"
+        }
+      }
+    },
+    "testimonials": {
+      "label": "نقل قول",
+      "container": false,
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": "نمونه متن|نام نویسنده"
+        }
+      }
+    },
+    "gallery": {
+      "label": "گالری تصویر",
+      "container": false,
+      "fields": {
+        "mediaId": {
+          "type": "media",
+          "default": ""
+        },
+        "mediaId2": {
+          "type": "media",
+          "default": ""
+        },
+        "mediaId3": {
+          "type": "media",
+          "default": ""
+        },
+        "columns": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "default": 3
+        }
+      }
+    },
+    "table": {
+      "label": "جدول",
+      "container": false,
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": "عنوان|توضیح\nخدمت|اطلاعات"
+        }
+      }
+    },
+    "chart": {
+      "label": "نمودار میله‌ای",
+      "container": false,
+      "fields": {
+        "title": {
+          "type": "text",
+          "default": "نمودار نمونه"
+        },
+        "items": {
+          "type": "text",
+          "default": "الف|40\nب|70\nج|55"
+        }
+      }
+    },
+    "price_list": {
+      "label": "فهرست تعرفه",
+      "container": false,
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": "خدمت اول|تماس بگیرید\nخدمت دوم|تماس بگیرید"
+        }
+      }
+    },
+    "alert": {
+      "label": "پیام اطلاع‌رسانی",
+      "container": false,
+      "fields": {
+        "text": {
+          "type": "text",
+          "default": "اطلاعیه مرکز"
+        }
+      }
+    },
+    "video": {
+      "label": "ویدئو",
+      "container": false,
+      "fields": {
+        "url": {
+          "type": "url",
+          "default": ""
+        },
+        "title": {
+          "type": "text",
+          "default": "ویدئو"
+        }
+      }
+    },
+    "icon_list": {
+      "label": "فهرست آیکون‌دار",
+      "container": false,
+      "fields": {
+        "items": {
+          "type": "text",
+          "default": "خدمت اول|/services\nرزرو|/book"
+        }
+      }
     }
   },
   "styles": {
@@ -435,6 +723,298 @@
       "min": 1,
       "max": 12,
       "default": 2
+    },
+    "backgroundType": {
+      "type": "enum",
+      "values": [
+        "solid",
+        "gradient",
+        "image"
+      ],
+      "default": "solid"
+    },
+    "backgroundColor2": {
+      "type": "color",
+      "default": "#d8ede8"
+    },
+    "gradientAngle": {
+      "type": "integer",
+      "min": 0,
+      "max": 360,
+      "default": 135
+    },
+    "backgroundMediaId": {
+      "type": "media",
+      "default": ""
+    },
+    "backgroundSize": {
+      "type": "enum",
+      "values": [
+        "cover",
+        "contain",
+        "auto"
+      ],
+      "default": "cover"
+    },
+    "backgroundPosition": {
+      "type": "enum",
+      "values": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "center"
+    },
+    "fontFamily": {
+      "type": "enum",
+      "values": [
+        "inherit",
+        "Tahoma",
+        "Arial",
+        "system-ui",
+        "serif",
+        "monospace"
+      ],
+      "default": "inherit"
+    },
+    "lineHeight": {
+      "type": "integer",
+      "min": 100,
+      "max": 300,
+      "default": 170
+    },
+    "letterSpacing": {
+      "type": "integer",
+      "min": -4,
+      "max": 24,
+      "default": 0
+    },
+    "textAlign": {
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "justify"
+      ],
+      "default": "start"
+    },
+    "textTransform": {
+      "type": "enum",
+      "values": [
+        "none",
+        "uppercase",
+        "lowercase",
+        "capitalize"
+      ],
+      "default": "none"
+    },
+    "fontStyle": {
+      "type": "enum",
+      "values": [
+        "normal",
+        "italic"
+      ],
+      "default": "normal"
+    },
+    "paddingTop": {
+      "type": "integer",
+      "min": 0,
+      "max": 200,
+      "default": 0
+    },
+    "paddingRight": {
+      "type": "integer",
+      "min": 0,
+      "max": 200,
+      "default": 0
+    },
+    "paddingBottom": {
+      "type": "integer",
+      "min": 0,
+      "max": 200,
+      "default": 0
+    },
+    "paddingLeft": {
+      "type": "integer",
+      "min": 0,
+      "max": 200,
+      "default": 0
+    },
+    "marginTop": {
+      "type": "integer",
+      "min": -100,
+      "max": 200,
+      "default": 0
+    },
+    "marginRight": {
+      "type": "integer",
+      "min": -100,
+      "max": 200,
+      "default": 0
+    },
+    "marginBottom": {
+      "type": "integer",
+      "min": -100,
+      "max": 200,
+      "default": 0
+    },
+    "marginLeft": {
+      "type": "integer",
+      "min": -100,
+      "max": 200,
+      "default": 0
+    },
+    "widthPercent": {
+      "type": "integer",
+      "min": 10,
+      "max": 100,
+      "default": 100
+    },
+    "borderWidth": {
+      "type": "integer",
+      "min": 0,
+      "max": 24,
+      "default": 0
+    },
+    "borderColor": {
+      "type": "color",
+      "default": "#cbd9d7"
+    },
+    "borderStyle": {
+      "type": "enum",
+      "values": [
+        "solid",
+        "dashed",
+        "dotted"
+      ],
+      "default": "solid"
+    },
+    "shadow": {
+      "type": "enum",
+      "values": [
+        "none",
+        "soft",
+        "medium",
+        "strong"
+      ],
+      "default": "none"
+    },
+    "opacity": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    "zIndex": {
+      "type": "integer",
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    "position": {
+      "type": "enum",
+      "values": [
+        "relative",
+        "sticky",
+        "static"
+      ],
+      "default": "relative"
+    },
+    "top": {
+      "type": "integer",
+      "min": 0,
+      "max": 180,
+      "default": 0
+    },
+    "overflow": {
+      "type": "enum",
+      "values": [
+        "visible",
+        "hidden",
+        "auto"
+      ],
+      "default": "visible"
+    },
+    "shapeTop": {
+      "type": "enum",
+      "values": [
+        "none",
+        "wave",
+        "slope",
+        "arc",
+        "peaks",
+        "steps"
+      ],
+      "default": "none"
+    },
+    "shapeBottom": {
+      "type": "enum",
+      "values": [
+        "none",
+        "wave",
+        "slope",
+        "arc",
+        "peaks",
+        "steps"
+      ],
+      "default": "none"
+    },
+    "shapeColor": {
+      "type": "color",
+      "default": "#ffffff"
+    },
+    "shapeHeight": {
+      "type": "integer",
+      "min": 8,
+      "max": 220,
+      "default": 55
+    },
+    "motion": {
+      "type": "enum",
+      "values": [
+        "none",
+        "fade",
+        "rise",
+        "slide",
+        "zoom",
+        "rotate"
+      ],
+      "default": "none"
+    },
+    "motionDuration": {
+      "type": "integer",
+      "min": 100,
+      "max": 5000,
+      "default": 700
+    },
+    "motionDelay": {
+      "type": "integer",
+      "min": 0,
+      "max": 5000,
+      "default": 0
+    },
+    "hoverEffect": {
+      "type": "enum",
+      "values": [
+        "none",
+        "lift",
+        "scale",
+        "glow"
+      ],
+      "default": "none"
+    },
+    "anchor": {
+      "type": "text",
+      "default": ""
+    },
+    "columnSpan": {
+      "type": "integer",
+      "min": 1,
+      "max": 12,
+      "default": 12
     }
   },
   "settings": {
@@ -460,6 +1040,24 @@
     },
     "background": {
       "type": "color",
+      "default": ""
+    },
+    "stickyTablet": {
+      "type": "boolean",
+      "default": true
+    },
+    "stickyOffset": {
+      "type": "integer",
+      "min": 0,
+      "max": 120,
+      "default": 0
+    },
+    "layoutFullWidth": {
+      "type": "boolean",
+      "default": false
+    },
+    "libraries": {
+      "type": "text",
       "default": ""
     }
   }

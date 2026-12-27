@@ -96,7 +96,9 @@ class BuilderController extends Controller
  }
  public function publicMedia(string $slug,string $media){
   $site=CentreSite::query()->publiclyVisible()->where('slug',$slug)->firstOrFail();
-  $design=$this->library->published($site);abort_unless(in_array($media,$design['media'],true),404);
+  $design=$this->library->published($site);$options=app(\App\Services\Mind2\SiteDesignOptions::class)->published($site);
+  $allowed=array_values(array_unique(array_filter(array_merge($design['media']??[],[$options['site']['logoMediaId']??null]))));
+  abort_unless(in_array($media,$allowed,true),404);
   $m=$site->media()->findOrFail($media);
   return Storage::disk('local')->response($m->path,basename($m->path),['Content-Type'=>$m->mime,'X-Content-Type-Options'=>'nosniff','Cache-Control'=>'no-store'],'inline');
  }

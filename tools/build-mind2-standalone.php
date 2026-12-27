@@ -13,7 +13,8 @@ try{
  $collect=function(string $key)use(&$collect,&$selected,&$files,$manifest){if(isset($selected[$key]))return;$chunk=$manifest[$key]??throw new RuntimeException('Missing runtime chunk');$selected[$key]=$chunk;foreach(array_merge([$chunk['file']],$chunk['css']??[],$chunk['assets']??[]) as $file)$files[$file]=true;foreach(array_merge($chunk['imports']??[],$chunk['dynamicImports']??[]) as $import)$collect($import);};
  $collect('resources/mind2-builder/frontend/main.jsx');
  foreach(array_keys($files) as $f){if(!preg_match('~^[a-zA-Z0-9_./-]+$~D',$f)||str_contains($f,'..'))throw new RuntimeException('Invalid asset');$target=$stage.'/public/mind2-build/'.$f;if(!is_dir(dirname($target)))mkdir(dirname($target),0755,true);copy($root.'/public/mind2-build/'.$f,$target);}
- file_put_contents($stage.'/public/mind2-build/manifest.json',json_encode($selected,JSON_THROW_ON_ERROR));file_put_contents($stage.'/runtime-template.json','{"format":1,"runtimeVersion":"1.0.0"}');
+ copy($root.'/resources/mind2-builder/frontend/site-settings-runtime.js',$stage.'/public/mind2-build/assets/site-settings-runtime-v1.0.5.js');
+ file_put_contents($stage.'/public/mind2-build/manifest.json',json_encode($selected,JSON_THROW_ON_ERROR));file_put_contents($stage.'/runtime-template.json','{"format":1,"runtimeVersion":"1.0.5"}');
  passthru('composer install --no-dev --no-scripts --prefer-dist --no-interaction --optimize-autoloader --working-dir='.escapeshellarg($stage),$code);if($code!==0)throw new RuntimeException('Composer failed');
  if(!is_dir(dirname($output)))mkdir(dirname($output),0755,true);
  $zip=new ZipArchive;if($zip->open($output,ZipArchive::CREATE|ZipArchive::OVERWRITE)!==true)throw new RuntimeException('ZIP creation failed');

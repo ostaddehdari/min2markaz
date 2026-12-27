@@ -32,7 +32,10 @@ final class SiteDeliveryController extends Controller{
  }
  public function previewData(Request $r,Centre $centre,int $site){
   $s=$this->owned($r,$centre,$site);
-  return response()->json(['site'=>$s->publicSettings(),'design'=>$this->delivery->preview($s),'options'=>app(SiteDesignOptions::class)->get($s)['options'],'categories'=>[],'assessments'=>[],'counselors'=>[],'branches'=>[]])->header('Cache-Control','private,no-store');
+  $options=app(SiteDesignOptions::class)->get($s)['options'];$siteInfo=$s->publicSettings();
+  if(trim((string)($options['site']['name']??''))!=='')$siteInfo['title']=$options['site']['name'];
+  if(trim((string)($options['site']['description']??''))!=='')$siteInfo['description']=$options['site']['description'];
+  return response()->json(['site'=>$siteInfo,'design'=>$this->delivery->preview($s),'options'=>$options,'categories'=>[],'assessments'=>[],'counselors'=>[],'branches'=>[]])->header('Cache-Control','private,no-store');
  }
  public function publish(Request $r,Centre $centre,int $site){
   $s=$this->owned($r,$centre,$site);$d=$r->validate(['versions'=>'required|array|min:1|max:100','versions.*'=>'required|integer|min:1']);

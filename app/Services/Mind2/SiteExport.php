@@ -12,14 +12,18 @@ final class SiteExport{
   $path=tempnam(storage_path('app/private'),'mind2-export-');abort_unless($path&&copy($template,$path),500);chmod($path,0600);$zip=new ZipArchive;
   try{
    abort_unless($zip->open($path)===true,500);abort_unless(json_decode($zip->getFromName('runtime-template.json')?:'{}',true)['format']??false,503);
+   $options=app(SiteDesignOptions::class)->published($site);
+   $mediaIds=array_values(array_unique(array_filter(array_merge($design['media']??[],[$options['site']['logoMediaId']??null]))));
    $media=[];$total=0;
-   foreach($site->media()->whereIn('id',$design['media'])->get() as $m){
+   foreach($site->media()->whereIn('id',$mediaIds)->get() as $m){
     abort_unless(preg_match('/^[a-f0-9-]{36}$/D',$m->id)&&in_array($m->mime,['image/png','image/jpeg','image/gif','image/webp'],true),409);
     $disk=Storage::disk('local');abort_unless($disk->exists($m->path)&&$disk->size($m->path)<=5242880,409);$total+=$disk->size($m->path);abort_if($total>104857600,422);
     $zip->addFromString('media/'.$m->id,$disk->get($m->path));$media[$m->id]=$m->mime;
    }
-   abort_unless(count($media)===count($design['media']),409);
-   $json=['format'=>1,'runtimeVersion'=>'1.0.0','slug'=>$site->slug,'parentBase'=>$base,'site'=>$site->publicSettings(),'design'=>$design,'options'=>app(SiteDesignOptions::class)->published($site),'media'=>(object)$media];
+   abort_unless(count($media)===count($mediaIds),409);
+   $libs=app(LocalLibraries::class);foreach(($options['site']['libraries']??[]) as $selection){$entry=$libs->entry($selection['id']);if(!$entry)continue;$file=$libs->path($site,$entry);$disk=Storage::disk('local');if($disk->exists($file))$zip->addFromString('public/mind2-libraries/'.$entry['id'].'.'.$entry['kind'],$disk->get($file));}
+   $siteInfo=$site->publicSettings();if(trim((string)($options['site']['name']??''))!=='')$siteInfo['title']=$options['site']['name'];if(trim((string)($options['site']['description']??''))!=='')$siteInfo['description']=$options['site']['description'];
+   $json=['format'=>1,'runtimeVersion'=>'1.0.5','slug'=>$site->slug,'parentBase'=>$base,'site'=>$siteInfo,'design'=>$design,'options'=>$options,'media'=>(object)$media];
    $zip->addFromString('site.json',json_encode($json,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
    $zip->addFromString('SETUP-KEY.txt',bin2hex(random_bytes(32))."\n");
    abort_unless($zip->close(),500);abort_unless($zip->open($path)===true,500);
