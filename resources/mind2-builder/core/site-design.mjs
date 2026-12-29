@@ -1,5 +1,5 @@
 import {isSlug,safeUrl} from './schema.mjs';
-export const defaultOptions=()=>({theme:{primary:'#125f5b',background:'#f4f8f7',text:'#183637',font:'Tahoma',fontSize:16,mobile:768,tablet:1024},menus:[]});
+export const defaultOptions=()=>({theme:{primary:'#08679d',background:'#f5f9fc',text:'#1e2a5a',font:'Tahoma',fontSize:16,mobile:768,tablet:1024},menus:[]});
 export const widthsFor=theme=>({desktop:Math.max(1200,(theme?.tablet??1024)+40),tablet:Math.floor(((theme?.mobile??768)+(theme?.tablet??1024))/2),mobile:390});
 export function menuTree(items){
  if(!Array.isArray(items)||items.length>100)throw Error('Invalid menu');
