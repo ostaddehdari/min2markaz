@@ -47,9 +47,9 @@ const Renderers={
  assessments:({p,ctx})=><section><h2>{p.title}</h2><div className="m2-cards">{(ctx.assessments??[]).map(a=><article key={a.id}><h3><TextLink url={'/shop/'+a.id} ctx={ctx}>{a.title}</TextLink></h3><p>{a.description}</p><p>{a.price?.toLocaleString('fa-IR')} {a.currency}</p></article>)}</div>{!ctx.assessments?.length&&<p>آزمونی منتشر نشده است.</p>}</section>,
  booking:({p,ctx})=><TextLink className="m2-button" url="/book" ctx={ctx}>{p.title}</TextLink>
 };
-function nodeStyle(n,bp){
- const s=styleAt(n,bp),out={};
- for(const [k,to] of Object.entries({background:'backgroundColor',color:'color',radius:'borderRadius',fontSize:'fontSize',fontWeight:'fontWeight',padding:'padding',margin:'margin',gap:'gap',minHeight:'minHeight',maxWidth:'maxWidth'}))if(s[k]!==undefined&&s[k]!==''&&!(k==='fontSize'&&s[k]===0)&&!(k==='maxWidth'&&s[k]===0))out[to]=s[k];
+function nodeStyle(n,bp,theme){
+ const s=styleAt(n,bp),out={},palette=theme?.paletteMap??{};
+ for(const [k,to] of Object.entries({background:'backgroundColor',color:'color',radius:'borderRadius',fontSize:'fontSize',fontWeight:'fontWeight',padding:'padding',margin:'margin',gap:'gap',minHeight:'minHeight',maxWidth:'maxWidth'})){let value=s[k];if((k==='background'||k==='color')&&typeof value==='string')value=palette[value.toLowerCase()]??value;if(value!==undefined&&value!==''&&!(k==='fontSize'&&value===0)&&!(k==='maxWidth'&&value===0))out[to]=value;}
  if(s.display)out.display=s.display;
  if(s.direction)out.flexDirection=s.direction;
  if(s.wrap)out.flexWrap=s.wrap;
@@ -64,7 +64,7 @@ function Node({node:n,ctx,bp,onSelect,selected}){
  const widget=registry.widgets[n.type];if(!widget)return null;
  const p={...Object.fromEntries(Object.entries(widget.fields).map(([k,v])=>[k,v.default])),...n.props};
  const Render=Renderers[n.type];
- return <div data-node={n.id} data-widget={n.type} className={'m2-node m2-'+n.type+(selected===n.id?' m2-selected':'')} style={nodeStyle(n,bp)} onClick={onSelect?e=>{e.preventDefault();e.stopPropagation();onSelect(n.id)}:undefined}>
+ return <div data-node={n.id} data-widget={n.type} className={'m2-node m2-'+n.type+(selected===n.id?' m2-selected':'')} style={nodeStyle(n,bp,ctx?.theme)} onClick={onSelect?e=>{e.preventDefault();e.stopPropagation();onSelect(n.id)}:undefined}>
  {Render&&<Render p={p} ctx={ctx} bp={bp}/>}
  {n.children.map(c=><Node key={c.id} node={c} ctx={ctx} bp={bp} onSelect={onSelect} selected={selected}/>)}
  </div>;
