@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="{{ asset(\App\Support\Mind2ReleaseAssets::buildDirectory().'/'.$style) }}">
 @endforeach
 @endif
-</head>
+<link rel="stylesheet" href="{{ asset('css/jalali-datepicker.css').'?v=1.0.3' }}">\n</head>
 <body>
 <div id="mind2-site"
   data-title="{{ $site->publicSettings()['title'] }}"
@@ -39,5 +39,5 @@
 @if($entry)
 <script type="module" src="{{ asset(\App\Support\Mind2ReleaseAssets::buildDirectory().'/'.$entry['file']) }}"></script>
 @endif
-</body>
+<script src="{{ asset('js/jalali-datepicker.js').'?v=1.0.3' }}" defer></script>\n</body>
 </html>

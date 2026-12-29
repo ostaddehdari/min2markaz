@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {Link,useParams,useSearchParams} from 'react-router-dom';
 import {getJson} from './api.mjs';
 const money=(a,c='IRR')=>Number(a).toLocaleString('fa-IR')+' '+(c==='IRR'?'ریال':c);
-const date=v=>v?new Date(v).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):'—';
+const date=v=>v?new Date(v).toLocaleString('fa-IR-u-ca-persian-nu-arabext',{calendar:'persian',numberingSystem:'arabext',dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tehran'}):'—';
 const labels={pending:'در انتظار',confirmed:'تأیید شده',cancelled:'لغو شده',completed:'انجام شده',not_started:'شروع نشده',in_progress:'در حال انجام',submitted:'ثبت نهایی',expired:'منقضی',read:'بررسی شده',paid:'پرداخت شده',paid_review:'پرداخت نیازمند بررسی',request_failed:'درگاه ناموفق',request_review:'درخواست نیازمند بررسی',verification_review:'تأیید نیازمند بررسی',demo_paid:'پرداخت فرضی',unread:'در انتظار بررسی',posted:'ثبت شده'};
 const label=s=>labels[s]??s;
 async function send(url,body={}){

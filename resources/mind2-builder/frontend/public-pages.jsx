@@ -3,7 +3,7 @@ import {Link,useParams,useSearchParams} from 'react-router-dom';
 import {getJson} from './api.mjs';
 const modeNames={phone:'تلفنی',online:'آنلاین',in_person:'حضوری'};
 const price=(value,currency='IRR')=>Number(value).toLocaleString('fa-IR')+' '+(currency==='IRR'?'ریال':currency);
-const dateTime=value=>new Date(value).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tehran'});
+const dateTime=value=>new Date(value).toLocaleString('fa-IR-u-ca-persian-nu-arabext',{calendar:'persian',numberingSystem:'arabext',dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tehran'});
 export function ServiceCards({categories=[]}){
  return <>{categories.length?categories.map(c=><section className="panel" key={c.id}><h2>{c.name}</h2>{c.topics.length?<div className="services">{c.topics.map(t=><article key={t.id}><Link to={'/services/'+t.id}>{t.name}</Link><p>{t.minutes? t.minutes+' دقیقه':''}</p></article>)}</div>:<p>خدمتی در این دسته منتشر نشده است.</p>}</section>):<p>دسته‌ای منتشر نشده است.</p>}</>;
 }

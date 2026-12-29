@@ -83,7 +83,7 @@ export function LayoutRenderer({document:doc,context,width,onSelect,selected}){
  if(!doc)return null;
  const bp=bpFor(width??measured,context?.theme);
  const sticky=doc.kind==='header'&&doc.settings.sticky&&(bp!=='mobile'||doc.settings.stickyMobile);
- return <div ref={ref} className={'m2-layout'+(sticky?' m2-sticky':'')} data-sticky={sticky?'yes':'no'}><DocumentRenderer document={doc} context={{...context,layoutKind:doc.kind}} width={width??measured} onSelect={onSelect} selected={selected}/></div>;
+ return <div ref={ref} className={'m2-layout m2-layout-'+doc.kind+(sticky?' m2-sticky':'')} data-sticky={sticky?'yes':'no'}><DocumentRenderer document={doc} context={{...context,layoutKind:doc.kind}} width={width??measured} onSelect={onSelect} selected={selected}/></div>;
 }
 export function RuntimeDesign({design,page='home',layoutPage=page,context={},width,headerFallback=null,footerFallback=null,pageFallback=null}){
  const docs=design?.documents??[];
